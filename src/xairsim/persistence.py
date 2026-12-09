@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import posixpath
 import sys
 import tempfile
 from pathlib import Path
@@ -35,7 +36,7 @@ def default_state_path(model: str, env=None, platform: str | None = None, home: 
         base = Path(env.get("LOCALAPPDATA") or env.get("APPDATA") or home / "AppData" / "Local")
     else:
         xdg = env.get("XDG_STATE_HOME", "")
-        if xdg and os.path.isabs(xdg):                    # the XDG spec: relative values are invalid, ignore them
+        if xdg and posixpath.isabs(xdg):                  # the XDG spec: relative values are invalid, ignore them (POSIX rules, whatever the host)
             base = Path(xdg)
         elif platform == "darwin":
             base = home / "Library" / "Application Support"

@@ -109,8 +109,8 @@ def test_state_name_defaults_to_model():
 
 def test_state_file_per_model():
     f = lambda model: persistence.default_state_path(model, env={"XDG_STATE_HOME": "/s"}, platform="linux")
-    assert str(f("XR18")) == "/s/xairsim/state-xr18.json"
-    assert str(f("XR12")) == "/s/xairsim/state-xr12.json"
+    assert f("XR18").as_posix() == "/s/xairsim/state-xr18.json"
+    assert f("XR12").as_posix() == "/s/xairsim/state-xr12.json"
 
 
 class FakeTransport:
