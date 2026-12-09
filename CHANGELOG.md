@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1]
+
 ### Fixed
 - `/-action/initall` ("Reset all parameters") no longer clears the snapshot library: the snapshot names, scopes and indexes (`/-snap*`, `/-snapstore*`) are kept, as on a real console.
 
