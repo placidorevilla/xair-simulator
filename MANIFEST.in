@@ -1,0 +1,8 @@
+# The wheel only carries the simulator and the built catalog; the sdist also carries what is needed to
+# rebuild the catalog and run the tests.
+include LICENSE README.md CHANGELOG.md
+graft catalog
+graft tools
+graft tests
+graft docs
+global-exclude __pycache__ *.py[cod]

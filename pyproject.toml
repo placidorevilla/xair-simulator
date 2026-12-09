@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xair-simulator"
+dynamic = ["version"]
+description = "Behringer X-Air / Midas MR (XR12, XR16, XR18, X18, MR12, MR18) OSC simulator for X-Air Edit and OSC clients, with a machine-readable parameter catalog"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Unlicense"
+license-files = ["LICENSE"]
+keywords = ["behringer", "x-air", "xr12", "xr16", "xr18", "x18", "mr12", "mr18", "osc", "simulator", "mixer", "midas"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Other Audience",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest", "build", "twine"]
+
+[project.scripts]
+xairsim = "xairsim.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/placidorevilla/xair-simulator"
+Source = "https://github.com/placidorevilla/xair-simulator"
+Issues = "https://github.com/placidorevilla/xair-simulator/issues"
+Changelog = "https://github.com/placidorevilla/xair-simulator/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "xairsim.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+xairsim = ["py.typed", "data/*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tools"]
+testpaths = ["tests"]

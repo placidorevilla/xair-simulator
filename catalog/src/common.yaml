@@ -1,0 +1,106 @@
+# Shared definitions. Enum labels are whitespace separated (avoids YAML OFF/ON -> bool).
+# Entry shorthand used in all source files:
+#   p path (templated)  t type i|f|s|x(unknown)  s scale  e enum name  r range "lo hi"  b bitmask width
+#   u units  d description  a access rw|ro|wo  v verify(true)  n notes  src doc|inferred|hw
+#   st status (unused = the address answers but the XR18 has no function behind it)
+# Scale strings: "fader" | "lin MIN MAX" | "log MIN MAX"  (MIN = value at 0.0, MAX = value at 1.0)
+# Templates: {01..16} zero-padded range, {a,b} list, {$var} block variable. <noun> in desc.
+enums:
+  offon: OFF ON
+  color: BK RD GN YE BL MG CY WH GR RDi GNi YEi BLi MGi CYi WHi   # i = same colour, outlined; BK black, GR grey
+  detector: PEAK RMS
+  envelope: LIN LOG
+  dynmode: COMP EXP
+  gatemode: EXP2 EXP3 EXP4 GATE DUCK
+  dynfilter: LC6 LC12 HC6 HC12 1.0 2.0 3.0 5.0 10.0
+  ratio: 1.1 1.3 1.5 2.0 2.5 3.0 4.0 5.0 7.0 10 20 100
+  eqtype: LCut LShv PEQ VEQ HShv HCut
+  eqmode: PEQ GEQ TEQ
+  fxslot: OFF Fx1A Fx1B Fx2A Fx2B Fx3A Fx3B Fx4A Fx4B
+  sendtap: IN PREEQ POSTEQ PRE POST GRP
+  sendtapfx: IN PREEQ POSTEQ PRE POST   # sends 07-10 (FX buses) have no GRP tap; GRP is clamped to POST
+  automix: OFF X Y
+  keysrc: SELF Ch01 Ch02 Ch03 Ch04 Ch05 Ch06 Ch07 Ch08 Ch09 Ch10 Ch11 Ch12 Ch13 Ch14 Ch15 Ch16 Bus1 Bus2 Bus3 Bus4 Bus5 Bus6
+  routetap: AIN AIN+M IN IN+M PREEQ PREEQ+M POSTEQ POSTEQ+M PRE PRE+M POST
+  pflafl: PFL AFL
+  peakhold: OFF 1S 2S 3S 4S 5S 6S 7S 8S
+  usbmono: U01 U02 U03 U04 U05 U06 U07 U08 U09 U10 U11 U12 U13 U14 U15 U16 U17 U18
+  usbpair: U0102 U0304 U0506 U0708 U0910 U1112 U1314 U1516 U1718
+  insrc: In01 In02 In03 In04 In05 In06 In07 In08 In09 In10 In11 In12 In13 In14 In15 In16 AuxL AuxR OFF
+  mainsrc: LR MON U0102 U0304 U0506 U0708 U0910 U1112 U1314 U1516 U1718
+  # Fx<n>RtnL/R = left/right output of the stereo return of FX <n> (X-Air Edit: "FX 1L"); Fx<n>Send = the FX <n> send bus
+  # ("Effect 1"). Confirmed in X-Air Edit.
+  routingsrc: Ch01 Ch02 Ch03 Ch04 Ch05 Ch06 Ch07 Ch08 Ch09 Ch10 Ch11 Ch12 Ch13 Ch14 Ch15 Ch16 AuxL AuxR Fx1RtnL Fx1RtnR Fx2RtnL Fx2RtnR Fx3RtnL Fx3RtnR Fx4RtnL Fx4RtnR Bus1 Bus2 Bus3 Bus4 Bus5 Bus6 Fx1Send Fx2Send Fx3Send Fx4Send MainL MainR
+  rtasrc: Ch01 Ch02 Ch03 Ch04 Ch05 Ch06 Ch07 Ch08 Ch09 Ch10 Ch11 Ch12 Ch13 Ch14 Ch15 Ch16 Aux Fx1Rtn Fx2Rtn Fx3Rtn Fx4Rtn Bus1 Bus2 Bus3 Bus4 Bus5 Bus6 Fx1Send Fx2Send Fx3Send Fx4Send LR MON
+
+scales:
+  fader:
+    desc: "Float 0..1 -> dB, piecewise linear (the X32 law, confirmed on the XR18). 0.0 = -inf, 0.75 = 0 dB, 1.0 = +10 dB."
+    segments:  # f range [from, to) : dB = slope*f + offset
+      - {from: 0.0,    to: 0.0625, slope: 480, offset: -90}
+      - {from: 0.0625, to: 0.25,   slope: 160, offset: -70}
+      - {from: 0.25,   to: 0.5,    slope: 80,  offset: -50}
+      - {from: 0.5,    to: 1.0,    slope: 40,  offset: -30}
+
+blocks:
+  name_color:
+    - {p: config/name, t: s, d: "<noun> name"}
+    - {p: config/color, t: i, e: color, d: "<noun> color"}
+  mix:
+    - {p: mix/fader, t: f, s: fader, u: dB, d: "<noun> fader level"}
+    - {p: mix/on, t: i, e: offon, d: "<noun> mix on (1 = unmuted)"}
+    - {p: mix/pan, t: f, s: lin -100 100, d: "<noun> pan"}
+    - {p: mix/lr, t: i, e: offon, d: "<noun> main LR assignment"}
+  sends:
+    - {p: "mix/{$sends}/grpon", t: i, e: offon, d: "<noun> mixbus send group on/off"}
+    - {p: "mix/{$sends}/level", t: f, s: fader, u: dB, d: "<noun> mixbus send level"}
+    - {p: "mix/{$pansends}/pan", t: f, s: lin -100 100, d: "<noun> mixbus send pan (only odd sends 01,03,05 have it, i.e. stereo pairs)"}
+    - {p: "mix/{$busends}/tap", t: i, e: sendtap, d: "<noun> mixbus send tap"}
+    - {p: "mix/{$fxsends}/tap", t: i, e: sendtapfx, d: "<noun> FX send tap (no GRP)"}
+  grp:
+    - {p: grp/dca, t: i, b: 4, d: "<noun> DCA assignment (bitmask: bit 0 = DCA 1 ... bit 3 = DCA 4)"}
+    - {p: grp/mute, t: i, b: 4, d: "<noun> mute group assignment (bitmask: bit 0 = mute group 1 ... bit 3 = mute group 4)"}
+  insert:
+    - {p: insert/sel, t: i, e: fxslot, d: "<noun> insert FX slot", src: hw, n: "The public document says insert/fxslot; the console has no such leaf, the real one is insert/sel."}
+    - {p: insert/on, t: i, e: offon, d: "<noun> insert on/off"}
+  eq:
+    - {p: "eq/{$bands}/f", t: f, s: log 20 20000, u: Hz, d: "<noun> EQ band frequency"}
+    - {p: "eq/{$bands}/g", t: f, s: lin -15 15, u: dB, d: "<noun> EQ band gain"}
+    - {p: "eq/{$bands}/q", t: f, s: log 10 0.3, d: "<noun> EQ band Q (0.0 = 10, 1.0 = 0.3)"}
+    - {p: "eq/{$bands}/type", t: i, e: eqtype, d: "<noun> EQ band type"}
+    - {p: eq/on, t: i, e: offon, d: "<noun> EQ on/off"}
+  eqmode:
+    - {p: eq/mode, t: i, e: eqmode, d: "<noun> EQ mode"}
+  dyn:
+    - {p: dyn/attack, t: f, s: lin 0 120, u: ms, d: "<noun> compressor attack"}
+    - {p: dyn/auto, t: i, e: offon, d: "<noun> compressor auto"}
+    - {p: dyn/det, t: i, e: detector, d: "<noun> compressor detector"}
+    - {p: dyn/env, t: i, e: envelope, d: "<noun> compressor envelope"}
+    - {p: dyn/filter/f, t: f, s: log 20 20000, u: Hz, d: "<noun> compressor sidechain filter frequency"}
+    - {p: dyn/filter/on, t: i, e: offon, d: "<noun> compressor sidechain filter on/off"}
+    - {p: dyn/filter/type, t: i, e: dynfilter, d: "<noun> compressor sidechain filter type"}
+    - {p: dyn/hold, t: f, s: log 0.02 2000, u: ms, d: "<noun> compressor hold"}
+    - {p: dyn/keysrc, t: i, e: keysrc, d: "<noun> compressor key source"}
+    - {p: dyn/knee, t: f, s: lin 0 5, d: "<noun> compressor knee"}
+    - {p: dyn/mgain, t: f, s: lin 0 24, u: dB, d: "<noun> compressor makeup gain"}
+    - {p: dyn/mix, t: f, s: lin 0 100, u: "%", d: "<noun> compressor mix"}
+    - {p: dyn/mode, t: i, e: dynmode, d: "<noun> compressor mode"}
+    - {p: dyn/on, t: i, e: offon, d: "<noun> compressor on/off"}
+    - {p: dyn/ratio, t: i, e: ratio, d: "<noun> compressor ratio"}
+    - {p: dyn/release, t: f, s: log 5 4000, u: ms, d: "<noun> compressor release"}
+    - {p: dyn/thr, t: f, s: lin -60 0, u: dB, d: "<noun> compressor threshold"}
+  gate:
+    - {p: gate/attack, t: f, s: lin 0 120, u: ms, d: "<noun> gate attack"}
+    - {p: gate/filter/f, t: f, s: log 20 20000, u: Hz, d: "<noun> gate filter frequency"}
+    - {p: gate/filter/on, t: i, e: offon, d: "<noun> gate filter on/off"}
+    - {p: gate/filter/type, t: i, e: dynfilter, d: "<noun> gate filter type"}
+    - {p: gate/hold, t: f, s: log 0.02 2000, u: ms, d: "<noun> gate hold"}
+    - {p: gate/keysrc, t: i, e: keysrc, d: "<noun> gate key source"}
+    - {p: gate/mode, t: i, e: gatemode, d: "<noun> gate mode"}
+    - {p: gate/on, t: i, e: offon, d: "<noun> gate on/off"}
+    - {p: gate/range, t: f, s: lin 3 60, u: dB, d: "<noun> gate range"}
+    - {p: gate/release, t: f, s: log 5 4000, u: ms, d: "<noun> gate release"}
+    - {p: gate/thr, t: f, s: lin -80 0, u: dB, d: "<noun> gate threshold"}
+  rtnpreamp:
+    - {p: preamp/rtnsw, t: i, e: offon, d: "<noun> source switch (preamp/USB)"}
+    - {p: preamp/rtntrim, t: f, s: lin -18 18, u: dB, d: "<noun> USB return trim"}

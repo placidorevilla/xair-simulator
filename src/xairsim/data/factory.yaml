@@ -1,0 +1,19 @@
+# Factory state: what /-action/initall restores and what a fresh simulator starts with.
+# Base = the default of every catalog parameter = the values read from a real XR18 (fw 1.26) right after
+# "Reset all parameters" in X-Air Edit (catalog/defaults.yaml in the repository). Applied in this order:
+# base -> keep -> set. Globs use fnmatch on the full OSC path ('*' also matches '/').
+#
+# keep: survive initall unchanged (device settings, snapshot library, global status)
+keep: [/-prefs/, /-snap/, /-snapstore/, /-stat/, /-insert/]
+# set: corrections. A factory console has an EMPTY snapshot library (a hardware reset does NOT clear
+# the library of a console that has been used, so snapshot names read from such a console are never factory values).
+# `/-snap/index` and `/-snap/name` of a console that never saved or recalled anything could not be read from a real one: 1 (the
+# first row of the list, the range is 1..64) and "" are assumed.
+set:
+  - {match: ["/-snap/*/name"], value: "", note: empty library}
+  - {match: ["/-snap/*/scope"], value: "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++", note: all 59 items recalled}
+  - {match: ["/-snapstore/*/scope"], value: OOOOOOOOOOOOOOG, note: code of an untouched slot}
+  - {match: ["/-snap/index"], value: 1, note: assumed, never read on an unused console}
+  - {match: ["/-snap/name"], value: "", note: assumed}
+  - {match: ["/-snapstore/index"], value: 0}
+  - {match: ["/-snapstore/name"], value: ""}

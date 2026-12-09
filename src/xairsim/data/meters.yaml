@@ -1,0 +1,97 @@
+# Meter streams of the XR18 (firmware 1.26).
+#
+# A client subscribes to `/meters/N` (see docs/PROTOCOL.md section 4) and receives one OSC blob about every
+# 50 ms: an int32 little-endian count, then `count` int16 little-endian values in 1/256 dB (-32768 = -128 dB).
+#
+# Every id is a list of runs of consecutive slots:  {at: first slot, n: slot count, kind, label, status}
+#   kind    level  signal level, silence is -32768 (-128 dB)
+#           gr     gain reduction in dB (0 down to `min`), idle is 0
+#           gain   automixer gain in dB, plain 1/256 dB like the others (0 down to -12), idle is 0 (unity)
+#   min     lowest dB of a gr/gain run: gate gain reduction -60, compressor gain reduction -18 (default), automixer gain -12 (default)
+#   status  confirmed   behaviour checked against a real console (levels of twin slots agree, slots follow
+#                       the matching setting)
+#           documented  taken from the manufacturer's protocol description; slot seen idle or not exercised
+#           unused      the id exists but has no function on an XR18 (no USB port, so no recorder)
+# `{a..b}` in a label stands for the numbers a to b, one per slot; "l, r" are left/right.
+0:
+  desc: one strip, chosen by the channel id given when subscribing (0-based, see docs/PROTOCOL.md)
+  count: 8
+  slots:
+    - {at: 0, n: 2, kind: level, label: "pre-fader l, r",            status: confirmed}
+    - {at: 2, n: 1, kind: gr,    min: -60, label: gate gain reduction,        status: confirmed}
+    - {at: 3, n: 1, kind: gr,    min: -18, label: compressor gain reduction,  status: confirmed}
+    - {at: 4, n: 2, kind: level, label: "post-fader l, r",            status: confirmed}
+    - {at: 6, n: 1, kind: level, label: gate key,                   status: confirmed}
+    - {at: 7, n: 1, kind: level, label: compressor key,             status: confirmed}
+1:
+  desc: all strips
+  count: 40
+  slots:
+    - {at: 0,  n: 16, kind: level, label: "channel {01..16} pre",              status: confirmed}
+    - {at: 16, n: 2,  kind: level, label: "aux input pre l, r",                   status: confirmed}
+    - {at: 18, n: 8,  kind: level, label: "FX return {1..4} pre l, r",         status: confirmed}
+    - {at: 26, n: 6,  kind: level, label: "bus {1..6} pre",                     status: confirmed}
+    - {at: 32, n: 4,  kind: level, label: "FX send {1..4} pre",                 status: confirmed}
+    - {at: 36, n: 2,  kind: level, label: "main post l, r",                       status: confirmed}
+    - {at: 38, n: 2,  kind: level, label: "monitor l, r",                         status: confirmed}
+2:
+  desc: all inputs
+  count: 36
+  slots:
+    - {at: 0,  n: 16, kind: level, label: "mic/line input {01..16}",            status: confirmed}
+    - {at: 16, n: 2,  kind: level, label: "aux input l, r",                       status: confirmed}
+    - {at: 18, n: 18, kind: level, label: "USB return {01..18}",                status: confirmed}
+3:
+  desc: FX engines, 14 slots each (FX 1 at 0, FX 2 at 14, FX 3 at 28, FX 4 at 42)
+  count: 56
+  slots:
+    - {at: 0,  n: 2,  kind: level, label: "FX 1 input l, r",                      status: confirmed}
+    - {at: 2,  n: 10, kind: gr,    min: -128, label: FX 1 internal meters,                 status: confirmed}
+    - {at: 12, n: 2,  kind: level, label: "FX 1 output l, r",                     status: confirmed}
+    - {at: 14, n: 2,  kind: level, label: "FX 2 input l, r",                      status: confirmed}
+    - {at: 16, n: 10, kind: gr,    min: -128, label: FX 2 internal meters,                 status: confirmed}
+    - {at: 26, n: 2,  kind: level, label: "FX 2 output l, r",                     status: confirmed}
+    - {at: 28, n: 2,  kind: level, label: "FX 3 input l, r",                      status: confirmed}
+    - {at: 30, n: 10, kind: gr,    min: -128, label: FX 3 internal meters,                 status: confirmed}
+    - {at: 40, n: 2,  kind: level, label: "FX 3 output l, r",                     status: confirmed}
+    - {at: 42, n: 2,  kind: level, label: "FX 4 input l, r",                      status: confirmed}
+    - {at: 44, n: 10, kind: gr,    min: -128, label: FX 4 internal meters,                 status: confirmed}
+    - {at: 54, n: 2,  kind: level, label: "FX 4 output l, r",                     status: confirmed}
+4:
+  desc: RTA, 100 bins
+  count: 100
+  slots:
+    - {at: 0, n: 100, kind: level, label: "RTA bin {1..100}", status: confirmed}
+5:
+  desc: all outputs, measured at the output after routing (/routing/aux, /routing/main, /routing/p16, /routing/usb)
+  count: 44
+  slots:
+    - {at: 0,  n: 6,  kind: level, label: "aux output {1..6}",                  status: confirmed}
+    - {at: 6,  n: 2,  kind: level, label: "main output l, r",                     status: confirmed}
+    - {at: 8,  n: 16, kind: level, label: "P16 output {01..16}",                status: confirmed}
+    - {at: 24, n: 18, kind: level, label: "USB send {01..18}",                  status: confirmed}
+    - {at: 42, n: 2,  kind: level, label: "headphones l, r",                      status: confirmed}
+6:
+  desc: dynamics
+  count: 39
+  slots:
+    - {at: 0,  n: 16, kind: gr, min: -60, label: "channel {01..16} gate gain reduction",       status: confirmed}
+    - {at: 16, n: 16, kind: gr, min: -18, label: "channel {01..16} compressor gain reduction", status: confirmed}
+    - {at: 32, n: 6,  kind: gr, label: "bus {1..6} compressor gain reduction",       status: confirmed}
+    - {at: 38, n: 1,  kind: gr, label: main compressor gain reduction,                status: confirmed}
+7:
+  desc: automixer gains
+  count: 16
+  slots:
+    - {at: 0, n: 16, kind: gain, min: -12, label: "channel {01..16} automix gain", status: confirmed}
+8:
+  desc: DCA groups
+  count: 4
+  slots:
+    - {at: 0, n: 4, kind: level, label: "DCA {1..4} (channel post level)", status: confirmed}
+9:
+  desc: "USB recorder (leftover, the XR18 has no USB port; the stream exists and stays idle)"
+  count: 4
+  slots:
+    - {at: 0, n: 2, kind: level, label: "record l, r", status: unused}
+    - {at: 2, n: 2, kind: level, label: "play l, r",   status: unused}

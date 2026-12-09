@@ -1,0 +1,28 @@
+# Consoles of the X-Air family known to the simulator.
+#
+# Only the XR18 is MEASURED (a real XR18, firmware 1.26: the shipped catalog `xr18-catalog.yaml` and the other data
+# files are its dump). Every other model is DERIVED from that reference by the rules in `xairsim/models.py`, using
+# the facts below, which come from public product specifications; whatever the specifications do not say is an
+# ASSUMPTION. All assumptions are listed in docs/MODELS.md. Nothing here has been checked against the console.
+#
+#   name          the model string answered to /xinfo and /info (assumed equal to the key for every model but the XR18)
+#   label         marketing name
+# The next three counts describe the hardware and are informational (--list-models): every model answers the whole
+# address tree of the XR18, X-Air Edit only greys out what a console lacks.
+#   inputs        input channels (the aux input and the four FX returns exist on every model)
+#   preamps       remote controlled mic preamps (phantom power and gain)
+#   aux_outputs   physical aux outputs
+#   ultranet      Ultranet (P16) output; without it /routing/p16/* stays but is marked unused
+#   usb_audio     the USB port is a USB audio interface (18x18) and there is no USB host port: the USB routing and USB
+#                 return leaves are real, the USB stick leaves are leftovers (marked unused).
+#                 false = the opposite: a USB host port (type A) for a stick, with a stereo recorder/player answered at
+#                 /-stat/tape/* and /-stat/usb*, and no audio interface (the USB leaves are marked unused instead).
+#                 One flag is enough because the two are mutually exclusive; models.Model.usb_host is `not usb_audio`.
+# Every model has Wi-Fi (Midas ones included), so there is no flag for it.
+#   measured      true only for the model that was measured on a real console
+XR18: {label: Behringer X AIR XR18, inputs: 16, preamps: 16, aux_outputs: 6, ultranet: true,  usb_audio: true,  measured: true}
+X18:  {label: Behringer X AIR X18,  inputs: 16, preamps: 16, aux_outputs: 6, ultranet: true,  usb_audio: true,  measured: false}
+MR18: {label: Midas MR18,           inputs: 16, preamps: 16, aux_outputs: 6, ultranet: true,  usb_audio: true,  measured: false}
+XR16: {label: Behringer X AIR XR16, inputs: 16, preamps: 8,  aux_outputs: 4, ultranet: false, usb_audio: false, measured: false}
+XR12: {label: Behringer X AIR XR12, inputs: 12, preamps: 4,  aux_outputs: 2, ultranet: false, usb_audio: false, measured: false}
+MR12: {label: Midas MR12,           inputs: 12, preamps: 4,  aux_outputs: 2, ultranet: false, usb_audio: false, measured: false}

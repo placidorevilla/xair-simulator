@@ -1,0 +1,69 @@
+# FX engine types (/fx/N/type 0..60; the same 61 types for slots 1-4 on the XR18).
+# SOURCE: all 61 types were selected on a real XR18 (fw 1.26) and /fx/N/par read back: tags, number of used parameters and
+# default values are hardware-verified (read with 4 decimals; each value was snapped to the simplest fraction k/n, n<=200,
+# that rounds to it, which reproduces the full-precision values seen on the console).
+# title: the name X-Air Edit shows (differs from the X32 names for some types). code: short X32 engine code.
+# tags: OSC type of par/01..; slots beyond the string are unused and read back as NaN.
+# defaults: parameter values right after selecting the type.
+fx_types:
+- {id: 0, code: HALL, title: Hall Reverb, tags: ffffffffffff, defaults: [0.1, 0.64, 0.5918367, 0.5833333, 0.8275862, 0.5, 0.54, 0.78, 0.46, 0.5, 0.2, 0.3]}
+- {id: 1, code: AMBI, title: Ambience, tags: ffffffffff, defaults: [0.02, 0.4, 0.5918367, 0.5416667, 1.0, 0.5, 0.5, 0.8, 0.2, 0.5]}
+- {id: 2, code: RPLT, title: Rich Plate Reverb, tags: ffffffffffffffff, defaults: [0.05, 0.38, 0.6571429, 0.5, 1.0, 0.5, 0.56, 0.7, 0.4230769, 0.36, 0.26, 0.5, 0.075, 0.06666667, 0.67, 0.36]}
+- {id: 3, code: ROOM, title: Room Reverb, tags: ffffffffffffffff, defaults: [0.03, 0.08, 0.1944444, 0.4583333, 0.68, 0.5625, 0.54, 0.7, 0.5, 0.36, 0.16, 0.25, 0.008333333, 0.01666667, 0.5, 0.5]}
+- {id: 4, code: CHAM, title: Chamber Reverb, tags: ffffffffffffffff, defaults: [0.07, 0.38, 0.7222222, 0.5, 1.0, 0.5, 0.46, 0.7, 0.5, 0.66, 0.28, 0.5, 0.23, 0.27, 0.54, 0.66]}
+- {id: 5, code: PLAT, title: Plate Reverb, tags: ffffffffffff, defaults: [0.16, 0.48, 0.5918367, 0.625, 1.0, 0.5, 0.46, 0.78, 0.56, 0.78, 0.3877551, 0.2]}
+- {id: 6, code: VREV, title: Vintage Reverb, tags: fffiifffff, defaults: [0.3333333, 0.6341463, 1.0, 0, 0, 0.5, 0.52, 0.26, 0.5, 0.74]}
+- {id: 7, code: VRM, title: Vintage Room, tags: ffffffffffffi, defaults: [0.1, 0.58, 0.2244898, 1.0, 0.22, 0.5, 0.52, 0.42, 0.56, 0.86, 0.14, 0.17, 0]}
+- {id: 8, code: GATE, title: Gated Reverb, tags: ffffffffff, defaults: [0.04, 0.2, 0.2, 0.4285714, 0.6, 0.5, 0.48, 0.7, 0.6, 1.0]}
+- {id: 9, code: RVRS, title: Reverse Reverb, tags: fffffffff, defaults: [0.15, 0.76, 0.56, 0.7931034, 0.78, 0.5, 0.6, 0.8, 0.6]}
+- {id: 10, code: DLY, title: Stereo Delay, tags: ffiiifffffff, defaults: [1.0, 0.074, 1, 4, 4, 0.5649718, 0.0, 1.0, 0.58, 0.3, 0.3, 1.0]}
+- {id: 11, code: 3TAP, title: 3-Tap Delay, tags: ffffffiffiffiii, defaults: [0.0664, 1.0, 0.5, 0.3, 0.0, 1.0, 5, 0.5, 0.0, 6, 0.6, 1.0, 0, 0, 0]}
+- {id: 12, code: 4TAP, title: Rhythm Delay, tags: ffffffifififiii, defaults: [0.0664, 1.0, 0.3, 0.0, 1.0, 0.8333333, 5, 0.5, 4, 0.5, 6, 0.5, 0, 0, 0]}
+- {id: 13, code: CRS, title: Stereo Chorus, tags: fffffffffff, defaults: [0.49, 0.2, 0.2, 0.74, 0.76, 1.0, 0.54, 0.86, 0.6666667, 1.0, 1.0]}
+- {id: 14, code: FLNG, title: Stereo Flanger, tags: ffffffffffff, defaults: [0.4, 0.8, 0.8, 0.58, 0.58, 1.0, 0.54, 0.94, 1.0, 0.64, 0.88, 0.8888889]}
+- {id: 15, code: PHAS, title: Stereo Phaser, tags: ffffffffffff, defaults: [0.73, 0.54, 0.525, 0.56, 0.2, 0.7, 0.25, 0.0, 0.5, 0.16, 0.52, 0.66]}
+- {id: 16, code: DIMC, title: Dimensional Chorus, tags: iiiiiii, defaults: [1, 1, 0, 1, 0, 1, 0]}
+- {id: 17, code: FILT, title: Mood Filter, tags: ffffififffffii, defaults: [0.2333333, 0.0, 0.7, 0.25, 0, 1.0, 0, 0.5, 0.82, 0.06, 0.68, 0.6, 1, 0]}
+- {id: 18, code: ROTA, title: Rotary Speaker, tags: ffffffii, defaults: [0.51, 0.57, 0.38, 0.0, 0.425, 1.0, 0, 0]}
+- {id: 19, code: PAN, title: 'Tremolo / Panner', tags: fffffffff, defaults: [0.73, 1.0, 0.5, 1.0, 0.0, 0.0, 0.16, 0.52, 0.66]}
+- {id: 20, code: SUB, title: Suboctaver, tags: iifffiifff, defaults: [1, 0, 1.0, 0.3, 0.0, 1, 0, 1.0, 0.3, 0.0]}
+- {id: 21, code: D/RV, title: 'Delay + Chamber', tags: fiffffffffff, defaults: [0.07971014, 5, 0.68, 0.4, 0.4, 0.5, 0.12, 0.68, 0.5102041, 0.58, 0.56, 1.0]}
+- {id: 22, code: CR/R, title: 'Chorus + Chamber', tags: ffffffffffff, defaults: [0.51, 0.2, 0.74, 1.0, 1.0, 0.55, 0.1, 0.66, 0.3877551, 0.62, 0.54, 1.0]}
+- {id: 23, code: FL/R, title: 'Flanger + Chamber', tags: ffffffffffff, defaults: [0.48, 0.8, 0.4, 0.1388889, 0.8888889, 0.425, 0.07, 0.58, 0.2244898, 0.66, 0.62, 1.0]}
+- {id: 24, code: D/CR, title: 'Delay + Chorus', tags: fiffffffffff, defaults: [0.06666667, 6, 0.76, 0.3, 0.4, 0.8, 0.7, 0.2, 0.74, 0.5555556, 1.0, 1.0]}
+- {id: 25, code: D/FL, title: 'Delay + Flanger', tags: fiffffffffff, defaults: [0.06140351, 6, 0.76, 0.38, 0.3, 0.75, 0.55, 0.8, 0.58, 1.0, 0.9444444, 1.0]}
+- {id: 26, code: MODD, title: Modulation Delay, tags: fifffffiiffff, defaults: [0.0997, 0, 0.3, 0.58, 0.84, 0.2, 0.58, 1, 1, 0.4444444, 0.58, 0.5, 1.0]}
+- {id: 27, code: GEQ2, title: Dual Graphic EQ, tags: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]}
+- {id: 28, code: GEQ, title: Stereo Graphic EQ, tags: ffffffffffffffffffffffffffffffff, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]}
+- {id: 29, code: TEQ2, title: Dual True EQ, tags: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]}
+- {id: 30, code: TEQ, title: Stereo True EQ, tags: ffffffffffffffffffffffffffffffff, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]}
+- {id: 31, code: DES2, title: Dual De-esser, tags: ffffii, defaults: [0.0, 0.0, 0.0, 0.0, 0, 0]}
+- {id: 32, code: DES, title: Stereo De-esser, tags: ffffii, defaults: [0.0, 0.0, 0.0, 0.0, 0, 0]}
+- {id: 33, code: P1A, title: Stereo Xtec EQ1, tags: iffifffifii, defaults: [1, 0.5, 0.0, 0, 0.0, 0.06, 0.0, 5, 0.0, 2, 1]}
+- {id: 34, code: P1A2, title: Dual Xtec EQ1, tags: iffifffifiiiffifffifii, defaults: [1, 0.5, 0.0, 0, 0.0, 0.06, 0.0, 5, 0.0, 2, 1, 1, 0.5, 0.0, 0, 0.0, 0.06, 0.0, 5, 0.0, 2, 1]}
+- {id: 35, code: PQ5, title: Stereo Xtec EQ5, tags: ififififi, defaults: [1, 0.5, 0, 0.0, 5, 0.0, 3, 0.0, 1]}
+- {id: 36, code: PQ5S, title: Dual Xtec EQ5, tags: ififififiififififi, defaults: [1, 0.5, 0, 0.0, 0, 0.0, 0, 0.0, 0, 1, 0.5, 0, 0.0, 0, 0.0, 0, 0.0, 0]}
+- {id: 37, code: WAVD, title: Wave Designer, tags: ffffff, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]}
+- {id: 38, code: LIM, title: Precision Limiter, tags: ffffffii, defaults: [0.0, 0.9722222, 0.0, 0.3, 0.0, 0.76, 1, 0]}
+- {id: 39, code: CMB, title: Stereo Combinator, tags: iifffififiifffffffffffffffffi, defaults: [1, 0, 1.0, 0.2631579, 0.64, 1, 0.4444444, 1, 0.5, 1, 7, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0]}
+- {id: 40, code: CMB2, title: Dual Combinator, tags: iifffififiifffffffffffffffffiiifffififiifffffffffffffffffi, defaults: [1, 0, 1.0, 0.2631579, 0.64, 1, 0.4444444, 1, 0.5, 1, 7, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0, 1, 0, 1.0, 0.2631579, 0.64, 1, 0.4444444, 1, 0.5, 1, 7, 1.0, 0.5, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0.5, 0.5, 0.0, 0]}
+- {id: 41, code: FAC, title: Stereo Fair Compressor, tags: iffffff, defaults: [1, 0.6, 0.5, 0.2, 0.5, 0.3958333, 0.775]}
+- {id: 42, code: FAC1M, title: 'M/S Fair Compressor', tags: iffffffffffff, defaults: [1, 0.6, 0.5, 0.2, 0.5, 0.3958333, 0.775, 0.6, 0.5, 0.2, 0.5, 0.3958333, 0.775]}
+- {id: 43, code: FAC2, title: Dual Fair Compressor, tags: iffffffiffffff, defaults: [1, 0.6, 0.5, 0.2, 0.5, 0.3958333, 0.775, 1, 0.6, 0.5, 0.2, 0.5, 0.3958333, 0.775]}
+- {id: 44, code: LEC, title: Stereo Leisure Compressor, tags: iffif, defaults: [1, 0.44, 0.48, 0, 0.7916667]}
+- {id: 45, code: LEC2, title: Dual Leisure Compressor, tags: iffififfif, defaults: [1, 0.44, 0.48, 0, 0.7916667, 1, 0.44, 0.48, 0, 0.7916667]}
+- {id: 46, code: ULC, title: Stereo Ultimo Compressor, tags: iffffi, defaults: [1, 0.5, 0.5208333, 0.45, 0.15, 0]}
+- {id: 47, code: ULC2, title: Dual Ultimo Compressor, tags: iffffiiffffi, defaults: [1, 0.5, 0.5208333, 0.45, 0.15, 0, 1, 0.5, 0.5208333, 0.45, 0.15, 0]}
+- {id: 48, code: ENH2, title: Dual Enhancer, tags: fffffffifffffffi, defaults: [0.5, 0.14, 0.3877551, 0.12, 0.755102, 0.16, 1.0, 0, 0.5, 0.14, 0.3877551, 0.12, 0.755102, 0.16, 1.0, 0]}
+- {id: 49, code: ENH, title: Stereo Enhancer, tags: ffffffffi, defaults: [0.5, 0.22, 0.16, 0.2040816, 0.16, 0.4897959, 0.12, 0.7959184, 0]}
+- {id: 50, code: EXC2, title: Dual Exciter, tags: ffffffiffffffi, defaults: [0.84, 0.0, 0.0, 0.5, 0.0, 0.3, 0, 0.84, 0.0, 0.0, 0.5, 0.0, 0.3, 0]}
+- {id: 51, code: EXC, title: Stereo Exciter, tags: ffffffi, defaults: [0.52, 0.28, 0.24, 0.64, 0.3, 0.3, 0]}
+- {id: 52, code: IMG, title: Stereo Imager, tags: fffffff, defaults: [0.5, 0.5, 0.5, 0.0, 0.4166667, 0.2916667, 0.5]}
+- {id: 53, code: EDI, title: Edison EX1, tags: iiifffff, defaults: [1, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5]}
+- {id: 54, code: SON, title: Sound Maxer, tags: ifffifff, defaults: [1, 0.06, 0.08, 0.5, 1, 0.06, 0.08, 0.5]}
+- {id: 55, code: AMP2, title: Dual Guitar Amp, tags: ffffffffiffffffffi, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1]}
+- {id: 56, code: AMP, title: Stereo Guitar Amp, tags: ffffffffi, defaults: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1]}
+- {id: 57, code: DRV2, title: 'Dual Tube Stage / Overdrive', tags: ffffffffffffffffffff, defaults: [0.5, 0.4, 0.4, 0.5, 0.7, 0.34, 0.5, 0.66, 0.5, 0.48, 0.5, 0.4, 0.4, 0.5, 0.7, 0.34, 0.5, 0.66, 0.5, 0.48]}
+- {id: 58, code: DRV, title: 'Stereo Tube Stage / Overdrive', tags: ffffffffff, defaults: [0.25, 0.4, 0.56, 0.2291667, 0.44, 0.96, 0.5, 0.54, 0.5, 0.62]}
+- {id: 59, code: PIT2, title: Dual Pitch Shifter, tags: ffffffffffff, defaults: [0.5, 0.4, 0.26, 1.0, 0.25, 1.0, 0.5, 0.6, 0.31, 1.0, 0.75, 0.9]}
+- {id: 60, code: PIT, title: Stereo Pitch Shifter, tags: ffffff, defaults: [0.5, 0.5, 0.26, 0.42, 0.9, 1.0]}

@@ -1,0 +1,121 @@
+# Console-level parameters: config, routing, prefs, stat, snap, action, protocol commands.
+enums:
+  netmode: STATIC DHCP DHCPS
+  ipmode: STATIC DHCP
+  apsec: OPEN WEP
+  issec: OPEN WEP WPA WPA2
+  clockrate: 48K 44K1
+  rtapos: PRE POST
+  tapestate: STOP PPAUSE PLAY RPAUSE REC FF REW   # leftover of the X32: the XR18 has no recorder/player
+  usbifc: 18x18 2x2
+  solosrc: OFF LR LRPFL LRAFL AUX U1718 Bus1 Bus2 Bus3 Bus4 Bus5 Bus6 Bus12 Bus34 Bus56
+
+params:
+# ---- /config
+- {p: "/config/amixenable/{X,Y}", t: i, e: offon, d: Automix group enable}
+- {p: "/config/amixlock/{X,Y}", t: i, e: offon, d: Automix group lock}
+- {p: "/config/buslink/{1-2,3-4,5-6}", t: i, e: offon, d: Bus link (odd/even pair)}
+- {p: "/config/chlink/{1-2,3-4,5-6,7-8,9-10,11-12,13-14,15-16}", t: i, e: offon, d: Channel link (odd/even pair)}
+- {p: "/config/linkcfg/{dyn,eq,fdrmute,preamp}", t: i, e: offon, d: "Link preference (dyn, eq, fader/mute/sends, preamp)"}
+- {p: "/config/mute/{1..4}", t: i, e: offon, d: Mute group on/off}
+- {p: /config/solo/busmode, t: i, e: pflafl, d: Headphone bus tap}
+- {p: /config/solo/chmode, t: i, e: pflafl, d: Headphone channel tap}
+- {p: /config/solo/dim, t: i, e: offon, d: Headphone dim on/off}
+- {p: /config/solo/dimatt, t: f, s: lin -40 0, u: dB, d: Headphone dim attenuation}
+- {p: /config/solo/dimpfl, t: i, e: offon, d: Headphone PFL dim}
+- {p: /config/solo/level, t: f, s: fader, u: dB, d: Headphone volume}
+- {p: /config/solo/mono, t: i, e: offon, d: Headphone mono}
+- {p: /config/solo/mute, t: i, e: offon, d: Headphone mute}
+- {p: /config/solo/source, t: i, e: solosrc, d: Headphone source}
+- {p: /config/solo/sourcetrim, t: f, s: lin -18 18, u: dB, d: Headphone source trim}
+# ---- /routing
+- {p: "/routing/aux/{01..06}/pos", t: i, e: routetap, d: Aux output tap}
+- {p: "/routing/aux/{01..06}/src", t: i, e: routingsrc, d: "Aux output source (see enum routingsrc)", src: hw}
+- {p: "/routing/main/{01,02}/src", t: i, e: mainsrc, d: "Main (01) / Phones (02) assignment", src: hw}
+- {p: "/routing/p16/{01..16}/pos", t: i, e: routetap, d: P16 (Ultranet) output tap}
+- {p: "/routing/p16/{01..16}/src", t: i, e: routingsrc, d: P16 (Ultranet) output source, src: hw}
+- {p: "/routing/usb/{01..18}/pos", t: i, e: routetap, d: USB output tap, src: hw, n: "The public document says 36 outputs; the XR18 has 18."}
+- {p: "/routing/usb/{01..18}/src", t: i, e: routingsrc, d: USB output source, src: hw}
+# ---- /-action  (write-only triggers)
+- {p: /-action/clearsolo, t: i, a: wo, r: "1 1", d: Clear all solos}
+- {p: /-action/initall, t: i, a: wo, r: "1 1", d: Initialize console}
+- {p: /-action/savestate, t: i, a: wo, r: "1 1", d: Save current state}
+- {p: /-action/setclock, t: s, a: wo, d: "Set clock '20YYMMDDHHMMSS' (ignored on X18/XR18)"}
+- {p: /-action/updnet, t: i, a: wo, r: "1 3", d: "Update network settings (1 LAN, 2 infrastructure, 3 access point; note: 1-based, unlike the X32 enum)", src: hw}
+- {p: /-action/mididump, t: i, a: wo, r: "1 1", d: Send all MIDI CCs}
+- {p: /-action/wlanscan, t: i, a: wo, r: "1 1", d: Start network scan, src: hw, n: "The console accepts it (answers 0) but /-stat/networks/*/ssid is never populated and nothing in X-Air Edit uses it; its function is unknown."}
+# ---- /-prefs
+- {p: /-prefs/ap/channel, t: i, r: "1 11", d: WLAN channel}
+- {p: /-prefs/ap/key, t: s, d: Access point key (5 or 13 chars)}
+- {p: /-prefs/ap/security, t: i, e: apsec, d: Access point security}
+- {p: /-prefs/ap/ssid, t: s, d: Access point SSID (max 32)}
+- {p: /-prefs/clockrate, t: i, e: clockrate, d: Sample clock rate}
+- {p: /-prefs/dcamute, t: i, e: offon, d: DCA group mute}
+- {p: /-prefs/hardmute, t: i, e: offon, d: Hard mute}
+- {p: "/-prefs/{is,lan}/addr/{0..3}", t: i, r: "0 255", d: IP address octet}
+- {p: "/-prefs/{is,lan}/gateway/{0..3}", t: i, r: "0 255", d: IP gateway octet}
+- {p: "/-prefs/{is,lan}/mask/{0..3}", t: i, r: "0 255", d: IP mask octet}
+- {p: /-prefs/is/key, t: s, d: Infrastructure network key}
+- {p: /-prefs/is/mode, t: i, e: ipmode, d: Infrastructure IP mode}
+- {p: /-prefs/is/security, t: i, e: issec, d: Infrastructure security}
+- {p: /-prefs/is/ssid, t: s, d: Infrastructure SSID (max 32)}
+- {p: /-prefs/lan/mode, t: i, e: netmode, d: LAN mode}
+- {p: /-prefs/midiconfig, t: i, r: "0 127", d: "MIDI config bits: b0 din cc/pc rx, b1 din cc tx, b2 din X/OSC, b3 usb cc/pc rx, b4 usb cc tx, b5 usb X/OSC, b6 din to usb passthru"}
+- {p: /-prefs/name, t: s, d: Mixer name}
+- {p: /-prefs/playnext, t: i, e: offon, d: Play all files in directory, st: unused, n: "Leftover: the XR18 has no USB player."}
+- {p: /-prefs/ponmute, t: i, e: offon, d: Mute buses/main after power-on}
+- {p: /-prefs/rta/decay, t: f, s: log 0.25 16, u: s, d: RTA decay time, src: hw, n: "Not the usual scale: 2^(6*f - 2) seconds, i.e. a log scale from 0.25 s to 16 s."}
+- {p: /-prefs/rta/peakhold, t: i, a: wo, e: peakhold, d: "RTA peak hold (OFF or 1-8 seconds)", src: hw, n: "Not in the public document. The console never answers a query, so write-only. Not part of the /-prefs/rta node."}
+- {p: /-prefs/rta/det, t: i, e: detector, d: RTA detector}
+- {p: /-prefs/usbifcmode, t: i, e: usbifc, d: USB audio interface mode (18x18 or 2x2)}
+# ---- /-snap
+- {p: /-snap/delete, t: i, a: wo, r: "1 64", d: Delete current snapshot}
+- {p: /-snap/index, t: i, r: "1 64", d: Current snapshot list index, n: "A factory console has no snapshots; the value of an unused one was never read (1 assumed). The three extra integers of the node /-snap are always 0."}
+- {p: /-snap/load, t: i, a: wo, r: "1 64", d: Load snapshot}
+- {p: /-snap/name, t: s, d: Current snapshot name}
+- {p: /-snap/save, t: i, a: wo, r: "1 64", d: Save snapshot}
+- {p: "/-snap/{01..64}/name", t: s, d: "Snapshot name (empty slot = empty string)", src: hw}
+- {p: "/-snap/{01..64}/scope", t: s, d: "Scope used by the next save or load of the snapshot: one '+' (included) or '-' per item, 59 items in the order of docs/PROTOCOL.md", src: hw}
+- {p: /-snapstore/name, t: s, a: ro, d: "Pushed by the mixer after a snapshot save/delete (name of the stored slot)", src: hw}
+- {p: /-snapstore/index, t: i, a: ro, r: "0 64", d: "Pushed by the mixer after a snapshot save/delete", src: hw}
+- {p: "/-snapstore/{01..64}/scope", t: s, a: ro, d: "Scope that was saved with the snapshot, pushed after a save/delete: 15 characters, each 0x40 + a 4-bit nibble; bit n of the 59 scope items is bit n%4 of character n//4 (docs/PROTOCOL.md)", src: hw}
+# ---- /-stat
+- {p: /-stat/autosave, t: i, e: offon, d: Autosave every 2 min}
+- {p: /-stat/keysolo, t: i, r: "0 39", d: Key solo (meaning unknown), n: "Always 0; the function is unknown and cannot be set from X-Air Edit."}
+- {p: /-stat/netmode, t: i, e: netmode, d: LAN mode}
+- {p: /-stat/networks/01/flags, t: i, r: "0 7", a: ro, d: Network flags, n: "Only entry 01 exists on a console. Never populated (see /-action/wlanscan); not shown in X-Air Edit. The console keeps a value written to it until it is overwritten (see docs/PROTOCOL.md)."}
+- {p: /-stat/networks/01/ssid, t: s, a: ro, d: Network SSID (max 32), n: "Unknown function; a write is kept (echoed back on a query) although the leaf is read-only."}
+- {p: /-stat/networks/01/strength, t: i, r: "0 100", a: ro, d: Network signal strength %}
+- {p: /-stat/rta/pos, t: i, e: rtapos, d: RTA tap}
+- {p: /-stat/rta/source, t: i, e: rtasrc, d: "RTA source", src: hw, n: "33 sources; the public document lists only 31 (it has Bus1-4, the XR18 has 6 buses)."}
+- {p: /-stat/solo, t: i, e: offon, d: Solo global status}
+- {p: "/-stat/solosw/{01..21}", t: i, e: offon, d: "Solo switch: 01-16 channels, 17 aux, 18-21 FX returns 1-4", src: hw}
+- {p: "/-stat/solosw/{22..39}", t: i, e: offon, d: Solo switch without function, st: unused, src: hw, n: "The addresses exist (node /-stat/solosw has 54 integers) but switching them does nothing."}
+- {p: "/-stat/solosw/{40..50}", t: i, e: offon, d: "Solo switch: 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR", src: hw}
+- {p: "/-stat/solosw/{51..54}", t: i, e: offon, d: Solo switch without function, st: unused, src: hw, n: "Exists, does nothing (X-Air Edit still writes 51)."}
+- {p: /-stat/tape/etime, t: i, a: ro, r: "0 35999", u: s, d: Recorder elapsed time, st: unused}
+- {p: /-stat/tape/file, t: s, d: Recording filename (max 256), st: unused}
+- {p: /-stat/tape/rtime, t: i, a: ro, r: "-1000 35999", u: s, d: "Remaining time, or -(dropouts+1) while recording", st: unused}
+- {p: /-stat/tape/state, t: i, e: tapestate, d: USB recorder/player state, st: unused}
+- {p: "/-stat/usb/{001..200}/name", t: s, a: ro, d: USB directory entry name, src: inferred, st: unused}
+- {p: "/-stat/usb/{001..200}/type", t: i, a: ro, r: "0 1", d: "USB entry type (0 file, 1 directory)", src: inferred, st: unused}
+- {p: /-stat/usb/count, t: i, a: ro, r: "0 200", d: Entries in current USB path, st: unused}
+- {p: /-stat/usb/path, t: s, d: USB directory path, st: unused}
+- {p: /-stat/usbmounted, t: i, a: ro, r: "0 1", d: USB mounted, st: unused}
+
+commands:   # protocol messages, not parameters (behaviour: docs/PROTOCOL.md)
+- {p: /xinfo, t: ssss, a: ro, d: "Reply: IP, name, model ('XR18'), firmware ('1.26')", src: hw}
+- {p: /status, t: sss, a: ro, d: "Reply: 'active', IP, name", src: hw}
+- {p: /info, t: ssss, a: ro, d: "Reply: 'V0.04', name, model, firmware", src: hw}
+- {p: /xremotenfb, t: "", a: wo, d: "Register sender for updates, WITHOUT echo of its own sets; X-Air Edit repeats it every ~2 s", src: hw}
+- {p: /xremote, t: "", a: wo, d: "Register sender for updates (~10 s), echo included. Never seen from X-Air Edit", v: true}
+- {p: /batchsubscribe, t: ssiii, a: wo, d: "alias, /meters/N, a, b, factor: stream meter blobs to `alias` every ~50 ms", src: hw}
+- {p: /renew, t: s, a: wo, d: "Keep the meter alias alive (every ~2 s)", src: hw}
+- {p: /unsubscribe, t: s, a: wo, d: "Stop the meter alias", src: hw}
+
+candidates:   # addresses the console does NOT have
+- "/-snap/name/01"
+- "/config/mute/{5..6}"
+- "/-stat/lock"
+- "/-prefs/rta/visibility"
+- "/-insert/aux"

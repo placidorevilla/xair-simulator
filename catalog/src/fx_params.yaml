@@ -1,0 +1,992 @@
+# FX parameter list: names, scales, enumerations and units of the parameters of every effect type (input of tools/build_catalog.py).
+# enums: labels of the integer parameters (same format as common.yaml). fx_params: FX type id -> one entry per
+# /fx/N/par/NN slot, in order: n name, s scale ("lin|log MIN MAX", MIN = value at 0.0), e enum, u units, notes,
+# st unused (slot without function), v true (still to confirm: the list gave no usable scale or enum).
+enums:
+  vrev_front_rear: FRONT REAR
+  dly_mode: STEREO XFEED MONO
+  dly_factor: 1/4 3/8 1/2 2/3 1 4/3 3/2 2 3
+  dimc_mode: MONO STEREO
+  filt_mode: LP HP BP NO
+  filt_wave: TRI SIN SAW SAW- RMP SQU RND
+  filt_poles: TWO FOUR
+  rota_speed: SLOW FAST
+  mod_pattern: 1/4 1/3 3/8 1/2 2/3 3/4 1 1/4X 1/3X 3/8X 1/2X 2/3X 3/4X 1X
+  mod_delay: 1 1/2 2/3 3/2
+  mod_setup: PAR SER
+  mod_type: AMB CLUB HALL
+  sub_range: LO MID HI
+  voice: FEM MALE
+  st_ms: ST M/S
+  xtec1_lofreq: 20 30 60 100
+  xtec1_hifreq: 3k 4k 5k 8k 10k 12k 16k
+  xtec1_attenfreq: 5k 10k 20k
+  xtec5_lofreq: 200 300 500 700 1000
+  xtec5_midfreq: 200 300 500 700 1k 1k5 2k 3k 4k 5k 7k
+  xtec5_hifreq: 1k5 2k 3k 4k 5k
+  cmb_solo: OFF LOW LO-MID MID HI-MID HIGH
+  cmb_slope: 12 48
+  cmb_ratio: 1.1 1.2 1.3 1.5 1.7 2 2.5 3 3.5 4 5 7 10 LIM
+  cmb_meter: GR PEAK SBC
+  lec_mode: COMP LIM
+  ulc_ratio: 4 8 12 20 LIMIT
+fx_params:
+  0:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.20 5.0, u: s}
+  - {n: size, s: lin 2 100, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: diffuse, s: lin 1 30}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: bass mult, s: log 0.5 2.0}
+  - {n: spread, s: lin 0 50}
+  - {n: shape, s: lin 0 250}
+  - {n: mod speed, s: lin 0 100}
+  1:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.20 7.3, u: s}
+  - {n: size, s: lin 2 100, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: diffuse, s: lin 1 30}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: modulation, s: lin 0 100, u: '%'}
+  - {n: tail gain, s: lin 0 100, u: '%'}
+  2:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.30 29.0, u: s}
+  - {n: size, s: lin 4 39, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: diffuse, s: lin 0 100, u: '%'}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: bass mult, s: log 0.25 4.0}
+  - {n: spread, s: lin 0 50}
+  - {n: attack, s: lin 0 100, u: '%'}
+  - {n: spin, s: lin 0 100, u: '%'}
+  - {n: echo l delay, s: lin 0 1200, u: ms}
+  - {n: echo r delay, s: lin 0 1200, u: ms}
+  - {n: echo l feedback, s: lin -100 100, u: '%'}
+  - {n: echo r feedback, s: lin -100 100, u: '%'}
+  3:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.30 29.0, u: s}
+  - {n: size, s: lin 4 76, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: diffuse, s: lin 0 100, u: '%'}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: bass mult, s: log 0.25 4.0}
+  - {n: spread, s: lin 0 50}
+  - {n: shape, s: lin 0 250}
+  - {n: spin, s: lin 0 100, u: '%'}
+  - {n: echo l delay, s: lin 0 1200, u: ms}
+  - {n: echo r delay, s: lin 0 1200, u: ms}
+  - {n: echo l feedback, s: lin -100 100, u: '%'}
+  - {n: echo r feedback, s: lin -100 100, u: '%'}
+  4:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.30 29.0, u: s}
+  - {n: size, s: lin 4 76, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: diffuse, s: lin 0 100, u: '%'}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: bass mult, s: log 0.25 4.0}
+  - {n: spread, s: lin 0 50}
+  - {n: shape, s: lin 0 250}
+  - {n: spin, s: lin 0 100, u: '%'}
+  - {n: reflection l delay, s: lin 0 500, u: ms}
+  - {n: reflection r delay, s: lin 0 500, u: ms}
+  - {n: reflection l gain, s: lin 0 100, u: '%'}
+  - {n: reflection r gain, s: lin 0 100, u: '%'}
+  5:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.5 10.0, u: s}
+  - {n: size, s: lin 2 100, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: diffuse, s: lin 1 30}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: bass mult, s: log 0.5 2.0}
+  - {n: xover, s: log 10 500, u: Hz}
+  - {n: mod depth, s: lin 1 50}
+  - {n: mod speed, s: lin 0 100}
+  6:
+  - {n: pre delay, s: lin 0 120, u: ms}
+  - {n: decay, s: lin 0.4 4.5, u: s}
+  - {n: modulate, s: lin 0 100, u: '%'}
+  - {n: vintage, e: offon}
+  - {n: front/rear, e: vrev_front_rear}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 10000 20000, u: Hz}
+  - {n: lo multi, s: log 0.5 2.0}
+  - {n: hi multi, s: log 0.25 1.0}
+  7:
+  - {n: rev delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.1 20.0, u: s}
+  - {n: room size, s: lin 2 100, u: m}
+  - {n: density, s: lin 1 30}
+  - {n: early refl level, s: lin 0 100, u: '%'}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: low, s: log 0.1 10}
+  - {n: high, s: log 0.1 10}
+  - {n: low cut, s: log 10 500, u: Hz}
+  - {n: high cut, s: log 200 20000, u: Hz}
+  - {n: early refl l, s: lin 0 200, u: ms}
+  - {n: early refl r, s: lin 0 200, u: ms}
+  - {n: freeze, e: offon}
+  8:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 140 1000, u: ms}
+  - {n: attack, s: lin 0 30}
+  - {n: density, s: lin 1 50, u: Hz}
+  - {n: spread, s: lin 0 100}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi shelve freq, s: log 200 20000, u: Hz}
+  - {n: hi shelve gain, s: lin -30 0, u: dB}
+  - {n: diffuse, s: lin 1 30}
+  9:
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 140 1000, u: ms}
+  - {n: rise, s: lin 0 50}
+  - {n: diffuse, s: lin 1 30}
+  - {n: spread, s: lin 0 100}
+  - {n: level, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi shelve freq, s: log 200 20000, u: Hz}
+  - {n: hi shelve gain, s: lin -30 0, u: dB}
+  10:
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: time, s: lin 1 3000, u: ms}
+  - {n: mode, e: dly_mode}
+  - {n: factor l, e: dly_factor}
+  - {n: factor r, e: dly_factor}
+  - {n: offset lr, s: lin -100 100, u: ms}
+  - {n: low cut, s: log 10 500, u: Hz}
+  - {n: high cut, s: log 200 20000, u: Hz}
+  - {n: feed low cut, s: log 10 500, u: Hz}
+  - {n: feed l, s: lin 0 100, u: '%'}
+  - {n: feed r, s: lin 0 100, u: '%'}
+  - {n: feed high cut, s: log 200 20000, u: Hz}
+  11:
+  - {n: time base, s: lin 1 3000, u: ms}
+  - {n: gain base, s: lin 0 100, u: '%'}
+  - {n: pan base, s: lin -100 100, u: '%'}
+  - {n: feedback, s: lin 0 100, u: '%'}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: factor a, e: dly_factor}
+  - {n: gain a, s: lin 0 100, u: '%'}
+  - {n: pan a, s: lin -100 100, u: '%'}
+  - {n: factor b, e: dly_factor}
+  - {n: gain b, s: lin 0 100, u: '%'}
+  - {n: pan b, s: lin -100 100, u: '%'}
+  - {n: x-feed, e: offon}
+  - {n: mono, e: offon}
+  - {n: dry, e: offon}
+  12:
+  - {n: time base (tap), s: lin 1 3000, u: ms}
+  - {n: gain base, s: lin 0 100, u: '%'}
+  - {n: feedback, s: lin 0 100, u: '%'}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: spread, s: lin 0 6}
+  - {n: factor a, e: dly_factor}
+  - {n: gain a, s: lin 0 100, u: '%'}
+  - {n: factor b, e: dly_factor}
+  - {n: gain b, s: lin 0 100, u: '%'}
+  - {n: factor c, e: dly_factor}
+  - {n: gain c, s: lin 0 100, u: '%'}
+  - {n: x-feed, e: offon}
+  - {n: mono, e: offon}
+  - {n: dry, e: offon}
+  13:
+  - {n: speed, s: log 0.05 5.0, u: Hz}
+  - {n: width l, s: lin 0 100, u: '%'}
+  - {n: width r, s: lin 0 100, u: '%'}
+  - {n: delay l, s: log 0.5 50.0, u: ms}
+  - {n: delay r, s: log 0.5 50.0, u: ms}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: wave, s: lin 0 100, u: '%'}
+  - {n: spread, s: lin 0 100, u: '%'}
+  14:
+  - {n: speed, s: log 0.05 5.0, u: Hz}
+  - {n: width l, s: lin 0 100, u: '%'}
+  - {n: width r, s: lin 0 100, u: '%'}
+  - {n: delay l, s: log 0.5 20.0, u: ms}
+  - {n: delay r, s: log 0.5 20.0, u: ms}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: feed lo cut, s: log 10 500, u: Hz}
+  - {n: feed hi cut, s: log 200 20000, u: Hz}
+  - {n: feedback, s: lin -90 90, u: '%'}
+  15:
+  - {n: speed, s: log 0.05 5, u: Hz}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: resonance, s: lin 0 80, u: '%'}
+  - {n: base, s: lin 0 50}
+  - {n: stages, s: lin 2 12}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: wave, s: lin -50 50}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: envelope modulation, s: lin -100 100, u: '%'}
+  - {n: attack, s: log 10 1000, u: ms}
+  - {n: hold, s: log 1 2000, u: ms}
+  - {n: release, s: log 10 1000, u: ms}
+  16:
+  - {n: active, e: offon}
+  - {n: stereo, e: dimc_mode}
+  - {n: dry, e: offon}
+  - {n: mode 1, e: offon}
+  - {n: mode 2, e: offon}
+  - {n: mode 3, e: offon}
+  - {n: mode 4, e: offon}
+  17:
+  - {n: speed, s: log 0.05 20, u: Hz}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: resonance, s: lin 0 100, u: '%'}
+  - {n: base, s: log 20 15000, u: Hz}
+  - {n: mode, e: filt_mode}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: wave, e: filt_wave}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: envelope modulation, s: lin -100 100, u: '%'}
+  - {n: attack, s: log 10 250, u: ms}
+  - {n: release, s: log 10 500, u: ms}
+  - {n: drive, s: lin 0 100, u: '%'}
+  - {n: poles, e: filt_poles}
+  - {n: sidechain, e: offon}
+  18:
+  - {n: lo speed, s: log 0.1 4.0, u: Hz}
+  - {n: hi speed, s: log 2.0 10.0, u: Hz}
+  - {n: acceleration, s: lin 0 100, u: '%'}
+  - {n: distance, s: lin 0 100, u: '%'}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: stop, e: offon}
+  - {n: speed, e: rota_speed}
+  19:
+  - {n: speed, s: log 0.05 5.0, u: Hz}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: wave, s: lin -50 50}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: envelope speed, s: lin 0 100, u: '%'}
+  - {n: envelope depth, s: lin 0 100, u: '%'}
+  - {n: attack, s: log 10 1000, u: ms}
+  - {n: hold, s: log 1 2000, u: ms}
+  - {n: release, s: log 10 1000, u: ms}
+  20:
+  - {n: active a, e: offon}
+  - {n: range a, e: sub_range}
+  - {n: direct a, s: lin 0 100, u: '%'}
+  - {n: octave -1 a, s: lin 0 100, u: '%'}
+  - {n: octave -2 a, s: lin 0 100, u: '%'}
+  - {n: active b, e: offon}
+  - {n: range b, e: sub_range}
+  - {n: direct b, s: lin 0 100, u: '%'}
+  - {n: octave -1 b, s: lin 0 100, u: '%'}
+  - {n: octave -2 b, s: lin 0 100, u: '%'}
+  21:
+  - {n: time, s: lin 1 3000, u: ms}
+  - {n: pattern, e: mod_pattern}
+  - {n: feed hi cut, s: log 1000 20000, u: Hz}
+  - {n: feedback, s: lin 0 100, u: '%'}
+  - {n: cross feed, s: lin 0 100, u: '%'}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.1 5, u: s}
+  - {n: size, s: lin 2 100, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: mix, s: lin 0 100, u: '%'}
+  22:
+  - {n: speed, s: log 0.05 4, u: Hz}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: delay, s: log 0.5 50, u: ms}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: wave, s: lin 0 100, u: '%'}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.1 5, u: s}
+  - {n: size, s: lin 2 100, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: mix, s: lin 0 100, u: '%'}
+  23:
+  - {n: speed, s: log 0.05 4, u: Hz}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: delay, s: log 0.5 20, u: ms}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: feed, s: lin -90 90, u: '%'}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: pre delay, s: lin 0 200, u: ms}
+  - {n: decay, s: log 0.1 5, u: s}
+  - {n: size, s: lin 2 100, u: m}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: mix, s: lin 0 100, u: '%'}
+  24:
+  - {n: time, s: lin 1 3000, u: ms}
+  - {n: pattern, e: mod_pattern}
+  - {n: feed hi cut, s: log 1000 20000, u: Hz}
+  - {n: feedback, s: lin 0 100, u: '%'}
+  - {n: cross feed, s: lin 0 100, u: '%'}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: speed, s: log 0.05 4, u: Hz}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: delay, s: log 0.5 50, u: ms}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: wave, s: lin 0 100, u: '%'}
+  - {n: mix, s: lin 0 100, u: '%'}
+  25:
+  - {n: time, s: lin 1 3000, u: ms}
+  - {n: pattern, e: mod_pattern}
+  - {n: feed hi cut, s: log 1000 20000, u: Hz}
+  - {n: feedback, s: lin 0 100, u: '%'}
+  - {n: cross feed, s: lin 0 100, u: '%'}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: speed, s: log 0.05 4, u: Hz}
+  - {n: depth, s: lin 0 100, u: '%'}
+  - {n: delay, s: log 0.5 20, u: ms}
+  - {n: phase, s: lin 0 180, u: deg}
+  - {n: feed, s: lin -90 90, u: '%'}
+  - {n: mix, s: lin 0 100, u: '%'}
+  26:
+  - {n: time, s: lin 1 3000, u: ms}
+  - {n: delay, e: mod_delay}
+  - {n: feed, s: lin 0 100, u: '%'}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 200 20000, u: Hz}
+  - {n: depth rate, s: lin 0 100, u: '%'}
+  - {n: rate, s: log 0.05 10, u: Hz}
+  - {n: setup, e: mod_setup}
+  - {n: type, e: mod_type}
+  - {n: decay, s: lin 1 10}
+  - {n: damping, s: log 1000 20000, u: Hz}
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: mix, s: lin 0 100, u: '%'}
+  27:
+  - {n: 20 a, s: lin -15 15, u: dB}
+  - {n: 25 a, s: lin -15 15, u: dB}
+  - {n: 31.5 a, s: lin -15 15, u: dB}
+  - {n: 40 a, s: lin -15 15, u: dB}
+  - {n: 50 a, s: lin -15 15, u: dB}
+  - {n: 63 a, s: lin -15 15, u: dB}
+  - {n: 80 a, s: lin -15 15, u: dB}
+  - {n: 100 a, s: lin -15 15, u: dB}
+  - {n: 125 a, s: lin -15 15, u: dB}
+  - {n: 160 a, s: lin -15 15, u: dB}
+  - {n: 200 a, s: lin -15 15, u: dB}
+  - {n: 250 a, s: lin -15 15, u: dB}
+  - {n: 315 a, s: lin -15 15, u: dB}
+  - {n: 400 a, s: lin -15 15, u: dB}
+  - {n: 500 a, s: lin -15 15, u: dB}
+  - {n: 630 a, s: lin -15 15, u: dB}
+  - {n: 800 a, s: lin -15 15, u: dB}
+  - {n: 1k a, s: lin -15 15, u: dB}
+  - {n: 1k25 a, s: lin -15 15, u: dB}
+  - {n: 1k6 a, s: lin -15 15, u: dB}
+  - {n: 2k a, s: lin -15 15, u: dB}
+  - {n: 2k5 a, s: lin -15 15, u: dB}
+  - {n: 3k15 a, s: lin -15 15, u: dB}
+  - {n: 4k a, s: lin -15 15, u: dB}
+  - {n: 5k a, s: lin -15 15, u: dB}
+  - {n: 6k3 a, s: lin -15 15, u: dB}
+  - {n: 8k a, s: lin -15 15, u: dB}
+  - {n: 10k a, s: lin -15 15, u: dB}
+  - {n: 12k5 a, s: lin -15 15, u: dB}
+  - {n: 16k a, s: lin -15 15, u: dB}
+  - {n: 20k a, s: lin -15 15, u: dB}
+  - {n: master a, s: lin -15 15, u: dB}
+  - {n: 20 b, s: lin -15 15, u: dB}
+  - {n: 25 b, s: lin -15 15, u: dB}
+  - {n: 31.5 b, s: lin -15 15, u: dB}
+  - {n: 40 b, s: lin -15 15, u: dB}
+  - {n: 50 b, s: lin -15 15, u: dB}
+  - {n: 63 b, s: lin -15 15, u: dB}
+  - {n: 80 b, s: lin -15 15, u: dB}
+  - {n: 100 b, s: lin -15 15, u: dB}
+  - {n: 125 b, s: lin -15 15, u: dB}
+  - {n: 160 b, s: lin -15 15, u: dB}
+  - {n: 200 b, s: lin -15 15, u: dB}
+  - {n: 250 b, s: lin -15 15, u: dB}
+  - {n: 315 b, s: lin -15 15, u: dB}
+  - {n: 400 b, s: lin -15 15, u: dB}
+  - {n: 500 b, s: lin -15 15, u: dB}
+  - {n: 630 b, s: lin -15 15, u: dB}
+  - {n: 800 b, s: lin -15 15, u: dB}
+  - {n: 1k b, s: lin -15 15, u: dB}
+  - {n: 1k25 b, s: lin -15 15, u: dB}
+  - {n: 1k6 b, s: lin -15 15, u: dB}
+  - {n: 2k b, s: lin -15 15, u: dB}
+  - {n: 2k5 b, s: lin -15 15, u: dB}
+  - {n: 3k15 b, s: lin -15 15, u: dB}
+  - {n: 4k b, s: lin -15 15, u: dB}
+  - {n: 5k b, s: lin -15 15, u: dB}
+  - {n: 6k3 b, s: lin -15 15, u: dB}
+  - {n: 8k b, s: lin -15 15, u: dB}
+  - {n: 10k b, s: lin -15 15, u: dB}
+  - {n: 12k5 b, s: lin -15 15, u: dB}
+  - {n: 16k b, s: lin -15 15, u: dB}
+  - {n: 20k b, s: lin -15 15, u: dB}
+  - {n: master b, s: lin -15 15, u: dB}
+  28:
+  - {n: '20', s: lin -15 15, u: dB}
+  - {n: '25', s: lin -15 15, u: dB}
+  - {n: '31.5', s: lin -15 15, u: dB}
+  - {n: '40', s: lin -15 15, u: dB}
+  - {n: '50', s: lin -15 15, u: dB}
+  - {n: '63', s: lin -15 15, u: dB}
+  - {n: '80', s: lin -15 15, u: dB}
+  - {n: '100', s: lin -15 15, u: dB}
+  - {n: '125', s: lin -15 15, u: dB}
+  - {n: '160', s: lin -15 15, u: dB}
+  - {n: '200', s: lin -15 15, u: dB}
+  - {n: '250', s: lin -15 15, u: dB}
+  - {n: '315', s: lin -15 15, u: dB}
+  - {n: '400', s: lin -15 15, u: dB}
+  - {n: '500', s: lin -15 15, u: dB}
+  - {n: '630', s: lin -15 15, u: dB}
+  - {n: '800', s: lin -15 15, u: dB}
+  - {n: 1k, s: lin -15 15, u: dB}
+  - {n: 1k25, s: lin -15 15, u: dB}
+  - {n: 1k6, s: lin -15 15, u: dB}
+  - {n: 2k, s: lin -15 15, u: dB}
+  - {n: 2k5, s: lin -15 15, u: dB}
+  - {n: 3k15, s: lin -15 15, u: dB}
+  - {n: 4k, s: lin -15 15, u: dB}
+  - {n: 5k, s: lin -15 15, u: dB}
+  - {n: 6k3, s: lin -15 15, u: dB}
+  - {n: 8k, s: lin -15 15, u: dB}
+  - {n: 10k, s: lin -15 15, u: dB}
+  - {n: 12k5, s: lin -15 15, u: dB}
+  - {n: 16k, s: lin -15 15, u: dB}
+  - {n: 20k, s: lin -15 15, u: dB}
+  - {n: master, s: lin -15 15, u: dB}
+  29:
+  - {n: 20 a, s: lin -15 15, u: dB}
+  - {n: 25 a, s: lin -15 15, u: dB}
+  - {n: 31.5 a, s: lin -15 15, u: dB}
+  - {n: 40 a, s: lin -15 15, u: dB}
+  - {n: 50 a, s: lin -15 15, u: dB}
+  - {n: 63 a, s: lin -15 15, u: dB}
+  - {n: 80 a, s: lin -15 15, u: dB}
+  - {n: 100 a, s: lin -15 15, u: dB}
+  - {n: 125 a, s: lin -15 15, u: dB}
+  - {n: 160 a, s: lin -15 15, u: dB}
+  - {n: 200 a, s: lin -15 15, u: dB}
+  - {n: 250 a, s: lin -15 15, u: dB}
+  - {n: 315 a, s: lin -15 15, u: dB}
+  - {n: 400 a, s: lin -15 15, u: dB}
+  - {n: 500 a, s: lin -15 15, u: dB}
+  - {n: 630 a, s: lin -15 15, u: dB}
+  - {n: 800 a, s: lin -15 15, u: dB}
+  - {n: 1k a, s: lin -15 15, u: dB}
+  - {n: 1k25 a, s: lin -15 15, u: dB}
+  - {n: 1k6 a, s: lin -15 15, u: dB}
+  - {n: 2k a, s: lin -15 15, u: dB}
+  - {n: 2k5 a, s: lin -15 15, u: dB}
+  - {n: 3k15 a, s: lin -15 15, u: dB}
+  - {n: 4k a, s: lin -15 15, u: dB}
+  - {n: 5k a, s: lin -15 15, u: dB}
+  - {n: 6k3 a, s: lin -15 15, u: dB}
+  - {n: 8k a, s: lin -15 15, u: dB}
+  - {n: 10k a, s: lin -15 15, u: dB}
+  - {n: 12k5 a, s: lin -15 15, u: dB}
+  - {n: 16k a, s: lin -15 15, u: dB}
+  - {n: 20k a, s: lin -15 15, u: dB}
+  - {n: master a, s: lin -15 15, u: dB}
+  - {n: 20 b, s: lin -15 15, u: dB}
+  - {n: 25 b, s: lin -15 15, u: dB}
+  - {n: 31.5 b, s: lin -15 15, u: dB}
+  - {n: 40 b, s: lin -15 15, u: dB}
+  - {n: 50 b, s: lin -15 15, u: dB}
+  - {n: 63 b, s: lin -15 15, u: dB}
+  - {n: 80 b, s: lin -15 15, u: dB}
+  - {n: 100 b, s: lin -15 15, u: dB}
+  - {n: 125 b, s: lin -15 15, u: dB}
+  - {n: 160 b, s: lin -15 15, u: dB}
+  - {n: 200 b, s: lin -15 15, u: dB}
+  - {n: 250 b, s: lin -15 15, u: dB}
+  - {n: 315 b, s: lin -15 15, u: dB}
+  - {n: 400 b, s: lin -15 15, u: dB}
+  - {n: 500 b, s: lin -15 15, u: dB}
+  - {n: 630 b, s: lin -15 15, u: dB}
+  - {n: 800 b, s: lin -15 15, u: dB}
+  - {n: 1k b, s: lin -15 15, u: dB}
+  - {n: 1k25 b, s: lin -15 15, u: dB}
+  - {n: 1k6 b, s: lin -15 15, u: dB}
+  - {n: 2k b, s: lin -15 15, u: dB}
+  - {n: 2k5 b, s: lin -15 15, u: dB}
+  - {n: 3k15 b, s: lin -15 15, u: dB}
+  - {n: 4k b, s: lin -15 15, u: dB}
+  - {n: 5k b, s: lin -15 15, u: dB}
+  - {n: 6k3 b, s: lin -15 15, u: dB}
+  - {n: 8k b, s: lin -15 15, u: dB}
+  - {n: 10k b, s: lin -15 15, u: dB}
+  - {n: 12k5 b, s: lin -15 15, u: dB}
+  - {n: 16k b, s: lin -15 15, u: dB}
+  - {n: 20k b, s: lin -15 15, u: dB}
+  - {n: master b, s: lin -15 15, u: dB}
+  30:
+  - {n: '20', s: lin -15 15, u: dB}
+  - {n: '25', s: lin -15 15, u: dB}
+  - {n: '31.5', s: lin -15 15, u: dB}
+  - {n: '40', s: lin -15 15, u: dB}
+  - {n: '50', s: lin -15 15, u: dB}
+  - {n: '63', s: lin -15 15, u: dB}
+  - {n: '80', s: lin -15 15, u: dB}
+  - {n: '100', s: lin -15 15, u: dB}
+  - {n: '125', s: lin -15 15, u: dB}
+  - {n: '160', s: lin -15 15, u: dB}
+  - {n: '200', s: lin -15 15, u: dB}
+  - {n: '250', s: lin -15 15, u: dB}
+  - {n: '315', s: lin -15 15, u: dB}
+  - {n: '400', s: lin -15 15, u: dB}
+  - {n: '500', s: lin -15 15, u: dB}
+  - {n: '630', s: lin -15 15, u: dB}
+  - {n: '800', s: lin -15 15, u: dB}
+  - {n: 1k, s: lin -15 15, u: dB}
+  - {n: 1k25, s: lin -15 15, u: dB}
+  - {n: 1k6, s: lin -15 15, u: dB}
+  - {n: 2k, s: lin -15 15, u: dB}
+  - {n: 2k5, s: lin -15 15, u: dB}
+  - {n: 3k15, s: lin -15 15, u: dB}
+  - {n: 4k, s: lin -15 15, u: dB}
+  - {n: 5k, s: lin -15 15, u: dB}
+  - {n: 6k3, s: lin -15 15, u: dB}
+  - {n: 8k, s: lin -15 15, u: dB}
+  - {n: 10k, s: lin -15 15, u: dB}
+  - {n: 12k5, s: lin -15 15, u: dB}
+  - {n: 16k, s: lin -15 15, u: dB}
+  - {n: 20k, s: lin -15 15, u: dB}
+  - {n: master, s: lin -15 15, u: dB}
+  31:
+  - {n: lo band a, s: lin 0 50}
+  - {n: hi band a, s: lin 0 50}
+  - {n: lo band b, s: lin 0 50}
+  - {n: hi band b, s: lin 0 50}
+  - {n: voice a, e: voice}
+  - {n: voice b, e: voice}
+  32:
+  - {n: lo band l, s: lin 0 50}
+  - {n: hi band l, s: lin 0 50}
+  - {n: lo band r, s: lin 0 50}
+  - {n: hi band r, s: lin 0 50}
+  - {n: voice, e: voice}
+  - {n: mode, e: st_ms}
+  33:
+  - {n: active, e: offon}
+  - {n: gain, s: lin -12 12, u: dB}
+  - {n: lo boost, s: lin 0 10}
+  - {n: lo freq, e: xtec1_lofreq, u: Hz}
+  - {n: lo atten, s: lin 0 10}
+  - {n: hi bandwidth, s: lin 0 10}
+  - {n: hi boost, s: lin 0 10}
+  - {n: hi freq, e: xtec1_hifreq, u: Hz}
+  - {n: hi atten, s: lin 0 10}
+  - {n: atten freq, e: xtec1_attenfreq, u: Hz}
+  - {n: transformer, e: offon}
+  34:
+  - {n: active a, e: offon}
+  - {n: gain a, s: lin -12 12, u: dB}
+  - {n: lo boost a, s: lin 0 10}
+  - {n: lo freq a, e: xtec1_lofreq, u: Hz}
+  - {n: lo atten a, s: lin 0 10}
+  - {n: hi bandwidth a, s: lin 0 10}
+  - {n: hi boost a, s: lin 0 10}
+  - {n: hi freq a, e: xtec1_hifreq, u: Hz}
+  - {n: hi atten a, s: lin 0 10}
+  - {n: atten freq a, e: xtec1_attenfreq, u: Hz}
+  - {n: transformer a, e: offon}
+  - {n: active b, e: offon}
+  - {n: gain b, s: lin -12 12, u: dB}
+  - {n: lo boost b, s: lin 0 10}
+  - {n: lo freq b, e: xtec1_lofreq, u: Hz}
+  - {n: lo atten b, s: lin 0 10}
+  - {n: hi bandwidth b, s: lin 0 10}
+  - {n: hi boost b, s: lin 0 10}
+  - {n: hi freq b, e: xtec1_hifreq, u: Hz}
+  - {n: hi atten b, s: lin 0 10}
+  - {n: atten freq b, e: xtec1_attenfreq, u: Hz}
+  - {n: transformer b, e: offon}
+  35:
+  - {n: active, e: offon}
+  - {n: gain, s: lin -12 12, u: dB}
+  - {n: lo freq, e: xtec5_lofreq, u: Hz}
+  - {n: lo boost, s: lin 0 10}
+  - {n: mid freq, e: xtec5_midfreq, u: Hz}
+  - {n: mid cut, s: lin 0 10}
+  - {n: hi freq, e: xtec5_hifreq, u: Hz}
+  - {n: hi boost, s: lin 0 10}
+  - {n: transformer, e: offon}
+  36:
+  - {n: active a, e: offon}
+  - {n: gain a, s: lin -12 12, u: dB}
+  - {n: lo freq a, e: xtec5_lofreq, u: Hz}
+  - {n: lo boost a, s: lin 0 10}
+  - {n: mid freq a, e: xtec5_midfreq, u: Hz}
+  - {n: mid cut a, s: lin 0 10}
+  - {n: hi freq a, e: xtec5_hifreq, u: Hz}
+  - {n: hi boost a, s: lin 0 10}
+  - {n: transformer a, e: offon}
+  - {n: active b, e: offon}
+  - {n: gain b, s: lin -12 12, u: dB}
+  - {n: lo freq b, e: xtec5_lofreq, u: Hz}
+  - {n: lo boost b, s: lin 0 10}
+  - {n: mid freq b, e: xtec5_midfreq, u: Hz}
+  - {n: mid cut b, s: lin 0 10}
+  - {n: hi freq b, e: xtec5_hifreq, u: Hz}
+  - {n: hi boost b, s: lin 0 10}
+  - {n: transformer b, e: offon}
+  37:
+  - {n: attack a, s: lin -100 100, u: '%'}
+  - {n: sustain a, s: lin -100 100, u: '%'}
+  - {n: gain a, s: lin -24 24, u: dB}
+  - {n: attack b, s: lin -100 100, u: '%'}
+  - {n: sustain b, s: lin -100 100, u: '%'}
+  - {n: gain b, s: lin -24 24, u: dB}
+  38:
+  - {n: input gain, s: lin 0 18, u: dB}
+  - {n: out gain, s: lin -18 0, u: dB}
+  - {n: squeeze, s: lin 0 100, u: '%'}
+  - {n: knee, s: lin 0 10, u: dB}
+  - {n: attack, s: log 0.05 1, u: ms}
+  - {n: release, s: log 20 2000, u: ms}
+  - {n: stereo link, e: offon}
+  - {n: auto gain, e: offon}
+  39:
+  - {n: active, e: offon}
+  - {n: band solo, e: cmb_solo}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: attack, s: lin 0 19}
+  - {n: release, s: log 20 3000, u: ms}
+  - {n: autorelease, e: offon}
+  - {n: sbc speed, s: lin 0 10}
+  - {n: sbc on, e: offon}
+  - {n: xover, s: lin -50 50}
+  - {n: xover slope, e: cmb_slope}
+  - {n: global ratio, e: cmb_ratio}
+  - {n: trim threshold, s: lin -40 0, u: dB}
+  - {n: trim gain, s: lin -10 10, u: dB}
+  - {n: low band threshold, s: lin -10 10, u: dB}
+  - {n: low band gain, s: lin -10 10, u: dB}
+  - {n: low band lock, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: low-mid band threshold, s: lin -10 10, u: dB}
+  - {n: low-mid band gain, s: lin -10 10, u: dB}
+  - {n: low-mid band lock, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: mid band threshold, s: lin -10 10, u: dB}
+  - {n: mid band gain, s: lin -10 10, u: dB}
+  - {n: mid band lock, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: hi-mid band threshold, s: lin -10 10, u: dB}
+  - {n: hi-mid band gain, s: lin -10 10, u: dB}
+  - {n: hi-mid band lock, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: high band threshold, s: lin -10 10, u: dB}
+  - {n: high band gain, s: lin -10 10, u: dB}
+  - {n: high band lock, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: meter mode, e: cmb_meter}
+  40:
+  - {n: active a, e: offon}
+  - {n: band solo a, e: cmb_solo}
+  - {n: mix a, s: lin 0 100, u: '%'}
+  - {n: attack a, s: lin 0 19}
+  - {n: release a, s: log 20 3000, u: ms}
+  - {n: autorelease a, e: offon}
+  - {n: sbc speed a, s: lin 0 10}
+  - {n: sbc on a, e: offon}
+  - {n: xover a, s: lin -50 50}
+  - {n: xover slope a, e: cmb_slope}
+  - {n: global ratio a, e: cmb_ratio}
+  - {n: trim threshold a, s: lin -40 0, u: dB}
+  - {n: trim gain a, s: lin -10 10, u: dB}
+  - {n: low band threshold a, s: lin -10 10, u: dB}
+  - {n: low band gain a, s: lin -10 10, u: dB}
+  - {n: low band lock a, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: low-mid band threshold a, s: lin -10 10, u: dB}
+  - {n: low-mid band gain a, s: lin -10 10, u: dB}
+  - {n: low-mid band lock a, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: mid band threshold a, s: lin -10 10, u: dB}
+  - {n: mid band gain a, s: lin -10 10, u: dB}
+  - {n: mid band lock a, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: hi-mid band threshold a, s: lin -10 10, u: dB}
+  - {n: hi-mid band gain a, s: lin -10 10, u: dB}
+  - {n: hi-mid band lock a, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: high band threshold a, s: lin -10 10, u: dB}
+  - {n: high band gain a, s: lin -10 10, u: dB}
+  - {n: high band lock a, s: lin 0 1, notes: 'switch carried by a float on the XR18: 0 or 1'}
+  - {n: meter mode a, e: cmb_meter}
+  - {n: active b, e: offon}
+  - {n: band solo b, e: cmb_solo}
+  - {n: mix b, s: lin 0 100, u: '%'}
+  - {n: attack b, s: lin 0 19}
+  - {n: release b, s: log 20 3000, u: ms}
+  - {n: autorelease b, e: offon}
+  - {n: sbc speed b, s: lin 0 10}
+  - {n: sbc on b, e: offon}
+  - {n: xover b, s: lin -50 50}
+  - {n: xover slope b, e: cmb_slope}
+  - {n: global ratio b, e: cmb_ratio}
+  - {n: trim threshold b, s: lin -40 0, u: dB}
+  - {n: trim gain b, s: lin -10 10, u: dB}
+  - {n: low band threshold b, s: lin -10 10, u: dB}
+  - {n: low band gain b, s: lin -10 10, u: dB}
+  - {n: low band lock b, s: lin 0 1, notes: 'switch carried by b float on the XR18: 0 or 1'}
+  - {n: low-mid band threshold b, s: lin -10 10, u: dB}
+  - {n: low-mid band gain b, s: lin -10 10, u: dB}
+  - {n: low-mid band lock b, s: lin 0 1, notes: 'switch carried by b float on the XR18: 0 or 1'}
+  - {n: mid band threshold b, s: lin -10 10, u: dB}
+  - {n: mid band gain b, s: lin -10 10, u: dB}
+  - {n: mid band lock b, s: lin 0 1, notes: 'switch carried by b float on the XR18: 0 or 1'}
+  - {n: hi-mid band threshold b, s: lin -10 10, u: dB}
+  - {n: hi-mid band gain b, s: lin -10 10, u: dB}
+  - {n: hi-mid band lock b, s: lin 0 1, notes: 'switch carried by b float on the XR18: 0 or 1'}
+  - {n: high band threshold b, s: lin -10 10, u: dB}
+  - {n: high band gain b, s: lin -10 10, u: dB}
+  - {n: high band lock b, s: lin 0 1, notes: 'switch carried by b float on the XR18: 0 or 1'}
+  - {n: meter mode b, e: cmb_meter}
+  41:
+  - {n: active, e: offon}
+  - {n: input gain, s: lin -20 0, u: dB}
+  - {n: threshold, s: lin 0 10}
+  - {n: time, s: lin 1 6}
+  - {n: bias, s: lin 0 100, u: '%'}
+  - {n: output gain, s: lin -18 6, u: dB}
+  - {n: balance, s: lin -100 100, u: '%'}
+  42:
+  - {n: active, e: offon}
+  - {n: input gain m, s: lin -20 0, u: dB}
+  - {n: threshold m, s: lin 0 10}
+  - {n: time m, s: lin 1 6}
+  - {n: bias m, s: lin 0 100, u: '%'}
+  - {n: output gain m, s: lin -18 6, u: dB}
+  - {n: balance m, s: lin -100 100, u: '%'}
+  - {n: input gain s, s: lin -20 0, u: dB}
+  - {n: threshold s, s: lin 0 10}
+  - {n: time s, s: lin 1 6}
+  - {n: bias s, s: lin 0 100, u: '%'}
+  - {n: output gain s, s: lin -18 6, u: dB}
+  - {n: balance s, s: lin -100 100, u: '%'}
+  43:
+  - {n: active a, e: offon}
+  - {n: input gain a, s: lin -20 0, u: dB}
+  - {n: threshold a, s: lin 0 10}
+  - {n: time a, s: lin 1 6}
+  - {n: bias a, s: lin 0 100, u: '%'}
+  - {n: output gain a, s: lin -18 6, u: dB}
+  - {n: balance a, s: lin -100 100, u: '%'}
+  - {n: active b, e: offon}
+  - {n: input gain b, s: lin -20 0, u: dB}
+  - {n: threshold b, s: lin 0 10}
+  - {n: time b, s: lin 1 6}
+  - {n: bias b, s: lin 0 100, u: '%'}
+  - {n: output gain b, s: lin -18 6, u: dB}
+  - {n: balance b, s: lin -100 100, u: '%'}
+  44:
+  - {n: active, e: offon}
+  - {n: gain, s: lin 0 100, u: '%'}
+  - {n: peak reduction, s: lin 0 100, u: '%'}
+  - {n: mode, e: lec_mode}
+  - {n: output gain, s: lin -18 6, u: dB}
+  45:
+  - {n: active a, e: offon}
+  - {n: gain a, s: lin 0 100, u: '%'}
+  - {n: peak reduction a, s: lin 0 100, u: '%'}
+  - {n: mode a, e: lec_mode}
+  - {n: output gain a, s: lin -18 6, u: dB}
+  - {n: active b, e: offon}
+  - {n: gain b, s: lin 0 100, u: '%'}
+  - {n: peak reduction b, s: lin 0 100, u: '%'}
+  - {n: mode b, e: lec_mode}
+  - {n: output gain b, s: lin -18 6, u: dB}
+  46:
+  - {n: active, e: offon}
+  - {n: input, s: lin -48 0, u: dB}
+  - {n: output, s: lin -48 0, u: dB}
+  - {n: attack, s: lin 1 7}
+  - {n: release, s: lin 1 7}
+  - {n: ratio, e: ulc_ratio}
+  47:
+  - {n: active a, e: offon}
+  - {n: input a, s: lin -48 0, u: dB}
+  - {n: output a, s: lin -48 0, u: dB}
+  - {n: attack a, s: lin 1 7}
+  - {n: release a, s: lin 1 7}
+  - {n: ratio a, e: ulc_ratio}
+  - {n: active b, e: offon}
+  - {n: input b, s: lin -48 0, u: dB}
+  - {n: output b, s: lin -48 0, u: dB}
+  - {n: attack b, s: lin 1 7}
+  - {n: release b, s: lin 1 7}
+  - {n: ratio b, e: ulc_ratio}
+  48:
+  - {n: out gain a, s: lin -12 12, u: dB}
+  - {n: bass gain a, s: lin 0 100, u: '%'}
+  - {n: bass freq a, s: lin 1 50}
+  - {n: mid gain a, s: lin 0 100, u: '%'}
+  - {n: mid q a, s: lin 1 50}
+  - {n: hi gain a, s: lin 0 100, u: '%'}
+  - {n: hi freq a, s: lin 1 50}
+  - {n: solo a, e: offon}
+  - {n: out gain b, s: lin -12 12, u: dB}
+  - {n: bass gain b, s: lin 0 100, u: '%'}
+  - {n: bass freq b, s: lin 1 50}
+  - {n: mid gain b, s: lin 0 100, u: '%'}
+  - {n: mid q b, s: lin 1 50}
+  - {n: hi gain b, s: lin 0 100, u: '%'}
+  - {n: hi freq b, s: lin 1 50}
+  - {n: solo b, e: offon}
+  49:
+  - {n: out gain, s: lin -12 12, u: dB}
+  - {n: spread, s: lin 0 100, u: '%'}
+  - {n: bass gain, s: lin 0 100, u: '%'}
+  - {n: bass freq, s: lin 1 50}
+  - {n: mid gain, s: lin 0 100, u: '%'}
+  - {n: mid q, s: lin 1 50}
+  - {n: hi gain, s: lin 0 100, u: '%'}
+  - {n: hi freq, s: lin 1 50}
+  - {n: solo, e: offon}
+  50:
+  - {n: tune a, s: log 1000 10000, u: Hz}
+  - {n: peak a, s: lin 0 100, u: '%'}
+  - {n: zero fill a, s: lin 0 100, u: '%'}
+  - {n: timbre a, s: lin -50 50}
+  - {n: harmonics a, s: lin 0 100, u: '%'}
+  - {n: mix a, s: lin 0 100, u: '%'}
+  - {n: solo a, e: offon}
+  - {n: tune b, s: log 1000 10000, u: Hz}
+  - {n: peak b, s: lin 0 100, u: '%'}
+  - {n: zero fill b, s: lin 0 100, u: '%'}
+  - {n: timbre b, s: lin -50 50}
+  - {n: harmonics b, s: lin 0 100, u: '%'}
+  - {n: mix b, s: lin 0 100, u: '%'}
+  - {n: solo b, e: offon}
+  51:
+  - {n: tune, s: log 1000 10000, u: Hz}
+  - {n: peak, s: lin 0 100, u: '%'}
+  - {n: zero fill, s: lin 0 100, u: '%'}
+  - {n: timbre, s: lin -50 50}
+  - {n: harmonics, s: lin 0 100, u: '%'}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: solo, e: offon}
+  52:
+  - {n: balance, s: lin -100 100, u: '%'}
+  - {n: mono pan, s: lin -100 100, u: '%'}
+  - {n: stereo pan, s: lin -100 100, u: '%'}
+  - {n: shv gain, s: lin 0 12, u: dB}
+  - {n: shv freq, s: log 100 1000, u: Hz}
+  - {n: shv q, s: log 1 10}
+  - {n: out gain, s: lin -12 12, u: dB}
+  53:
+  - {n: active, e: offon}
+  - {n: input mode, e: st_ms}
+  - {n: output mode, e: st_ms}
+  - {n: stereo spread, s: lin -50 50}
+  - {n: lmf spread, s: lin -50 50}
+  - {n: balance, s: lin -50 50}
+  - {n: center distance, s: lin -50 50}
+  - {n: output gain, s: lin -12 12, u: dB}
+  54:
+  - {n: active a, e: offon}
+  - {n: lo contour a, s: lin 0 10}
+  - {n: process a, s: lin 0 10}
+  - {n: gain a, s: lin -12 12, u: dB}
+  - {n: active b, e: offon}
+  - {n: lo contour b, s: lin 0 10}
+  - {n: process b, s: lin 0 10}
+  - {n: gain b, s: lin -12 12, u: dB}
+  55:
+  - {n: preamp a, s: lin 0 10}
+  - {n: buzz a, s: lin 0 10}
+  - {n: punch a, s: lin 0 10}
+  - {n: crunch a, s: lin 0 10}
+  - {n: drive a, s: lin 0 10}
+  - {n: level a, s: lin 0 10}
+  - {n: low a, s: lin 0 10}
+  - {n: high a, s: lin 0 10}
+  - {n: cabinet a, e: offon}
+  - {n: preamp b, s: lin 0 10}
+  - {n: buzz b, s: lin 0 10}
+  - {n: punch b, s: lin 0 10}
+  - {n: crunch b, s: lin 0 10}
+  - {n: drive b, s: lin 0 10}
+  - {n: level b, s: lin 0 10}
+  - {n: low b, s: lin 0 10}
+  - {n: high b, s: lin 0 10}
+  - {n: cabinet b, e: offon}
+  56:
+  - {n: preamp, s: lin 0 10}
+  - {n: buzz, s: lin 0 10}
+  - {n: punch, s: lin 0 10}
+  - {n: crunch, s: lin 0 10}
+  - {n: drive, s: lin 0 10}
+  - {n: level, s: lin 0 10}
+  - {n: low, s: lin 0 10}
+  - {n: high, s: lin 0 10}
+  - {n: cabinet, e: offon}
+  57:
+  - {n: drive a, s: lin 0 100, u: '%'}
+  - {n: even a, s: lin 0 50, u: '%'}
+  - {n: odd a, s: lin 0 50, u: '%'}
+  - {n: gain a, s: lin -12 12, u: dB}
+  - {n: lo cut a, s: log 20 200, u: Hz}
+  - {n: hi cut a, s: log 4000 20000, u: Hz}
+  - {n: bass gain a, s: lin -12 12, u: dB}
+  - {n: bass freq a, s: log 50 400, u: Hz}
+  - {n: treble gain a, s: lin -12 12, u: dB}
+  - {n: treble freq a, s: log 1000 10000, u: Hz}
+  - {n: drive b, s: lin 0 100, u: '%'}
+  - {n: even b, s: lin 0 50, u: '%'}
+  - {n: odd b, s: lin 0 50, u: '%'}
+  - {n: gain b, s: lin -12 12, u: dB}
+  - {n: lo cut b, s: log 20 200, u: Hz}
+  - {n: hi cut b, s: log 4000 20000, u: Hz}
+  - {n: bass gain b, s: lin -12 12, u: dB}
+  - {n: bass freq b, s: log 50 400, u: Hz}
+  - {n: treble gain b, s: lin -12 12, u: dB}
+  - {n: treble freq b, s: log 1000 10000, u: Hz}
+  58:
+  - {n: drive, s: lin 0 100, u: '%'}
+  - {n: even, s: lin 0 50, u: '%'}
+  - {n: odd, s: lin 0 50, u: '%'}
+  - {n: gain, s: lin -12 12, u: dB}
+  - {n: lo cut, s: log 20 200, u: Hz}
+  - {n: hi cut, s: log 4000 20000, u: Hz}
+  - {n: bass gain, s: lin -12 12, u: dB}
+  - {n: bass freq, s: log 50 400, u: Hz}
+  - {n: treble gain, s: lin -12 12, u: dB}
+  - {n: treble freq, s: log 1000 10000, u: Hz}
+  59:
+  - {n: semitone a, s: lin -12 12}
+  - {n: cent a, s: lin -50 50}
+  - {n: delay a, s: log 1 500, u: ms}
+  - {n: gain a, s: lin 0 100, u: '%'}
+  - {n: pan a, s: lin -100 100, u: '%'}
+  - {n: mix, s: lin 0 100, u: '%'}
+  - {n: semitone b, s: lin -12 12}
+  - {n: cent b, s: lin -50 50}
+  - {n: delay b, s: log 1 500, u: ms}
+  - {n: gain b, s: lin 0 100, u: '%'}
+  - {n: pan b, s: lin -100 100, u: '%'}
+  - {n: hi cut, s: log 2000 20000, u: Hz}
+  60:
+  - {n: semitone, s: lin -12 12}
+  - {n: cent, s: lin -50 50}
+  - {n: delay, s: log 1 500, u: ms}
+  - {n: lo cut, s: log 10 500, u: Hz}
+  - {n: hi cut, s: log 2000 20000, u: Hz}
+  - {n: mix, s: lin 0 100, u: '%'}

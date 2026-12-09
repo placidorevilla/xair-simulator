@@ -1,0 +1,350 @@
+# Node (multi-argument) queries of the XR18, as used by X-Air Edit. Observed on a real console
+# talking to X-Air Edit (docs/PROTOCOL.md). A node query is the bare path of a group (e.g. /ch/01/config); the mixer
+# answers with the SAME address and every value of the group as arguments, in the wire order below.
+#   node   path template ({01..16} ranges, {a,b} lists); the same syntax as the catalog sources
+#   args   leaf names (relative to the node) in wire order; '_' = value with no leaf address (kept opaque)
+#   array  args are the indexed leaves <node>/<start..start+count-1> (zero padded to `width`)
+#   tags   OSC type tags of the reply ('f*' = all float)
+#   conf   verified = order proven by value matching against a full dump / observed SETs
+#          prior    = order assumed (X32 convention) - re-check with a write probe; none left since the 2026-12 write probe
+#          partial  = type tags differ per FX type
+- node: /-prefs
+  args: [clockrate, ponmute, usbifcmode, midiconfig, name, playnext, hardmute, dcamute]   # not alphabetical (write probe)
+  tags: iiiisiii
+  conf: verified
+- node: /-prefs/ap
+  args: [security, ssid, key, channel]
+  tags: issi
+  conf: verified
+- node: /-prefs/is
+  args: [security, ssid, key, mode]
+  tags: issi
+  conf: verified
+- node: /-prefs/is/addr
+  array: {count: 4, start: 0, width: 1}
+  tags: i*
+  conf: verified
+- node: /-prefs/is/gateway
+  array: {count: 4, start: 0, width: 1}
+  tags: i*
+  conf: verified
+- node: /-prefs/is/mask
+  array: {count: 4, start: 0, width: 1}
+  tags: i*
+  conf: verified
+- node: /-prefs/lan
+  args: [mode]
+  tags: i
+  conf: verified
+- node: /-prefs/lan/addr
+  array: {count: 4, start: 0, width: 1}
+  tags: i*
+  conf: verified
+- node: /-prefs/lan/gateway
+  array: {count: 4, start: 0, width: 1}
+  tags: i*
+  conf: verified
+- node: /-prefs/lan/mask
+  array: {count: 4, start: 0, width: 1}
+  tags: i*
+  conf: verified
+- node: /-prefs/rta
+  args: [det, decay]
+  tags: if
+  conf: verified
+- node: /-snap
+  args: [name, index, _, _, _]
+  tags: siiii
+  conf: verified
+- node: /-snap/{01..64}
+  args: [name, scope]
+  tags: ss
+  conf: verified
+- node: /-stat/rta
+  args: [source, pos]
+  tags: ii
+  conf: verified
+- node: /-stat
+  args: [solo, keysolo, autosave, netmode, usbmounted]
+  tags: iiiii
+  conf: verified
+- node: /-stat/tape
+  args: [state, file, etime, rtime]      # answered by the XR18 too, although it has no stick
+  tags: isii
+  conf: verified
+- node: /-stat/usb
+  args: [path, count]
+  tags: si
+  conf: verified
+- node: /-stat/solosw
+  array: {count: 54, start: 1, width: 2}
+  tags: i*
+  conf: verified
+- node: /bus/{1..6}/config
+  args: [name, color]
+  tags: si
+  conf: verified
+- node: /bus/{1..6}/dyn
+  args: ['on', mode, det, env, thr, ratio, knee, mgain, attack, hold, release, mix, keysrc, auto]
+  tags: iiiififfffffii
+  conf: verified
+- node: /bus/{1..6}/dyn/filter
+  args: ['on', type, f]
+  tags: iif
+  conf: verified
+- node: /bus/{1..6}/eq
+  args: ['on', mode]
+  tags: ii
+  conf: verified
+- node: /bus/{1..6}/eq/{1..6}
+  args: [type, f, g, q]
+  tags: ifff
+  conf: verified
+- node: /bus/{1..6}/geq
+  array: {names: [20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1k,1k25,1k6,2k,2k5,3k15,4k,5k,6k3,8k,10k,12k5,16k,20k]}
+  tags: f*
+  conf: verified
+- node: /bus/{1..6}/grp
+  args: [dca, mute]
+  tags: ii
+  conf: verified
+- node: /bus/{1..6}/insert
+  args: ['on', sel]
+  tags: ii
+  conf: verified
+- node: /bus/{1..6}/mix
+  args: ['on', fader, lr, pan]
+  tags: ifif
+  conf: verified
+- node: /ch/{01..16}/automix
+  args: [group, weight]
+  tags: if
+  conf: verified
+- node: /ch/{01..16}/config
+  args: [name, color, insrc, rtnsrc]
+  tags: siii
+  conf: verified
+- node: /ch/{01..16}/dyn
+  args: ['on', mode, det, env, thr, ratio, knee, mgain, attack, hold, release, mix, keysrc, auto]
+  tags: iiiififfffffii
+  conf: verified
+- node: /ch/{01..16}/dyn/filter
+  args: ['on', type, f]
+  tags: iif
+  conf: verified
+- node: /ch/{01..16}/eq
+  args: ['on']
+  tags: i
+  conf: verified
+- node: /ch/{01..16}/eq/{1..4}
+  args: [type, f, g, q]
+  tags: ifff
+  conf: verified
+- node: /ch/{01..16}/gate
+  args: ['on', mode, thr, range, attack, hold, release, keysrc]
+  tags: iifffffi
+  conf: verified
+- node: /ch/{01..16}/gate/filter
+  args: ['on', type, f]
+  tags: iif
+  conf: verified
+- node: /ch/{01..16}/grp
+  args: [dca, mute]
+  tags: ii
+  conf: verified
+- node: /ch/{01..16}/insert
+  args: ['on', sel]
+  tags: ii
+  conf: verified
+- node: /ch/{01..16}/mix
+  args: ['on', fader, lr, pan]
+  tags: ifif
+  conf: verified
+- node: /ch/{01..16}/mix/{01,03,05}
+  args: [level, grpon, tap, pan]
+  tags: fiif
+  conf: verified
+- node: /ch/{01..16}/mix/{02,04,06,07,08,09,10}
+  args: [level, grpon, tap]
+  tags: fii
+  conf: verified
+- node: /ch/{01..16}/preamp
+  args: [rtntrim, rtnsw, invert, hpon, hpf]
+  tags: fiiif
+  conf: verified
+- node: /config/amixenable
+  args: [X, Y]
+  tags: ii
+  conf: verified
+- node: /config/amixlock
+  args: [X, Y]
+  tags: ii
+  conf: verified
+- node: /config/buslink
+  args: [1-2, 3-4, 5-6]
+  tags: iii
+  conf: verified
+- node: /config/chlink
+  args: [1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-14, 15-16]
+  tags: iiiiiiii
+  conf: verified
+- node: /config/linkcfg
+  args: [preamp, eq, dyn, fdrmute]
+  tags: iiii
+  conf: verified
+- node: /config/mute
+  array: {count: 4, start: 1, width: 1}
+  tags: i*
+  conf: verified
+- node: /config/solo
+  args: [level, source, sourcetrim, chmode, busmode, dimatt, dim, mono, mute, dimpfl]
+  tags: fifiifiiii
+  conf: verified
+- node: /dca/{1..4}
+  args: ['on', fader]
+  tags: if
+  conf: verified
+- node: /dca/{1..4}/config
+  args: [name, color]
+  tags: si
+  conf: verified
+- node: /fx/{1..4}/par
+  array: {count: 64, start: 1, width: 2}
+  tags: fx            # per effect type, see catalog/src/fx.yaml; unused slots are NaN floats
+  conf: partial
+- node: /fx/{1..4}
+  args: [type, insert]
+  tags: ii
+  conf: verified
+- node: /fxsend/{1..4}/config
+  args: [name, color]
+  tags: si
+  conf: verified
+- node: /fxsend/{1..4}/grp
+  args: [dca, mute]
+  tags: ii
+  conf: verified
+- node: /fxsend/{1..4}/mix
+  args: ['on', fader]
+  tags: if
+  conf: verified
+- node: /headamp/{01..16}
+  args: [gain, phantom]
+  tags: fi
+  conf: verified
+- node: /headamp/{17..24}
+  args: [gain]
+  tags: f
+  conf: verified
+- node: /lr/config
+  args: [name, color]
+  tags: si
+  conf: verified
+- node: /lr/dyn
+  args: ['on', mode, det, env, thr, ratio, knee, mgain, attack, hold, release, mix, auto]
+  tags: iiiififfffffi
+  conf: verified
+- node: /lr/dyn/filter
+  args: ['on', type, f]
+  tags: iif
+  conf: verified
+- node: /lr/eq
+  args: ['on', mode]
+  tags: ii
+  conf: verified
+- node: /lr/eq/{1..6}
+  args: [type, f, g, q]
+  tags: ifff
+  conf: verified
+- node: /lr/geq
+  array: {names: [20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1k,1k25,1k6,2k,2k5,3k15,4k,5k,6k3,8k,10k,12k5,16k,20k]}
+  tags: f*
+  conf: verified
+- node: /lr/insert
+  args: ['on', sel]
+  tags: ii
+  conf: verified
+- node: /lr/mix
+  args: ['on', fader, pan]
+  tags: iff
+  conf: verified
+- node: /routing/aux/{01..06}
+  args: [src, pos]
+  tags: ii
+  conf: verified
+- node: /routing/main/{01..02}
+  args: [src]
+  tags: i
+  conf: verified
+- node: /routing/p16/{01..16}
+  args: [src, pos]
+  tags: ii
+  conf: verified
+- node: /routing/usb/{01..18}
+  args: [src, pos]
+  tags: ii
+  conf: verified
+- node: /rtn/aux/config
+  args: [name, color, rtnsrc]   # third value moved by the write probe (rtnsrc)
+  tags: sii
+  conf: verified
+- node: /rtn/aux/eq
+  args: ['on']
+  tags: i
+  conf: verified
+- node: /rtn/aux/eq/{1..4}
+  args: [type, f, g, q]
+  tags: ifff
+  conf: verified
+- node: /rtn/aux/grp
+  args: [dca, mute]
+  tags: ii
+  conf: verified
+- node: /rtn/aux/mix
+  args: ['on', fader, lr, pan]
+  tags: ifif
+  conf: verified
+- node: /rtn/aux/mix/{01,03,05}
+  args: [level, grpon, tap, pan]
+  tags: fiif
+  conf: verified
+- node: /rtn/aux/mix/{02,04,06,07,08,09,10}
+  args: [level, grpon, tap]
+  tags: fii
+  conf: verified
+- node: /rtn/aux/preamp
+  args: [rtntrim, rtnsw]
+  tags: fi
+  conf: verified
+- node: /rtn/{1..4}/config
+  args: [name, color, rtnsrc]   # third value moved by the write probe (rtnsrc)
+  tags: sii
+  conf: verified
+- node: /rtn/{1..4}/eq
+  args: ['on']
+  tags: i
+  conf: verified
+- node: /rtn/{1..4}/eq/{1..4}
+  args: [type, f, g, q]
+  tags: ifff
+  conf: verified
+- node: /rtn/{1..4}/grp
+  args: [dca, mute]
+  tags: ii
+  conf: verified
+- node: /rtn/{1..4}/mix
+  args: ['on', fader, lr, pan]
+  tags: ifif
+  conf: verified
+- node: /rtn/{1..4}/mix/{01,03,05}
+  args: [level, grpon, tap, pan]
+  tags: fiif
+  conf: verified
+- node: /rtn/{1..4}/mix/{02,04,06,07,08,09,10}
+  args: [level, grpon, tap]
+  tags: fii
+  conf: verified
+- node: /rtn/{1..4}/preamp
+  args: [rtntrim, rtnsw]
+  tags: fi
+  conf: verified

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+First public release.
+
+### Added
+- Simulator of the X-Air consoles speaking the X-Air OSC protocol over UDP, usable with X-Air Edit: node queries, `/xremote` and
+  `/xremotenfb` clients, stereo links of channels and buses, 61 effect types, snapshots with scope, meter streams, "Reset all
+  parameters". The XR18 (firmware 1.26) is the measured reference.
+- The whole X-Air family: `--model XR18|X18|MR18|XR16|XR12|MR12` (default XR18), `--list-models`, `--export-catalog FILE`,
+  `Catalog.load(model=...)`. The other models are derived from the XR18 (they share its whole address tree, as the consoles share one DSP) and every assumption is documented in `docs/MODELS.md`. The XR12, XR16 and MR12 have a
+  USB host port, so their USB stick recorder leaves (`/-stat/tape/*`, `/-stat/usb*`) are answered as real. The nodes `/-stat`, `/-stat/tape` and `/-stat/usb` are answered on every model.
+- `xairsim` command and `xairsim` Python library (OSC codec, catalog, state, server).
+- Parameter catalog of 3620 OSC addresses, shipped inside the package, with the parameter list (name, scale or enumeration,
+  units) of all 61 effect types as `fx_types[].params`, every parameter checked on a console.
+- Persistent state: loaded at start and written on exit from `$XDG_STATE_HOME/xairsim/state-<model>.json` (one file per model; platform defaults on macOS and
+  Windows) and automatically 5 s after changes; `--state`, `--no-load` (implies `--no-save`), `--no-save`, `--save-after N`, `--save-every N`;
+  SIGINT/SIGTERM write the state, SIGHUP re-reads and applies it, SIGUSR1 writes it.
+- Meter streams with named slots and the idle ranges of gain-reduction meters; debugging aids `--meter-random`, `--meter-range`,
+  `--meter-jitter`, `--meter-seed`, `--meter-list` and run-time control with `/-sim/meter/{jitter,randomize,idle,list}`.
+- Console tools in `tools/`: `xair_cmd.py` (get/set/watch), `probe.py`, `scope_probe.py`, `fx_defaults.py`, `merge_probe.py`, `meter_watch.py`.
+- Snapshot scope: which parameters each of the 59 scope items recalls was measured on a console.
+- Documentation: catalog format and reliability, protocol observations and assumptions, supported consoles.
