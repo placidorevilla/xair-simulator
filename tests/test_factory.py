@@ -80,3 +80,19 @@ def test_fx_type_change_loads_defaults_and_types(server):  # noqa: F811
     c.send("/fx/2/type", 0)                                      # HALL: all floats again
     drain(c)
     assert c.ask("/fx/2/par/01", 7.0).args == [1.0]             # clamped
+
+
+def test_initall_keeps_the_snapshot_library(server):  # noqa: F811
+    port, state = server
+    c = Client(port)
+    c.send("/xremote")
+    c.send("/-snap/name", "Show")
+    c.send("/ch/01/mix/fader", 0.3)
+    c.send("/-snap/save", 3)
+    drain(c)
+    saved = {p: state.get(p) for p in ("/-snap/03/name", "/-snapstore/03/scope", "/-snap/index", "/-snap/name")}
+    assert saved["/-snap/03/name"] == "Show"
+    c.send("/-action/initall", 1)
+    drain(c)
+    assert {p: state.get(p) for p in saved} == saved and 3 in state.snapshots
+    assert c.ask("/-snap/03/name").args == ["Show"]

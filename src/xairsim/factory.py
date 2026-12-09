@@ -20,12 +20,14 @@ def compute(base: dict, rules: dict, fx: FxTypes | None = None, old: dict | None
     fx is unused (the defaults already hold consistent FX types and parameters) and kept for callers.
     Returns path -> factory value."""
     values = dict(base)
+    kept = set()
     if old:
         for path in values:
             if path in old and path.startswith(tuple(rules["keep"])):
                 values[path] = old[path]
+                kept.add(path)
     for rule in rules.get("set", []):
         for path in values:
-            if any(fnmatchcase(path, g) for g in rule["match"]):
+            if path not in kept and any(fnmatchcase(path, g) for g in rule["match"]):    # corrections never override kept values
                 values[path] = rule["value"]
     return values
