@@ -8,6 +8,8 @@ parameters that scope covers, with their B value.
   scope_probe.py gen    [--out DIR]                    write scene-a.yaml / scene-b.yaml (path -> value) for inspection
   scope_probe.py run    --host H --slot-a 62 --slot-b 63 --i-saved-a-snapshot [--out scope-probe.yaml]
   scope_probe.py report scope-probe.yaml               rules per parameter, differences from src/xairsim/snapscope.py
+  scope_probe.py timing --host H --slot-a 62 --slot-b 63 --i-saved-a-snapshot [--out recall-timing.yaml]
+                                                       when does a full recall push each group (ch, aux, lr, bus...)?
   scope_probe.py apply  --host H --scene A|B           (manual test) put a scene on the mixer, then save it yourself
   scope_probe.py log    watch.txt [--scene B]          (manual test) which parameters a recall pushed (xair_cmd.py watch output)
 
@@ -107,6 +109,20 @@ class Mixer:
                 end = time.time() + wait
         return out
 
+    def drain_timed(self, t0: float, wait: float, limit: float = 90.0):
+        """Like `drain`, but returns [(seconds since t0, message)]; waits `wait` seconds of silence (a recall can pause)."""
+        out, end, hard = [], time.time() + wait, time.time() + limit
+        while time.time() < min(end, hard):
+            self.remote()
+            if select.select([self.sock], [], [], 0.05)[0]:
+                now = time.time()
+                try:
+                    out += [(now - t0, m) for m in osc.decode(self.sock.recvfrom(65535)[0])]
+                except Exception:
+                    pass
+                end = now + wait
+        return out
+
     def get(self, path):
         self.send(path)
         end = time.time() + 1.0
@@ -202,6 +218,55 @@ def _same(a, b) -> bool:
     return abs(a - b) < 0.01 if isinstance(a, float) or isinstance(b, float) else a == b
 
 
+# ---------------------------------------------------------------- recall timing
+def group_of(path: str) -> str:
+    """Strip-level group of a path: /ch/01, /rtn/aux, /bus/3, /lr, /fx/2, /headamp/05, /routing, /config ..."""
+    parts = path.split("/")
+    if parts[1] in ("ch", "bus", "rtn", "fx", "headamp", "fxsend", "dca") and len(parts) > 2:
+        return "/".join(parts[:3])
+    return "/" + parts[1]
+
+
+def timing_summary(events: list) -> dict:
+    """[(t, path)] -> {group: {first, last, n}} in order of first push, plus the fader pushes by name."""
+    groups: dict = {}
+    for t, path in events:
+        g = groups.setdefault(group_of(path), {"first": round(t, 3), "last": round(t, 3), "n": 0})
+        g["last"], g["n"] = round(t, 3), g["n"] + 1
+    faders = {p: round(t, 3) for t, p in events if re.fullmatch(r"/(ch/\d+|bus/\d+|rtn/(\d+|aux)|lr|fxsend/\d+)/mix/fader", p)}
+    return {"groups": groups, "faders": faders}
+
+
+def run_timing(mx: Mixer, slot_a: int, slot_b: int, silence: float = 5.0, log=print) -> dict:
+    """Recall scene B over scene A with every scope item and time each pushed leaf (needs the same free slots as `run`)."""
+    cat = Catalog.load()
+    scene_a, scene_b = build_scene(cat, "A"), build_scene(cat, "B")
+    for slot in (slot_a, slot_b):
+        if mx.get(f"/-snap/{slot:02d}/name") not in ("", None):
+            raise SystemExit(f"snapshot slot {slot} is not empty; choose other slots")
+    for which, scene, slot in (("A", scene_a, slot_a), ("B", scene_b, slot_b)):
+        log(f"applying scene {which} ({len(scene)} parameters)")
+        mx.apply(scene)
+        mx.snapshot("save", slot, snapscope.SCOPE_ALL, f"scope{which}")
+    try:
+        mx.snapshot("load", slot_a, snapscope.SCOPE_ALL)
+        mx.drain(silence)                                               # let the recall of A finish completely
+        mx.send(f"/-snap/{slot_b:02d}/scope", snapscope.SCOPE_ALL)
+        mx.drain(0.2)
+        t0 = time.time()
+        mx.send("/-snap/load", slot_b)
+        got = [(t, m.address) for t, m in mx.drain_timed(t0, silence) if m.args]
+    finally:
+        for slot in (slot_a, slot_b):
+            mx.send(f"/-snap/{slot:02d}/scope", snapscope.SCOPE_ALL)
+            mx.drain(0.2)
+            mx.send("/-snap/delete", slot)
+            mx.drain(0.4)
+    got = [(t, p) for t, p in got if p in scene_b]
+    log(f"{len(got)} leaves pushed over {got[-1][0] if got else 0:.1f} s")
+    return {"silence": silence, **timing_summary(got), "events": [[round(t, 3), p] for t, p in got]}
+
+
 # ---------------------------------------------------------------- analysis
 def pattern(path: str) -> str:
     return re.sub(r"/(\d+|aux)(?=/|$)", "/N", path)
@@ -271,12 +336,17 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("gen")
     g.add_argument("--out", default=".")
-    for name in ("run", "apply"):
+    for name in ("run", "apply", "timing"):
         s = sub.add_parser(name)
         s.add_argument("--host", required=True)
         s.add_argument("--port", type=int, default=10024)
         s.add_argument("--rate", type=float, default=400.0, help="messages per second while writing (0 = unlimited)")
         s.add_argument("--i-saved-a-snapshot", action="store_true", required=True)
+    t = sub.choices["timing"]
+    t.add_argument("--slot-a", type=int, default=62)
+    t.add_argument("--slot-b", type=int, default=63)
+    t.add_argument("--silence", type=float, default=5.0, help="seconds without a push that end the recall (default 5)")
+    t.add_argument("--out", default="recall-timing.yaml")
     r = sub.choices["run"]
     r.add_argument("--slot-a", type=int, default=62)
     r.add_argument("--slot-b", type=int, default=63)
@@ -300,6 +370,12 @@ def main() -> None:
         res = run_probe(Mixer(a.host, a.port, rate=a.rate), a.slot_a, a.slot_b, a.items.split(",") if a.items else None)
         Path(a.out).write_text(yaml.safe_dump(res, sort_keys=False))
         print(f"written {a.out}; now: scope_probe.py report {a.out}")
+    elif a.cmd == "timing":
+        res = run_timing(Mixer(a.host, a.port, rate=a.rate), a.slot_a, a.slot_b, a.silence)
+        Path(a.out).write_text(yaml.safe_dump(res, sort_keys=False))
+        for g, v in res["groups"].items():
+            print(f"{g:16} first {v['first']:7.3f} s  last {v['last']:7.3f} s  n={v['n']}")
+        print(f"written {a.out}")
     elif a.cmd == "report":
         print(report(yaml.safe_load(Path(a.file).read_text())))
     else:

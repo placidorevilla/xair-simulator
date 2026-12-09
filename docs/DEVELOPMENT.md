@@ -40,7 +40,7 @@ python tools/verify_catalog.py --markdown > docs/CATALOG-VERIFICATION.md
 | `tools/xair_cmd.py` | small client: `get`, `set`, `watch`, `info` against a console or the simulator |
 | `tools/probe.py` | read-only dump of every catalog path of a real console (`dump`), raw messages (`raw`), write probe for the argument order of node queries (`nodeorder`; a dry run unless told otherwise) |
 | `tools/fx_defaults.py` | the factory parameters of every effect type: selects each type in one effect slot, reads `/fx/N/par/01..64`, restores the slot and writes a YAML file; `check` compares it with the catalog (`run`, `check`; `run` WRITES to the console) |
-| `tools/scope_probe.py` | which parameters each snapshot scope item recalls: generates two scenes that change every parameter, applies them, recalls with 100+ scopes and reports the differences from `snapscope.py` (`gen`, `run`, `report`, `apply`, `log`; it WRITES to the console) |
+| `tools/scope_probe.py` | which parameters each snapshot scope item recalls: generates two scenes that change every parameter, applies them, recalls with 100+ scopes and reports the differences from `snapscope.py` (`gen`, `run`, `timing`, `report`, `apply`, `log`; it WRITES to the console) |
 | `tools/merge_probe.py` | compare a dump with the catalog; `--adopt` writes a scrubbed `catalog/defaults.yaml` |
 | `tools/meter_watch.py` | subscribe to a meter stream of a console or the simulator and print the slots that move |
 
