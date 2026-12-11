@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2]
+
 ### Added
 - `tools/scope_probe.py timing`: recalls a scene over another on a console (or the simulator) and records when each group (channel, aux, LR, bus, ...) and each fader is pushed, to measure how a console paces a snapshot recall.
 

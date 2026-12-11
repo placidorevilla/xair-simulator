@@ -12,5 +12,5 @@ from ._data import data_path
 from .catalog import Catalog, Param
 from .state import State
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["Catalog", "Param", "State", "data_path", "__version__"]
