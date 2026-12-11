@@ -92,7 +92,7 @@ params:
 - {p: "/-stat/solosw/{01..21}", t: i, e: offon, d: "Solo switch: 01-16 channels, 17 aux, 18-21 FX returns 1-4", src: hw}
 - {p: "/-stat/solosw/{22..39}", t: i, e: offon, d: Solo switch without function, st: unused, src: hw, n: "The addresses exist (node /-stat/solosw has 54 integers) but switching them does nothing."}
 - {p: "/-stat/solosw/{40..50}", t: i, e: offon, d: "Solo switch: 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR", src: hw}
-- {p: "/-stat/solosw/{51..54}", t: i, e: offon, d: Solo switch without function, st: unused, src: hw, n: "Exists, does nothing (X-Air Edit still writes 51)."}
+- {p: "/-stat/solosw/{51..54}", t: i, e: offon, d: "Solo switch: 51-54 DCA 1-4", src: hw}
 - {p: /-stat/tape/etime, t: i, a: ro, r: "0 35999", u: s, d: Recorder elapsed time, st: unused}
 - {p: /-stat/tape/file, t: s, d: Recording filename (max 256), st: unused}
 - {p: /-stat/tape/rtime, t: i, a: ro, r: "-1000 35999", u: s, d: "Remaining time, or -(dropouts+1) while recording", st: unused}

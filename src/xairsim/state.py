@@ -11,6 +11,7 @@ from .fx import PAR, TYPE, FxTypes, fill_fx
 # Believable defaults where the generic rule (lowest value / 0.5 / unity fader) is wrong. Only used for parameters the
 # catalog has no factory default for; the factory rules (data/factory.yaml) take care of the rest.
 DEFAULT_BY_SUFFIX = {"/mix/on": 1, "/mix/lr": 1}
+NAME_MAX = 16                                  # strip names (.../config/name): the console truncates to 16 characters
 SCOPE_ALL = snapscope.SCOPE_ALL                # per-item flags of a snapshot (59 items on fw 1.26, see snapscope.py)
 
 
@@ -76,6 +77,8 @@ class State:
             return None
         if isinstance(value, float):
             value = f32(value)
+        elif path.endswith("/config/name"):
+            value = value[:NAME_MAX]
         self.values[path] = value
         if path == "/-prefs/name":
             self.name = value

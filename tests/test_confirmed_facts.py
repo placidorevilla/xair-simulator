@@ -50,7 +50,8 @@ def test_structure():
     present = ["/lr/insert/sel", "/rtn/1/eq/on", "/bus/6/dyn/keysrc", "/-stat/rta/source", "/rtn/aux/eq/4/q", "/lr/eq/6/f",
                "/bus/1/geq/1k25", "/ch/01/dyn/keysrc"]
     assert all(a in P for a in present)
-    assert all(P[f"/-stat/solosw/{i:02d}"].status == "unused" for i in list(range(22, 40)) + list(range(51, 55)))
+    assert all(P[f"/-stat/solosw/{i:02d}"].status == "unused" for i in list(range(22, 40)))
+    assert all(P[f"/-stat/solosw/{i:02d}"].status == "" for i in range(51, 55))      # DCA 1-4 solos
     assert P["/-stat/solosw/21"].status == "" and P["/-stat/tape/state"].status == "unused" and P["/headamp/24/gain"].status == "unused"
     assert "/-stat/solosw/55" not in P and P["/-action/updnet"].range == (1, 3)
 

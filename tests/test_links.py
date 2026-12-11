@@ -114,3 +114,54 @@ def test_bus_link_behaves_like_channel_link():
     assert (v["/bus/3/mix/pan"], v["/bus/4/mix/pan"]) == (0.0, 1.0)
     v["/bus/4/mix/fader"] = 0.7                                                          # even edit reaches the odd one
     assert links.mirror(v, "/bus/4/mix/fader") == ("/bus/3/mix/fader", 0.7)
+
+
+def test_send_to_linked_bus_is_mirrored():
+    v = fresh()
+    v["/config/buslink/1-2"] = 1
+    v["/ch/05/mix/01/level"] = 0.6
+    assert links.send_mirror(v, "/ch/05/mix/01/level") == ("/ch/05/mix/02/level", 0.6)
+    v["/ch/05/mix/02/grpon"] = 1 - v["/ch/05/mix/01/grpon"]
+    assert links.send_mirror(v, "/ch/05/mix/02/grpon") == ("/ch/05/mix/01/grpon", v["/ch/05/mix/02/grpon"])
+    v["/rtn/aux/mix/02/level"] = 0.7
+    assert links.send_mirror(v, "/rtn/aux/mix/02/level") == ("/rtn/aux/mix/01/level", 0.7)
+    v["/ch/05/mix/03/level"] = 0.2
+    assert links.send_mirror(v, "/ch/05/mix/03/level") is None         # buses 3-4 not linked
+    v["/ch/05/mix/07/level"] = 0.2
+    assert links.send_mirror(v, "/ch/05/mix/07/level") is None         # FX sends have no link
+
+
+def test_send_mirror_cascades_with_channel_link(server):  # noqa: F811
+    port, state = server
+    c = Client(port)
+    c.send("/xremotenfb")
+    state.values.update({"/config/buslink/1-2": 1, "/config/chlink/5-6": 1})
+    c.send("/ch/05/mix/01/level", 0.4)
+    got = {m.address: m.args[0] for m in drain(c)}
+    for ch, bus in ((5, 2), (6, 1), (6, 2)):
+        assert got[f"/ch/{ch:02d}/mix/{bus:02d}/level"] == pytest.approx(0.4)
+
+
+def test_mute_group_drives_member_channels(server):  # noqa: F811
+    port, state = server
+    c = Client(port)
+    c.send("/xremotenfb")
+    state.values.update({"/ch/01/grp/mute": 1, "/ch/02/grp/mute": 3, "/ch/03/grp/mute": 2, "/bus/1/grp/mute": 1})
+    state.values["/ch/02/mix/on"] = 0                                 # muted by hand, not by the group
+    c.send("/config/mute/1", 1)
+    got = {m.address: m.args[0] for m in drain(c)}
+    assert got["/ch/01/mix/on"] == 0 and got["/bus/1/mix/on"] == 0 and "/ch/03/mix/on" not in got
+    assert "/ch/02/mix/on" not in got                                   # already muted: nothing to push
+    c.send("/config/mute/1", 0)
+    got = {m.address: m.args[0] for m in drain(c)}
+    assert got["/ch/01/mix/on"] == 1 and got["/ch/02/mix/on"] == 1 and got["/bus/1/mix/on"] == 1
+    assert state.values["/ch/03/mix/on"] == 1
+
+
+def test_dca_solo_switches_are_real_leaves(server):  # noqa: F811
+    port, state = server
+    c = Client(port)
+    c.send("/xremotenfb")
+    c.send("/-stat/solosw/52", 1)
+    got = {m.address: m.args[0] for m in drain(c)}                  # waits for the server's answer
+    assert got["/-stat/solo"] == 1 and state.values["/-stat/solosw/52"] == 1

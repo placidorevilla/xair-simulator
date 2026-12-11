@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - `tools/scope_probe.py timing`: recalls a scene over another on a console (or the simulator) and records when each group (channel, aux, LR, bus, ...) and each fader is pushed, to measure how a console paces a snapshot recall.
 
+### Fixed
+- `/-stat/solosw/51..54` are the solo switches of DCA 1-4 (they were catalogued as unused).
+- Strip names (`.../config/name`) are truncated to 16 characters, and the truncated value is stored and returned, as on a console.
+- Switching a mute group (`/config/mute/1..4`) mutes or unmutes every strip assigned to it (`grp/mute` bit) via `mix/on`, and pushes the changes; strips muted by hand keep following only when the group changes.
+- A change of the level or group switch of a channel/return send to a bus of a linked pair (`/config/buslink/N-M`) is copied to the partner bus send, together with the channel-link mirroring (assumption: not gated by `/config/linkcfg`).
+
 ## [0.1.1]
 
 ### Fixed

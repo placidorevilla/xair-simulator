@@ -12,6 +12,9 @@ grp/mute and grp/dca are linked too; solo also drives /-stat/solo (global flag, 
 Bus links (/config/buslink/N-M): confirmed on the real mixer, they behave exactly like channel
 links, with the same side effects on the same parameters wherever the bus has them (color, dyn, eq, mix on/fader, mix/lr,
 grp/mute, grp/dca, solo, pan reset); buses have no preamp, gate, sends or insert copy. Edits mirror symmetrically.
+Sends to linked buses (user report): while /config/buslink/N-M is on, a change of the level or the group switch of
+send N of a channel or return is copied to send M of the same strip and vice versa (also pushed). Mute groups
+(/config/mute/1..4, see mute_group): switching a group makes every strip assigned to it (grp/mute bit) follow with mix/on.
 Assumptions (not verified on a real console): the same mirroring applies to every leaf of the linked groups below
 (/config/linkcfg/{preamp,eq,dyn,fdrmute} switch the groups off), to sends level/grpon, and to the bus GEQ (a bus-only
 leaf group that has no channel counterpart).
@@ -90,6 +93,55 @@ def _enabled(values: dict, group: str) -> bool:
 
 
 SOLO = re.compile(r"/-stat/solosw/(\d\d)")
+SEND = re.compile(r"(/(?:ch/\d\d|rtn/(?:\d|aux))/mix/)(0[1-6])/(level|grpon)")
+MUTE_GROUP = re.compile(r"/config/mute/([1-4])")
+
+
+def send_mirror(values: dict, path: str):
+    """A bus send (level, grpon) of a channel or return changed: (path, value) of the send to the linked bus, or None."""
+    m = SEND.fullmatch(path)
+    if not m:
+        return None
+    bus = int(m.group(2))
+    link = pair_of("bus", bus)
+    if not values.get(link.key):
+        return None
+    other = bus + 1 if bus == link.odd else bus - 1
+    target = f"{m.group(1)}{other:02d}/{m.group(3)}"
+    if target not in values or values[target] == values[path]:
+        return None
+    return target, values[path]
+
+
+def mute_group(values: dict, path: str) -> list[tuple[str, object]]:
+    """/config/mute/N was switched: set mix/on of every strip assigned to the group (grp/mute bit N-1) to the new
+    state (group on = muted = mix/on 0). Returns the changed (path, value) in catalog order; the values are updated."""
+    m = MUTE_GROUP.fullmatch(path)
+    if not m:
+        return []
+    bit, on = 1 << (int(m.group(1)) - 1), 0 if values[path] else 1
+    changed = []
+    for leaf, assigned in list(values.items()):
+        if leaf.endswith("/grp/mute") and isinstance(assigned, int) and assigned & bit:
+            target = leaf[:-len("grp/mute")] + "mix/on"
+            if target in values and values[target] != on:
+                values[target] = on
+                changed.append((target, on))
+    return changed
+
+
+def cascade(values: dict, path: str) -> list[tuple[str, object]]:
+    """Everything the console mirrors after `path` changed (stereo links, sends of linked buses, and the mirrors of
+    those), applied to `values`; returns the (path, value) pushes in order."""
+    pushes, queue = [], [path]
+    while queue:
+        src = queue.pop(0)
+        for hit in (mirror(values, src), send_mirror(values, src)):
+            if hit and values[hit[0]] != hit[1]:
+                values[hit[0]] = hit[1]
+                pushes.append(hit)
+                queue.append(hit[0])
+    return pushes
 
 
 def mirror(values: dict, path: str):

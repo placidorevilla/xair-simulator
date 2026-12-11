@@ -185,3 +185,12 @@ def test_savestate_action_writes_state_file(server, tmp_path):
     state.proto.state_file = str(f)
     c.sock.sendto(osc.encode("/-action/savestate", 1), c.addr)
     assert c.ask("/xinfo") is not None and f.exists()
+
+
+def test_strip_names_are_capped_at_16_characters():
+    from xairsim.catalog import Catalog
+    from xairsim.state import State
+    st = State(Catalog.load())
+    st.set("/ch/01/config/name", "ABCDEFGHIJKLMNOPQRSTUV")
+    st.set("/bus/2/config/name", "short")
+    assert st.get("/ch/01/config/name") == "ABCDEFGHIJKLMNOP" and st.get("/bus/2/config/name") == "short"

@@ -191,10 +191,9 @@ class XairServer(asyncio.DatagramProtocol):
             link = links.Link("ch" if m.group(1) == "ch" else "bus", int(m.group(2)), path)
             pushes = links.apply_link(self.state.values, link)
         else:
-            hit = links.mirror(self.state.values, path)
-            pushes = [hit] if hit else []
-            if hit:
-                self.state.values[hit[0]] = hit[1]
+            pushes = links.cascade(self.state.values, path)
+            for target, _ in links.mute_group(self.state.values, path):      # mute group on/off: members follow
+                pushes += [(target, self.state.values[target])] + links.cascade(self.state.values, target)
         for target, value in pushes:
             self.broadcast(target, value)
         for target in self.state.after_set(path):        # FX type change: new default parameters

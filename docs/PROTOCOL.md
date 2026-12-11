@@ -193,7 +193,7 @@ While linked, an edit of one strip is mirrored on the partner and pushed. Switch
 Mirroring of leaves not listed here, and of the bus GEQ, is **assumed**.
 
 **Solo switches** `/-stat/solosw/NN`: 01-16 channels, 17 aux, 18-21 FX 1-4 (sends side), 40-45 buses 1-6, 46-49 FX 1-4
-(returns side), 50 main LR; 22-39 are unknown. Changing one also pushes `/-stat/solo` (global flag). Mute-group and DCA
+(returns side), 50 main LR, 51-54 DCA 1-4; 22-39 are unknown. Changing one also pushes `/-stat/solo` (global flag). Mute-group and DCA
 levels are computed by the client.
 
 ## 7. Factory state and FX engine
