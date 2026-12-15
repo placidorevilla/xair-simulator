@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3]
+
 ### Fixed
 - `/lr/insert/sel` is `0` (Off) or `1..4` (FX 1..4, stereo effects only), not the 0..8 channel/bus insert slot list.
 - Switching a bus link (`/config/buslink/N-M`) on copies every existing channel/return send (level, group switch, tap) of the odd bus onto the even bus, and pushes the changes.
