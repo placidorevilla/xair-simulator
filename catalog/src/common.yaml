@@ -17,6 +17,7 @@ enums:
   eqtype: LCut LShv PEQ VEQ HShv HCut
   eqmode: PEQ GEQ TEQ
   fxslot: OFF Fx1A Fx1B Fx2A Fx2B Fx3A Fx3B Fx4A Fx4B
+  fxstereo: OFF Fx1 Fx2 Fx3 Fx4   # /lr/insert/sel: stereo FX slots only (one value per FX engine)
   sendtap: IN PREEQ POSTEQ PRE POST GRP
   sendtapfx: IN PREEQ POSTEQ PRE POST   # sends 07-10 (FX buses) have no GRP tap; GRP is clamped to POST
   automix: OFF X Y

@@ -165,3 +165,35 @@ def test_dca_solo_switches_are_real_leaves(server):  # noqa: F811
     c.send("/-stat/solosw/52", 1)
     got = {m.address: m.args[0] for m in drain(c)}                  # waits for the server's answer
     assert got["/-stat/solo"] == 1 and state.values["/-stat/solosw/52"] == 1
+
+
+def test_bus_link_on_copies_existing_sends_odd_to_even():
+    """Hardware: with ch06 sending 0 dB to bus 3 and nothing to bus 4, linking 3-4 sets the send to bus 4 too."""
+    v = fresh()
+    v.update({"/ch/06/mix/03/level": 0.75, "/ch/06/mix/04/level": 0.1, "/ch/06/mix/03/tap": 4, "/ch/06/mix/03/grpon": 1,
+              "/rtn/aux/mix/03/level": 0.5, "/ch/06/mix/01/level": 0.9, "/ch/06/mix/02/level": 0.2,
+              "/config/buslink/3-4": 1})
+    changed = dict(links.apply_link(v, links.Link("bus", 3, "/config/buslink/3-4")))
+    assert v["/ch/06/mix/04/level"] == 0.75 and changed["/ch/06/mix/04/level"] == 0.75
+    assert v["/ch/06/mix/04/tap"] == 4 and v["/ch/06/mix/04/grpon"] == 1
+    assert v["/rtn/aux/mix/04/level"] == 0.5
+    assert v["/ch/06/mix/02/level"] == 0.2 and v["/ch/06/mix/03/level"] == 0.75   # other pairs untouched, odd unchanged
+
+
+def test_send_tap_to_linked_bus_is_mirrored():
+    v = fresh()
+    v["/config/buslink/3-4"] = 1
+    v["/ch/16/mix/03/tap"] = 3
+    assert links.send_mirror(v, "/ch/16/mix/03/tap") == ("/ch/16/mix/04/tap", 3)
+    v["/ch/16/mix/04/tap"] = 1
+    assert links.send_mirror(v, "/ch/16/mix/04/tap") == ("/ch/16/mix/03/tap", 1)
+    v["/ch/16/mix/01/tap"] = 1
+    assert links.send_mirror(v, "/ch/16/mix/01/tap") is None           # buses 1-2 not linked
+
+
+def test_lr_insert_sel_takes_stereo_slots_only(server):  # noqa: F811
+    port, state = server
+    c = Client(port)
+    for n in (1, 2, 3, 4, 0):                                           # X-Air Edit: 0 Off, 1..4 = FX 1..4
+        assert c.ask("/lr/insert/sel", n).args == [n]
+    assert c.ask("/lr/insert/sel", 8).args == [4]                       # channel/bus range (0..8) is clamped

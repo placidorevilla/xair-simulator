@@ -160,6 +160,7 @@ Example: `python xair/tools/xair_cmd.py --host 127.0.0.1 --type f set /-sim/mete
   1k25 1k6 2k 2k5 3k15 4k 5k 6k3 8k 10k 12k5 16k 20k` (`/lr/geq/20`, `/bus/N/geq/1k25`). The decimal point of frequencies
   of 1 kHz and above is written `k`; `31.5` keeps its dot.
 * The insert slot leaf is `insert/sel` (0..8), not `insert/fxslot`; the node `/ch/NN/insert` is `on, sel`.
+  `/lr/insert/sel` is different: it takes stereo effects only, `0` = Off and `1..4` = FX 1..4 (X-Air Edit sends exactly that).
 * `/-prefs/rta/peakhold` is a separate write-only leaf; the `/-prefs/rta` node holds only `det, decay`.
 * `/routing/usb` has 18 entries, `/headamp` 24 entries (`17..24` have a gain only), `/-stat/solosw` 54.
 * `/bus/N/dyn/insert/*` and `/lr/dyn/insert/*` do not exist.

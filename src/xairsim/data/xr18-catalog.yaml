@@ -86,6 +86,12 @@ enums:
   - Fx3B
   - Fx4A
   - Fx4B
+  fxstereo:
+  - 'OFF'
+  - Fx1
+  - Fx2
+  - Fx3
+  - Fx4
   sendtap:
   - IN
   - PREEQ
@@ -3930,7 +3936,7 @@ params:
 - {path: /lr/geq/800, type: f, access: rw, scale: {kind: lin, min: -15, max: 15}, units: dB, desc: Main LR graphic EQ band level, source: hw, notes: 31 ISO bands named by frequency; node /lr/geq returns 31 floats in this order., default: 0.5}
 - {path: /lr/geq/8k, type: f, access: rw, scale: {kind: lin, min: -15, max: 15}, units: dB, desc: Main LR graphic EQ band level, source: hw, notes: 31 ISO bands named by frequency; node /lr/geq returns 31 floats in this order., default: 0.5}
 - {path: /lr/insert/on, type: i, access: rw, enum: offon, desc: Main LR insert on/off, source: hw, notes: Not in the public document; the tree /lr/insert exists., default: 0}
-- {path: /lr/insert/sel, type: i, access: rw, enum: fxslot, desc: Main LR insert FX slot, source: hw, notes: 'The public document says insert/fxslot; the console has no such leaf, the real one is insert/sel. Not in the public document; the tree /lr/insert exists.', default: 0}
+- {path: /lr/insert/sel, type: i, access: rw, enum: fxstereo, desc: 'Main LR insert FX slot (0 OFF, 1-4 = FX 1-4; stereo effects only)', source: hw, notes: 'Not in the public document. X-Air Edit sends 0 for Off and 1..4 for FX 1..4 (confirmed on a console), unlike the channel and bus inserts (0..8, one value per slot half).', default: 0}
 - {path: /lr/mix/fader, type: f, access: rw, scale: {kind: fader, min: -inf, max: 10}, units: dB, desc: Main LR fader level, source: hw, default: 0.0}
 - {path: /lr/mix/on, type: i, access: rw, enum: offon, desc: Main LR mix on (1 = unmuted), source: hw, default: 1}
 - {path: /lr/mix/pan, type: f, access: rw, scale: {kind: lin, min: -100, max: 100}, desc: Main LR pan, source: hw, default: 0.5}

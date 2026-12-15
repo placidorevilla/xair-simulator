@@ -12,8 +12,9 @@ grp/mute and grp/dca are linked too; solo also drives /-stat/solo (global flag, 
 Bus links (/config/buslink/N-M): confirmed on the real mixer, they behave exactly like channel
 links, with the same side effects on the same parameters wherever the bus has them (color, dyn, eq, mix on/fader, mix/lr,
 grp/mute, grp/dca, solo, pan reset); buses have no preamp, gate, sends or insert copy. Edits mirror symmetrically.
-Sends to linked buses (user report): while /config/buslink/N-M is on, a change of the level or the group switch of
-send N of a channel or return is copied to send M of the same strip and vice versa (also pushed). Mute groups
+Sends to linked buses (user report): while /config/buslink/N-M is on, a change of the level, the group switch or the tap
+of send N of a channel or return is copied to send M of the same strip and vice versa (also pushed); switching the link on copies
+every send of the odd bus onto the even bus (user report, same assumption for the tap). Mute groups
 (/config/mute/1..4, see mute_group): switching a group makes every strip assigned to it (grp/mute bit) follow with mix/on.
 Assumptions (not verified on a real console): the same mirroring applies to every leaf of the linked groups below
 (/config/linkcfg/{preamp,eq,dyn,fdrmute} switch the groups off), to sends level/grpon, and to the bus GEQ (a bus-only
@@ -93,12 +94,12 @@ def _enabled(values: dict, group: str) -> bool:
 
 
 SOLO = re.compile(r"/-stat/solosw/(\d\d)")
-SEND = re.compile(r"(/(?:ch/\d\d|rtn/(?:\d|aux))/mix/)(0[1-6])/(level|grpon)")
+SEND = re.compile(r"(/(?:ch/\d\d|rtn/(?:\d|aux))/mix/)(0[1-6])/(level|grpon|tap)")
 MUTE_GROUP = re.compile(r"/config/mute/([1-4])")
 
 
 def send_mirror(values: dict, path: str):
-    """A bus send (level, grpon) of a channel or return changed: (path, value) of the send to the linked bus, or None."""
+    """A bus send (level, grpon, tap) of a channel or return changed: (path, value) of the send to the linked bus, or None."""
     m = SEND.fullmatch(path)
     if not m:
         return None
@@ -195,6 +196,11 @@ def apply_link(values: dict, link: Link) -> list[tuple[str, object]]:
     copied.sort(key=lambda x: x[0].startswith("/headamp/"))
     for path, (kind, n, _, rest) in copied:
         put(_partner_path(path, kind, n, rest, even), values[path])
+    if link.kind == "bus":                           # sends of every channel/return: odd bus -> even bus
+        for path in list(values):
+            m = SEND.fullmatch(path)
+            if m and int(m.group(2)) == link.odd:
+                put(f"{m.group(1)}{even:02d}/{m.group(3)}", values[path])
     for rest in pans:
         put(_strip_path(link.kind, link.odd, rest), 0.0)
         put(_strip_path(link.kind, even, rest), 1.0)

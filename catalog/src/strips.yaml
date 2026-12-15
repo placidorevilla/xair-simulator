@@ -23,7 +23,7 @@ uses:
 - {block: dyn, at: /lr, noun: Main LR, skip: [dyn/keysrc]}
 - {block: eq, at: /lr, noun: Main LR, vars: {bands: "1..6"}, src: hw, n: "6 bands (the public document lists band 1 only)."}
 - {block: eqmode, at: /lr, noun: Main LR}
-- {block: insert, at: /lr, noun: Main LR, src: hw, n: "Not in the public document; the tree /lr/insert exists."}
+- {block: insert, at: /lr, noun: Main LR, skip: [insert/sel], src: hw, n: "Not in the public document; the tree /lr/insert exists."}
 - {block: mix, at: /lr, noun: Main LR, skip: [mix/lr]}
 # ---- FX returns 1-4 and aux return
 - {block: name_color, at: "/rtn/{1..4,aux}", noun: FX/Aux return}
@@ -40,6 +40,7 @@ uses:
 - {block: name_color, at: "/dca/{1..4}", noun: DCA}
 
 params:
+- {p: /lr/insert/sel, t: i, e: fxstereo, d: "Main LR insert FX slot (0 OFF, 1-4 = FX 1-4; stereo effects only)", src: hw, n: "Not in the public document. X-Air Edit sends 0 for Off and 1..4 for FX 1..4 (confirmed on a console), unlike the channel and bus inserts (0..8, one value per slot half)."}
 - {p: "/ch/{01..16}/automix/group", t: i, e: automix, d: Channel automix group}
 - {p: "/ch/{01..16}/automix/weight", t: f, s: lin -12 12, u: dB, d: Channel automix weight}
 - {p: "/ch/{01..16}/config/insrc", t: i, e: insrc, d: "Channel input source (0-15 analog inputs 01-16, 16 Aux L, 17 Aux R, 18 OFF)", src: hw}

@@ -5,6 +5,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- `/lr/insert/sel` is `0` (Off) or `1..4` (FX 1..4, stereo effects only), not the 0..8 channel/bus insert slot list.
+- Switching a bus link (`/config/buslink/N-M`) on copies every existing channel/return send (level, group switch, tap) of the odd bus onto the even bus, and pushes the changes.
+- The tap of a channel/return send to a bus of a linked pair is mirrored on the partner bus send, like level and group switch (assumption: not gated by `/config/linkcfg`).
+
 ## [0.1.2]
 
 ### Added
