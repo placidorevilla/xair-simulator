@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4]
+
 ### Changed
 - Floats are kept on the console's own grid: a write is rounded to the nearest step and the rounded value is answered, echoed and stored (fader 1024 steps, send level 161, EQ frequency 201 / gain 121 / Q 72, low cut 101, channel trim and preamp gain 145, gate and compressor parameters, automix weight, dim attenuation and RTA decay). The catalog says which: new field `steps` on those parameters.
 - Colour labels are now `OFF RD GN YE BL MG CY WH OFFi RDi GNi YEi BLi MGi CYi WHi` (indexes unchanged; was `BK ... GR`).
