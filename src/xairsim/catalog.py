@@ -1,6 +1,7 @@
 """Load the generated catalog and expose it as Param objects keyed by OSC path."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -27,6 +28,7 @@ class Param:
     verify: bool
     status: str = ""          # 'unused' = the address answers but the console has no function behind it
     default: object = None   # factory value, when known
+    steps: int | None = None  # floats only: the console keeps the value on a grid of this many steps
 
     def int_limits(self) -> tuple[int, int] | None:
         if self.enum:
@@ -44,7 +46,10 @@ class Param:
         if isinstance(value, (str, bytes)) or value is None:
             return None
         if self.type == "f":
-            return min(1.0, max(0.0, float(value)))
+            v = min(1.0, max(0.0, float(value)))
+            if self.steps and v == v:                  # NaN stays NaN; otherwise snap to the nearest grid point
+                v = math.floor(v * (self.steps - 1) + 0.5) / (self.steps - 1)
+            return v
         lo, hi = self.int_limits() or (-(2**31), 2**31 - 1)
         return min(hi, max(lo, int(round(value))))
 
@@ -70,7 +75,7 @@ class Catalog:
             range=tuple(p["range"]) if "range" in p else None,
             bitmask=p.get("bitmask"), units=p.get("units", ""),
             desc=p["desc"], verify=p.get("verify", False), default=p.get("default"),
-            status=p.get("status", ""))
+            status=p.get("status", ""), steps=p.get("steps"))
 
     @classmethod
     def load(cls, path: Path | str | None = None, model: str | None = None) -> "Catalog":

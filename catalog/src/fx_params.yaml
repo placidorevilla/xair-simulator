@@ -4,13 +4,14 @@
 # st unused (slot without function), v true (still to confirm: the list gave no usable scale or enum).
 enums:
   vrev_front_rear: FRONT REAR
-  dly_mode: STEREO XFEED MONO
+  dly_mode: ST X M
   dly_factor: 1/4 3/8 1/2 2/3 1 4/3 3/2 2 3
-  dimc_mode: MONO STEREO
+  dimc_mode: MONO ST
   filt_mode: LP HP BP NO
   filt_wave: TRI SIN SAW SAW- RMP SQU RND
-  filt_poles: TWO FOUR
+  filt_poles: 2POL 4POL
   rota_speed: SLOW FAST
+  rota_run: RUN STOP
   mod_pattern: 1/4 1/3 3/8 1/2 2/3 3/4 1 1/4X 1/3X 3/8X 1/2X 2/3X 3/4X 1X
   mod_delay: 1 1/2 2/3 3/2
   mod_setup: PAR SER
@@ -278,7 +279,7 @@ fx_params:
   - {n: distance, s: lin 0 100, u: '%'}
   - {n: balance, s: lin -100 100, u: '%'}
   - {n: mix, s: lin 0 100, u: '%'}
-  - {n: stop, e: offon}
+  - {n: stop, e: rota_run}
   - {n: speed, e: rota_speed}
   19:
   - {n: speed, s: log 0.05 5.0, u: Hz}

@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Floats are kept on the console's own grid: a write is rounded to the nearest step and the rounded value is answered, echoed and stored (fader 1024 steps, send level 161, EQ frequency 201 / gain 121 / Q 72, low cut 101, channel trim and preamp gain 145, gate and compressor parameters, automix weight, dim attenuation and RTA decay). The catalog says which: new field `steps` on those parameters.
+- Colour labels are now `OFF RD GN YE BL MG CY WH OFFi RDi GNi YEi BLi MGi CYi WHi` (indexes unchanged; was `BK ... GR`).
+- Routing source labels are the ones the console writes in scene files: `Fx1L..Fx4R` (was `Fx1RtnL..`), `Send1..Send4` (was `Fx1Send..`), `L R` (was `MainL MainR`); the aux input in `insrc` is `L R`.
+- FX enumeration labels follow the scene text: delay mode `ST X M`, DIMC mode `MONO ST`, filter poles `2POL 4POL`, rotary run/stop is `RUN STOP`.
+- `/fx/N/type` has an enumeration `fxtype` with the 61 effect codes (limits unchanged, 0..60).
+
+### Fixed
+- `/routing/p16/NN/src` accepts 0..55: after the 38 routing sources it selects the mono USB returns `U01..U18` (38..55); higher values are clamped to 55. Catalog enum `p16src`. The aux and USB outputs keep 0..37.
+
 ## [0.1.3]
 
 ### Fixed

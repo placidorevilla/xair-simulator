@@ -21,7 +21,7 @@ params:
 - {p: /config/solo/busmode, t: i, e: pflafl, d: Headphone bus tap}
 - {p: /config/solo/chmode, t: i, e: pflafl, d: Headphone channel tap}
 - {p: /config/solo/dim, t: i, e: offon, d: Headphone dim on/off}
-- {p: /config/solo/dimatt, t: f, s: lin -40 0, u: dB, d: Headphone dim attenuation}
+- {p: /config/solo/dimatt, t: f, s: lin -40 0, q: 41, u: dB, d: Headphone dim attenuation}
 - {p: /config/solo/dimpfl, t: i, e: offon, d: Headphone PFL dim}
 - {p: /config/solo/level, t: f, s: fader, u: dB, d: Headphone volume}
 - {p: /config/solo/mono, t: i, e: offon, d: Headphone mono}
@@ -33,7 +33,7 @@ params:
 - {p: "/routing/aux/{01..06}/src", t: i, e: routingsrc, d: "Aux output source (see enum routingsrc)", src: hw}
 - {p: "/routing/main/{01,02}/src", t: i, e: mainsrc, d: "Main (01) / Phones (02) assignment", src: hw}
 - {p: "/routing/p16/{01..16}/pos", t: i, e: routetap, d: P16 (Ultranet) output tap}
-- {p: "/routing/p16/{01..16}/src", t: i, e: routingsrc, d: P16 (Ultranet) output source, src: hw}
+- {p: "/routing/p16/{01..16}/src", t: i, e: p16src, d: P16 (Ultranet) output source, src: hw}
 - {p: "/routing/usb/{01..18}/pos", t: i, e: routetap, d: USB output tap, src: hw, n: "The public document says 36 outputs; the XR18 has 18."}
 - {p: "/routing/usb/{01..18}/src", t: i, e: routingsrc, d: USB output source, src: hw}
 # ---- /-action  (write-only triggers)
@@ -64,7 +64,7 @@ params:
 - {p: /-prefs/name, t: s, d: Mixer name}
 - {p: /-prefs/playnext, t: i, e: offon, d: Play all files in directory, st: unused, n: "Leftover: the XR18 has no USB player."}
 - {p: /-prefs/ponmute, t: i, e: offon, d: Mute buses/main after power-on}
-- {p: /-prefs/rta/decay, t: f, s: log 0.25 16, u: s, d: RTA decay time, src: hw, n: "Not the usual scale: 2^(6*f - 2) seconds, i.e. a log scale from 0.25 s to 16 s."}
+- {p: /-prefs/rta/decay, t: f, s: log 0.25 16, q: 19, u: s, d: RTA decay time, src: hw, n: "Not the usual scale: 2^(6*f - 2) seconds, i.e. a log scale from 0.25 s to 16 s."}
 - {p: /-prefs/rta/peakhold, t: i, a: wo, e: peakhold, d: "RTA peak hold (OFF or 1-8 seconds)", src: hw, n: "Not in the public document. The console never answers a query, so write-only. Not part of the /-prefs/rta node."}
 - {p: /-prefs/rta/det, t: i, e: detector, d: RTA detector}
 - {p: /-prefs/usbifcmode, t: i, e: usbifc, d: USB audio interface mode (18x18 or 2x2)}

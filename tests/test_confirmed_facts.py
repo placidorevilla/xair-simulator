@@ -8,17 +8,20 @@ P, E = CATALOG.params, CATALOG.enums
 
 
 def test_enum_orders():
-    assert E["color"][:9] == ("BK", "RD", "GN", "YE", "BL", "MG", "CY", "WH", "GR") and E["color"][9] == "RDi"
+    assert E["color"] == ("OFF", "RD", "GN", "YE", "BL", "MG", "CY", "WH", "OFFi", "RDi", "GNi", "YEi", "BLi", "MGi", "CYi", "WHi")
     assert E["gatemode"] == ("EXP2", "EXP3", "EXP4", "GATE", "DUCK")
     assert E["ipmode"] == ("STATIC", "DHCP")
     assert E["peakhold"] == ("OFF",) + tuple(f"{i}S" for i in range(1, 9))
-    assert len(E["insrc"]) == 19 and E["insrc"][16:] == ("AuxL", "AuxR", "OFF")
-    assert len(E["routingsrc"]) == 38 and E["routingsrc"][36:] == ("MainL", "MainR") and E["routingsrc"][26] == "Bus1"
+    assert len(E["insrc"]) == 19 and E["insrc"][16:] == ("L", "R", "OFF")
+    assert len(E["routingsrc"]) == 38 and E["routingsrc"][36:] == ("L", "R") and E["routingsrc"][26] == "Bus1"
+    assert E["routingsrc"][18:20] == ("Fx1L", "Fx1R") and E["routingsrc"][32:36] == ("Send1", "Send2", "Send3", "Send4")
+    assert E["p16src"] == E["routingsrc"] + E["usbmono"] and len(E["p16src"]) == 56
+    assert len(E["fxtype"]) == 61 and E["fxtype"][0] == "HALL" and E["fxtype"][55] == "AMP2"
     assert len(E["rtasrc"]) == 33 and E["rtasrc"][21] == "Bus1" and E["rtasrc"][-2:] == ("LR", "MON")
     assert len(E["mainsrc"]) == 11 and E["usbpair"][0] == "U0102" and len(E["usbmono"]) == 18
 
 
-@pytest.mark.parametrize("path,enum", [("/routing/aux/01/src", "routingsrc"), ("/routing/p16/16/src", "routingsrc"),
+@pytest.mark.parametrize("path,enum", [("/routing/aux/01/src", "routingsrc"), ("/routing/p16/16/src", "p16src"),
                                        ("/routing/usb/18/src", "routingsrc"), ("/routing/main/02/src", "mainsrc"),
                                        ("/-stat/rta/source", "rtasrc"), ("/ch/05/config/insrc", "insrc"),
                                        ("/rtn/aux/config/rtnsrc", "usbpair"), ("/rtn/3/config/rtnsrc", "usbpair"),

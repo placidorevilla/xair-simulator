@@ -47,6 +47,9 @@ hardmute, dcamute`.
 * A client that registered with `/xremotenfb` does **not** get the echo of its own sets (in the observed sessions
   practically never). It does get everything caused by other clients and the side effects of its own actions: a link change makes the
   console push the values it copied, a snapshot load pushes every changed leaf.
+* Floats are kept on the console's own grid and the console rounds what it is given to the nearest step: faders 1024 steps
+  (`k / 1023`; 0 dB reads back as 0.749756), send levels 161, pan 101, EQ frequency 201, gain 121, Q 72, low cut 101, gate and
+  compressor times, thresholds and gain 101..161, and so on (catalog field `steps`). Writing 0.5 to a fader answers 0.500489.
 * Plain `/xremote`: the sender is echoed like every other registered client (confirmed). A registration lasts about
   10-12 s without renewal; the X32 allows up to 4 clients.
 * A value outside a parameter's limits is clamped to them: a float to 0..1, an enum to its last label (setting the tap of an FX
@@ -164,12 +167,13 @@ Example: `python xair/tools/xair_cmd.py --host 127.0.0.1 --type f set /-sim/mete
 * `/-prefs/rta/peakhold` is a separate write-only leaf; the `/-prefs/rta` node holds only `det, decay`.
 * `/routing/usb` has 18 entries, `/headamp` 24 entries (`17..24` have a gain only), `/-stat/solosw` 54.
 * `/bus/N/dyn/insert/*` and `/lr/dyn/insert/*` do not exist.
-* Enumerations whose labels or order differ from the public document: colours are `BK RD GN YE BL MG CY WH GR` and the same eight
-  outlined (`RDi` ... `WHi`); gate mode is `EXP2 EXP3 EXP4 GATE DUCK`; IP mode is `STATIC DHCP`; `/-action/updnet` takes 1, 2, 3
-  (LAN, infrastructure, access point). Input source `/ch/NN/config/insrc` is 0-15 analog inputs, 16 and 17 aux L/R, 18 OFF.
-* Output routing sources (`/routing/aux/NN/src`, `/routing/p16/NN/src`, `/routing/usb/NN/src`) share one list of 38: 0-15 channels,
-  16-17 aux L/R, 18-25 the four FX engines (L and R consecutive), 26-31 buses 1-6, 32-35 the four FX (one value each), 36-37
-  main L/R. `/routing/main/NN/src` is `LR MON U0102 .. U1718`. `/-stat/rta/source` has 33 sources (channels, aux, FX, 6 buses, sends,
+* Enumerations whose labels or order differ from the public document: colours are `OFF RD GN YE BL MG CY WH` and the same eight
+  outlined (`OFFi RDi` ... `WHi`; the integer 0..15 is what travels, over OSC and in scene files); gate mode is `EXP2 EXP3 EXP4 GATE DUCK`; IP mode is `STATIC DHCP`; `/-action/updnet` takes 1, 2, 3
+  (LAN, infrastructure, access point). Input source `/ch/NN/config/insrc` is 0-15 analog inputs, 16 and 17 aux L/R (`L R`), 18 OFF.
+* Output routing sources (`/routing/aux/NN/src`, `/routing/p16/NN/src`, `/routing/usb/NN/src`) share one list of 38: 0-15 channels
+  (`Ch01..Ch16`), 16-17 aux L/R (`AuxL AuxR`), 18-25 the four FX engines (`Fx1L Fx1R .. Fx4L Fx4R`), 26-31 buses 1-6, 32-35 the
+  four FX sends (`Send1..Send4`), 36-37 main L/R (`L R`). The USB outputs clamp anything above 37 to 37. The P16 outputs go on
+  after them with the 18 mono USB returns, 38-55 (`U01..U18`), and clamp anything above 55 to 55 (catalog enum `p16src`). `/routing/main/NN/src` is `LR MON U0102 .. U1718`. `/-stat/rta/source` has 33 sources (channels, aux, FX, 6 buses, sends,
   LR, MON).
 * Scales that are not the usual ones: `/-prefs/rta/decay` is 2^(6x-2) seconds (0.25..16 s); `/headamp/01..16/gain` is -12..+60 dB,
   `/headamp/17/gain` -12..+20 dB; the channel low cut is 20..400 Hz; automix weight -12..+12 dB; headphone source trim -18..+18 dB.

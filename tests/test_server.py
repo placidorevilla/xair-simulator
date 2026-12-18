@@ -65,7 +65,7 @@ def test_xinfo_and_get_set(server):
     m = c.ask("/ch/01/mix/fader")
     assert m.tags == "f" and m.args[0] == pytest.approx(state.get("/ch/01/mix/fader"))
     m = c.ask("/ch/01/mix/fader", 0.5)
-    assert m.args[0] == 0.5 and state.get("/ch/01/mix/fader") == 0.5
+    assert m.args[0] == pytest.approx(512 / 1023, abs=1e-6) and state.get("/ch/01/mix/fader") == m.args[0]   # 1024-step grid
     assert c.ask("/ch/01/mix/fader", 7.0).args[0] == 1.0          # clamped
     assert c.ask("/ch/01/config/name", "Kick").args == ["Kick"]
     assert c.ask("/ch/01/config/color", 99).args == [15]          # enum clamp
@@ -146,7 +146,7 @@ def test_readonly_and_snapshots(server):
         m = c.recv()
         if m:
             got[m.address] = m.args[0]
-    assert got["/-snap/load"] == 0 and got["/bus/1/mix/fader"] == pytest.approx(0.3)
+    assert got["/-snap/load"] == 0 and got["/bus/1/mix/fader"] == pytest.approx(0.3, abs=1 / 1023 / 2)
 
 
 def test_catalog_scale_codecs():

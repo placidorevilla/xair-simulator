@@ -42,22 +42,22 @@ uses:
 params:
 - {p: /lr/insert/sel, t: i, e: fxstereo, d: "Main LR insert FX slot (0 OFF, 1-4 = FX 1-4; stereo effects only)", src: hw, n: "Not in the public document. X-Air Edit sends 0 for Off and 1..4 for FX 1..4 (confirmed on a console), unlike the channel and bus inserts (0..8, one value per slot half)."}
 - {p: "/ch/{01..16}/automix/group", t: i, e: automix, d: Channel automix group}
-- {p: "/ch/{01..16}/automix/weight", t: f, s: lin -12 12, u: dB, d: Channel automix weight}
+- {p: "/ch/{01..16}/automix/weight", t: f, s: lin -12 12, q: 49, u: dB, d: Channel automix weight}
 - {p: "/ch/{01..16}/config/insrc", t: i, e: insrc, d: "Channel input source (0-15 analog inputs 01-16, 16 Aux L, 17 Aux R, 18 OFF)", src: hw}
 - {p: "/ch/{01..16}/config/rtnsrc", t: i, e: usbmono, d: "Channel USB return source (mono, U01-U18)"}
 - {p: "/rtn/{1..4,aux}/config/rtnsrc", t: i, e: usbpair, d: "Return USB source (stereo pairs U0102 .. U1718)", src: hw,
    n: "Third value of the node /rtn/N/config. Same 9-value list for the FX returns 1-4 and the aux return (value 8 = USB 17/18 on both). Factory: FX returns 1-4 = 0..3, aux = 8."}
-- {p: "/ch/{01..16}/preamp/hpf", t: f, s: log 20 400, u: Hz, d: Channel low cut frequency}
+- {p: "/ch/{01..16}/preamp/hpf", t: f, s: log 20 400, q: 101, u: Hz, d: Channel low cut frequency}
 - {p: "/ch/{01..16}/preamp/hpon", t: i, e: offon, d: Channel low cut on/off}
 - {p: "/ch/{01..16}/preamp/invert", t: i, e: offon, d: Channel polarity invert}
 - {p: "/bus/{1..6}/geq/{20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1k,1k25,1k6,2k,2k5,3k15,4k,5k,6k3,8k,10k,12k5,16k,20k}", t: f, s: lin -15 15, u: dB, d: Mixbus graphic EQ band level, src: hw, n: "31 ISO bands, leaf named by frequency (20 .. 31.5 .. 1k .. 20k; seen in X-Air Edit log); node /bus/N/geq returns 31 floats in this order. Channels have no GEQ."}
 - {p: "/lr/geq/{20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1k,1k25,1k6,2k,2k5,3k15,4k,5k,6k3,8k,10k,12k5,16k,20k}", t: f, s: lin -15 15, u: dB, d: Main LR graphic EQ band level, src: hw, n: "31 ISO bands named by frequency; node /lr/geq returns 31 floats in this order."}
 - {p: "/dca/{1..4}/on", t: i, e: offon, d: DCA on/off}
-- {p: "/dca/{1..4}/fader", t: f, s: fader, u: dB, d: DCA fader level}
+- {p: "/dca/{1..4}/fader", t: f, s: fader, q: 1024, u: dB, d: DCA fader level}
 - {p: "/fx/{1..4}/insert", t: i, e: offon, d: FX slot insert}
-- {p: "/fx/{1..4}/type", t: i, r: "0 60", d: "FX slot type (61 types; see FX docs)"}
+- {p: "/fx/{1..4}/type", t: i, e: fxtype, d: "FX slot type (61 types, labelled with the FX codes; see fx_types)"}
 - {p: "/fx/{1..4}/par/{01..64}", t: x, d: FX slot parameter, src: hw, n: "Count and value type depend on the effect type of the slot (64 slots, unused ones read NaN); names, scales and units per type: fx_types[].params."}
-- {p: "/headamp/{01..16}/gain", t: f, s: lin -12 60, u: dB, d: Preamp gain}
+- {p: "/headamp/{01..16}/gain", t: f, s: lin -12 60, q: 145, u: dB, d: Preamp gain}
 - {p: "/headamp/{01..16}/phantom", t: i, e: offon, d: Preamp 48V phantom}
 - {p: "/headamp/17/gain", t: f, s: lin -12 20, u: dB, d: Aux line input gain, src: hw}
 - {p: "/headamp/{18..24}/gain", t: f, s: lin -12 20, u: dB, d: "Headamp 18-24: no function on the XR18", st: unused, src: hw,

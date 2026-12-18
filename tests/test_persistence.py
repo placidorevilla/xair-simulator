@@ -22,7 +22,7 @@ def test_roundtrip_values_and_snapshots(tmp_path):
     assert persistence.load_file(b, f) > 3000
     assert b.get("/ch/01/mix/fader") == a.get("/ch/01/mix/fader") and b.get("/ch/01/config/name") == "Kick"
     assert b.snapshots[3]["name"] == "Show"
-    assert b.snap_load(3) and abs(b.get("/ch/01/mix/fader") - 0.5) < 1e-6
+    assert b.snap_load(3) and abs(b.get("/ch/01/mix/fader") - 0.5) < 1 / 1023
     unused = [p for p, v in a.values.items() if isinstance(v, float) and math.isnan(v)]
     assert unused and all(math.isnan(b.get(p)) for p in unused)     # unused FX slots stay NaN
 
@@ -78,5 +78,5 @@ def test_reload_failure_keeps_state(tmp_path):
         assert False
     except ValueError:
         pass
-    assert abs(b.get("/ch/01/mix/fader") - 0.1) < 1e-6
+    assert abs(b.get("/ch/01/mix/fader") - 0.1) < 1 / 1023
     assert persistence.quarantine(f).name == "bad.json.corrupt" and not f.exists()
