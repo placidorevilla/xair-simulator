@@ -21,7 +21,7 @@ def test_enum_orders():
     assert len(E["mainsrc"]) == 11 and E["usbpair"][0] == "U0102" and len(E["usbmono"]) == 18
 
 
-@pytest.mark.parametrize("path,enum", [("/routing/aux/01/src", "routingsrc"), ("/routing/p16/16/src", "p16src"),
+@pytest.mark.parametrize("path,enum", [("/routing/aux/01/src", "p16src"), ("/routing/p16/16/src", "p16src"),
                                        ("/routing/usb/18/src", "routingsrc"), ("/routing/main/02/src", "mainsrc"),
                                        ("/-stat/rta/source", "rtasrc"), ("/ch/05/config/insrc", "insrc"),
                                        ("/rtn/aux/config/rtnsrc", "usbpair"), ("/rtn/3/config/rtnsrc", "usbpair"),

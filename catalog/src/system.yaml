@@ -23,14 +23,14 @@ params:
 - {p: /config/solo/dim, t: i, e: offon, d: Headphone dim on/off}
 - {p: /config/solo/dimatt, t: f, s: lin -40 0, q: 41, u: dB, d: Headphone dim attenuation}
 - {p: /config/solo/dimpfl, t: i, e: offon, d: Headphone PFL dim}
-- {p: /config/solo/level, t: f, s: fader, u: dB, d: Headphone volume}
+- {p: /config/solo/level, t: f, s: fader, q: 161, u: dB, d: Headphone volume}
 - {p: /config/solo/mono, t: i, e: offon, d: Headphone mono}
 - {p: /config/solo/mute, t: i, e: offon, d: Headphone mute}
 - {p: /config/solo/source, t: i, e: solosrc, d: Headphone source}
-- {p: /config/solo/sourcetrim, t: f, s: lin -18 18, u: dB, d: Headphone source trim}
+- {p: /config/solo/sourcetrim, t: f, s: lin -18 18, q: 73, u: dB, d: Headphone source trim}
 # ---- /routing
 - {p: "/routing/aux/{01..06}/pos", t: i, e: routetap, d: Aux output tap}
-- {p: "/routing/aux/{01..06}/src", t: i, e: routingsrc, d: "Aux output source (see enum routingsrc)", src: hw}
+- {p: "/routing/aux/{01..06}/src", t: i, e: p16src, d: "Aux output source (see enum p16src)", src: hw}
 - {p: "/routing/main/{01,02}/src", t: i, e: mainsrc, d: "Main (01) / Phones (02) assignment", src: hw}
 - {p: "/routing/p16/{01..16}/pos", t: i, e: routetap, d: P16 (Ultranet) output tap}
 - {p: "/routing/p16/{01..16}/src", t: i, e: p16src, d: P16 (Ultranet) output source, src: hw}

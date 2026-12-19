@@ -30,9 +30,9 @@ enums:
   insrc: In01 In02 In03 In04 In05 In06 In07 In08 In09 In10 In11 In12 In13 In14 In15 In16 L R OFF   # 16/17 = the aux input pair, written L / R in scene files
   mainsrc: LR MON U0102 U0304 U0506 U0708 U0910 U1112 U1314 U1516 U1718
   # Labels as written in scene files by X-Air Edit. Fx<n>L/R = left/right output of the stereo return of FX <n>; Send<n> = the FX <n>
-  # send bus; L/R = main left/right. USB outputs clamp values above 37 to 37 (aux outputs: same list, not measured).
+  # send bus; L/R = main left/right. The USB outputs take only these 38 and clamp higher values to 37; aux and P16 outputs go on (enum p16src).
   routingsrc: Ch01 Ch02 Ch03 Ch04 Ch05 Ch06 Ch07 Ch08 Ch09 Ch10 Ch11 Ch12 Ch13 Ch14 Ch15 Ch16 AuxL AuxR Fx1L Fx1R Fx2L Fx2R Fx3L Fx3R Fx4L Fx4R Bus1 Bus2 Bus3 Bus4 Bus5 Bus6 Send1 Send2 Send3 Send4 L R
-  # P16 outputs: the 38 routing sources, then the 18 mono USB returns (56 entries; 56 and above clamp to 55)
+  # P16 and aux outputs: the 38 routing sources, then the 18 mono USB returns (56 entries; 56 and above clamp to 55)
   p16src: Ch01 Ch02 Ch03 Ch04 Ch05 Ch06 Ch07 Ch08 Ch09 Ch10 Ch11 Ch12 Ch13 Ch14 Ch15 Ch16 AuxL AuxR Fx1L Fx1R Fx2L Fx2R Fx3L Fx3R Fx4L Fx4R Bus1 Bus2 Bus3 Bus4 Bus5 Bus6 Send1 Send2 Send3 Send4 L R U01 U02 U03 U04 U05 U06 U07 U08 U09 U10 U11 U12 U13 U14 U15 U16 U17 U18
   rtasrc: Ch01 Ch02 Ch03 Ch04 Ch05 Ch06 Ch07 Ch08 Ch09 Ch10 Ch11 Ch12 Ch13 Ch14 Ch15 Ch16 Aux Fx1Rtn Fx2Rtn Fx3Rtn Fx4Rtn Bus1 Bus2 Bus3 Bus4 Bus5 Bus6 Fx1Send Fx2Send Fx3Send Fx4Send LR MON
 

@@ -172,7 +172,7 @@ Example: `python xair/tools/xair_cmd.py --host 127.0.0.1 --type f set /-sim/mete
   (LAN, infrastructure, access point). Input source `/ch/NN/config/insrc` is 0-15 analog inputs, 16 and 17 aux L/R (`L R`), 18 OFF.
 * Output routing sources (`/routing/aux/NN/src`, `/routing/p16/NN/src`, `/routing/usb/NN/src`) share one list of 38: 0-15 channels
   (`Ch01..Ch16`), 16-17 aux L/R (`AuxL AuxR`), 18-25 the four FX engines (`Fx1L Fx1R .. Fx4L Fx4R`), 26-31 buses 1-6, 32-35 the
-  four FX sends (`Send1..Send4`), 36-37 main L/R (`L R`). The USB outputs clamp anything above 37 to 37. The P16 outputs go on
+  four FX sends (`Send1..Send4`), 36-37 main L/R (`L R`). The USB outputs clamp anything above 37 to 37. The aux and P16 outputs go on
   after them with the 18 mono USB returns, 38-55 (`U01..U18`), and clamp anything above 55 to 55 (catalog enum `p16src`). `/routing/main/NN/src` is `LR MON U0102 .. U1718`. `/-stat/rta/source` has 33 sources (channels, aux, FX, 6 buses, sends,
   LR, MON).
 * Scales that are not the usual ones: `/-prefs/rta/decay` is 2^(6x-2) seconds (0.25..16 s); `/headamp/01..16/gain` is -12..+60 dB,

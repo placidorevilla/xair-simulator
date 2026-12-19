@@ -19,7 +19,8 @@ def grid(path, k):
     ("/ch/01/preamp/hpf", 101), ("/ch/01/preamp/rtntrim", 145), ("/headamp/01/gain", 145),
     ("/ch/01/dyn/attack", 121), ("/ch/01/dyn/hold", 101), ("/ch/01/dyn/release", 101), ("/ch/01/dyn/thr", 121),
     ("/ch/01/dyn/knee", 6), ("/ch/01/dyn/mgain", 49), ("/ch/01/dyn/mix", 51), ("/ch/01/gate/thr", 161),
-    ("/ch/01/gate/range", 58), ("/ch/01/automix/weight", 49), ("/config/solo/dimatt", 41), ("/-prefs/rta/decay", 19)])
+    ("/ch/01/gate/range", 58), ("/ch/01/automix/weight", 49), ("/config/solo/dimatt", 41), ("/-prefs/rta/decay", 19),
+    ("/config/solo/level", 161), ("/config/solo/sourcetrim", 73), ("/headamp/17/gain", 65), ("/bus/1/geq/1k", 61), ("/lr/geq/20", 61)])
 def test_measured_step_counts(path, steps):
     assert P[path].steps == steps
 
@@ -54,18 +55,19 @@ def test_state_set_stores_the_grid_value():
     assert st.set("/ch/01/mix/fader", 0.7501) == pytest.approx(0.749756, abs=1e-6)
     assert st.set("/ch/01/dyn/knee", 0.33) == pytest.approx(0.4)             # 6 steps: 0, .2, .4, ...
     assert st.set("/ch/01/mix/pan", 0.504) == pytest.approx(0.5)
+    assert st.set("/config/solo/sourcetrim", 0.51) == pytest.approx(37 / 72)       # 73 steps
 
 
 def test_other_floats_are_not_quantized():
-    assert P["/config/solo/level"].steps is None and P["/ch/01/eq/1/type"].steps is None
-    assert P["/config/solo/level"].coerce(0.7501) == pytest.approx(0.7501)
+    assert P["/ch/01/eq/1/type"].steps is None and P["/headamp/18/gain"].steps is None   # unused addresses keep the value as sent
+    assert P["/headamp/18/gain"].coerce(0.7501) == pytest.approx(0.7501)
 
 
 def test_source_lists():
     p16, usb = P["/routing/p16/05/src"], P["/routing/usb/05/src"]
     assert p16.int_limits() == (0, 55) and usb.int_limits() == (0, 37)
     assert p16.coerce(60) == 55 and usb.coerce(40) == 37 and p16.enum[38] == "U01" and p16.enum[55] == "U18"
-    assert P["/routing/aux/01/src"].int_limits() == (0, 37)
+    assert P["/routing/aux/01/src"].int_limits() == (0, 55) and P["/routing/aux/06/src"].enum[50] == "U13"
 
 
 def test_fx_type_is_labelled_with_the_codes():
