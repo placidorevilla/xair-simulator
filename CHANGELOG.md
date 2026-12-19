@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 - `/routing/p16/NN/src` and `/routing/aux/NN/src` accept 0..55: after the 38 routing sources they select the mono USB returns `U01..U18` (38..55); higher values are clamped to 55. Catalog enum `p16src`. The USB outputs keep 0..37 (enum `routingsrc`).
+- Switching a mute group (`/config/mute/1..4`) with hard mute on (`/-prefs/hardmute`) no longer changes or pushes `mix/on` of the member strips: the console mutes them internally and does not report them (assumption: their `mix/on` stays as it was).
 
 ## [0.1.3]
 

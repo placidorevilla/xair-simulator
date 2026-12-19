@@ -96,6 +96,7 @@ def _enabled(values: dict, group: str) -> bool:
 SOLO = re.compile(r"/-stat/solosw/(\d\d)")
 SEND = re.compile(r"(/(?:ch/\d\d|rtn/(?:\d|aux))/mix/)(0[1-6])/(level|grpon|tap)")
 MUTE_GROUP = re.compile(r"/config/mute/([1-4])")
+HARD_MUTE = "/-prefs/hardmute"
 
 
 def send_mirror(values: dict, path: str):
@@ -116,9 +117,11 @@ def send_mirror(values: dict, path: str):
 
 def mute_group(values: dict, path: str) -> list[tuple[str, object]]:
     """/config/mute/N was switched: set mix/on of every strip assigned to the group (grp/mute bit N-1) to the new
-    state (group on = muted = mix/on 0). Returns the changed (path, value) in catalog order; the values are updated."""
+    state (group on = muted = mix/on 0). Returns the changed (path, value) in catalog order; the values are updated.
+    With hard mute on (/-prefs/hardmute) the console mutes internally: the members' mix/on is neither changed nor
+    reported."""
     m = MUTE_GROUP.fullmatch(path)
-    if not m:
+    if not m or values.get(HARD_MUTE):
         return []
     bit, on = 1 << (int(m.group(1)) - 1), 0 if values[path] else 1
     changed = []

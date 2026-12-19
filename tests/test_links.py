@@ -158,6 +158,20 @@ def test_mute_group_drives_member_channels(server):  # noqa: F811
     assert state.values["/ch/03/mix/on"] == 1
 
 
+def test_mute_group_with_hard_mute_reports_nothing(server):  # noqa: F811
+    """Hard mute: the console mutes the members internally, so their mix/on is not changed and not reported."""
+    port, state = server
+    c = Client(port)
+    c.send("/xremotenfb")
+    state.values.update({"/-prefs/hardmute": 1, "/ch/01/grp/mute": 1, "/bus/1/grp/mute": 1})
+    c.send("/config/mute/1", 1)
+    got = {m.address: m.args[0] for m in drain(c)}
+    assert "/ch/01/mix/on" not in got and "/bus/1/mix/on" not in got
+    assert state.values["/ch/01/mix/on"] == 1 and state.values["/config/mute/1"] == 1
+    c.send("/config/mute/1", 0)
+    assert not [m for m in drain(c) if m.address.endswith("/mix/on")]
+
+
 def test_dca_solo_switches_are_real_leaves(server):  # noqa: F811
     port, state = server
     c = Client(port)
