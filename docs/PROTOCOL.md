@@ -206,9 +206,9 @@ While linked, an edit of one strip is mirrored on the partner and pushed. Switch
 `/config/linkcfg/*` switches turn the groups preamp, eq, dyn and fader/mute off. Buses have no preamp, gate, sends or insert.
 Mirroring of leaves not listed here, and of the bus GEQ, is **assumed**.
 
-**Solo switches** `/-stat/solosw/NN`: 01-16 channels, 17 aux, 18-21 FX returns 1-4, 22-39 USB returns 1-18, 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR, 51-54 DCA 1-4. Changing one also pushes `/-stat/solo` (global flag; **assumed**
-for the USB ones). The USB solos (22-39) work when set over OSC: they solo the USB return before it is routed to any strip.
-X-Air Edit has no control for them. Mute-group and DCA
+**Solo switches** `/-stat/solosw/NN`: 01-16 channels, 17 aux, 18-21 FX returns 1-4, 22-39 USB returns 1-18, 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR, 51-54 DCA 1-4. Changing one also pushes `/-stat/solo` (global flag,
+USB ones included). The USB solos (22-39) work when set over OSC: they solo the USB return before it is routed to any strip.
+X-Air Edit has no control for them and does not show them, but its "Clr Solo" button clears them too. Mute-group and DCA
 levels are computed by the client.
 
 ## 7. Factory state and FX engine

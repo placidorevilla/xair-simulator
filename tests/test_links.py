@@ -181,6 +181,18 @@ def test_dca_solo_switches_are_real_leaves(server):  # noqa: F811
     assert got["/-stat/solo"] == 1 and state.values["/-stat/solosw/52"] == 1
 
 
+def test_usb_solo_sets_the_global_flag_and_is_cleared(server):  # noqa: F811
+    port, state = server
+    c = Client(port)
+    c.send("/xremotenfb")
+    c.send("/-stat/solosw/22", 1)
+    got = {m.address: m.args[0] for m in drain(c)}
+    assert got["/-stat/solo"] == 1
+    c.send("/-action/clearsolo", 1)
+    got = {m.address: m.args[0] for m in drain(c)}
+    assert got["/-stat/solosw/22"] == 0 and got["/-stat/solo"] == 0 and state.values["/-stat/solosw/22"] == 0
+
+
 def test_bus_link_on_copies_existing_sends_odd_to_even():
     """Hardware: with ch06 sending 0 dB to bus 3 and nothing to bus 4, linking 3-4 sets the send to bus 4 too."""
     v = fresh()
