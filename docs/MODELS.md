@@ -63,7 +63,7 @@ catalog, the same marker the XR18 catalog uses for leftovers of the X32.
 | Feature | Marked unused on | Leaves |
 | --- | --- | --- |
 | Ultranet (P16) | `XR12`, `XR16`, `MR12` | `/routing/p16/**` |
-| USB audio interface (no host port) | `XR12`, `XR16`, `MR12` | `/routing/usb/**`, `/-prefs/usbifcmode`, `rtnsw`, `rtntrim` and `config/rtnsrc` of the channels and the returns |
+| USB audio interface (no host port) | `XR12`, `XR16`, `MR12` | `/routing/usb/**`, `/-prefs/usbifcmode`, `rtnsw`, `rtntrim` and `config/rtnsrc` of the channels and the returns, `/-stat/solosw/22..39` (USB return solos) |
 | USB stick recorder/player (USB host port) | `XR18`, `X18`, `MR18` | `/-stat/tape/**`, `/-stat/usb/**`, `/-stat/usbmounted`, `/-prefs/playnext` (on the XR12, XR16 and MR12 they are real, see A13) |
 
 Assumptions behind it:

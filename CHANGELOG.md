@@ -14,7 +14,8 @@ All notable changes to this project are documented here. The format follows
 - Gated reverb (`GATE`) decay is a linear scale (140..1000 ms, factory 312 ms), not logarithmic.
 - Combinator (`CMB`, `CMB2`) "sbc speed" ranges from 1 to 10 (factory 5), not 0 to 10.
 - `/-stat/netmode` is labelled `LAN IS AP` (the network in use); `/-prefs/lan/mode` keeps `STATIC DHCP DHCPS`.
-- Documentation: `/-stat/solosw/18..21` are the FX returns and `46..49` the FX sends; `22..39` are USB 1-18 (no function on the XR18).
+- `/-stat/solosw/22..39` are the solo switches of the USB returns 1-18 (before their routing to any strip) and are no longer marked unused; they are unused on the consoles without a USB audio interface (XR16, XR12, MR12).
+- Documentation: `/-stat/solosw/18..21` are the FX returns and `46..49` the FX sends.
 
 ## [0.1.4]
 

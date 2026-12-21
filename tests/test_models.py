@@ -56,6 +56,8 @@ def test_missing_hardware_is_marked_unused():
     xr12, xr18 = cat("XR12").params, cat("XR18").params
     assert xr12["/routing/usb/01/src"].status == "unused" and xr12["/-prefs/usbifcmode"].status == "unused"
     assert xr12["/ch/01/config/rtnsrc"].status == "unused" and xr12["/routing/p16/01/src"].status == "unused"
+    assert xr12["/-stat/solosw/22"].status == "unused" and xr12["/-stat/solosw/39"].status == "unused"
+    assert xr12["/-stat/solosw/21"].status == "" and xr12["/-stat/solosw/40"].status == "" and xr18["/-stat/solosw/22"].status == ""
     assert xr18["/routing/usb/01/src"].status == "" and xr18["/routing/p16/01/src"].status == ""
 
 

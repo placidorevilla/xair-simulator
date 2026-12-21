@@ -23,6 +23,7 @@ from . import _data
 
 REFERENCE = "XR18"
 _USB_RETURN = re.compile(r"^/(ch/\d+|rtn/(\d|aux))/(preamp/(rtnsw|rtntrim)|config/rtnsrc)$")
+_USB_SOLO = re.compile(r"/-stat/solosw/(2[2-9]|3[0-9])")          # USB returns 1-18
 _USB_STICK = re.compile(r"^(/-stat/(tape|usb)(/|$)|/-stat/usbmounted$|/-prefs/playnext$)")
 
 
@@ -53,6 +54,8 @@ class Model:
             return f"the {self.id} has no Ultranet (P16) output"
         if not self.usb_audio and (path.startswith("/routing/usb/") or path == "/-prefs/usbifcmode" or _USB_RETURN.match(path)):
             return f"the {self.id} has no USB audio interface (stereo USB-stick recorder only)"
+        if not self.usb_audio and _USB_SOLO.fullmatch(path):
+            return f"the {self.id} has no USB audio interface (no USB returns to solo)"
         return ""
 
 

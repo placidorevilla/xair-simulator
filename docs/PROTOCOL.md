@@ -180,13 +180,14 @@ Example: `python xair/tools/xair_cmd.py --host 127.0.0.1 --type f set /-sim/mete
   `/-prefs/rta/peakhold` is an enumeration OFF, 1S .. 8S.
 * Returns have a USB source of their own, `/rtn/aux/config/rtnsrc` and `/rtn/N/config/rtnsrc` (stereo pairs U0102 .. U1718, 9 values).
 * Addresses of other consoles that answer but do nothing on an XR18 (catalog `status: unused`): the USB recorder/player
-  (`/-stat/tape/*`, `/-stat/usb*`, `/-prefs/playnext`; the XR12, XR16 and MR12 have a USB host port and use them, see MODELS.md), solo switches 22-39 and 51-54, headamp 18-24. There is no EQ on the FX
+  (`/-stat/tape/*`, `/-stat/usb*`, `/-prefs/playnext`; the XR12, XR16 and MR12 have a USB host port and use them, see MODELS.md), headamp 18-24. There is no EQ on the FX
   sends and no GEQ or TEQ on channels; there are 4 DCA groups and 4 mute groups. `/-action/wlanscan` is accepted but
   `/-stat/networks/*/ssid` is never filled in.
 * `/fx/N/par/01..64`: how many exist and their OSC types depend on the effect type (61 types); unused slots read as NaN. A float
   written to a parameter is rounded to the nearest point of the grid of the *selected* effect type (`fx_types[].params[].steps` in the
-  catalog, for example 101 for a pre delay, 3000 for a delay time) and that value is answered and pushed. The grids come from a
-  third-party parameter list of the console, checked only against the measured defaults.
+  catalog, for example 101 for a pre delay, 3000 for a delay time) and that value is answered and pushed. That the console
+  quantizes these parameters is confirmed on hardware (spot check); the individual grid sizes come from a third-party parameter
+  list of the console that agrees with all the measured defaults.
 * **String limits.** A string longer than the limit is cut to it and the cut value is stored, answered and pushed (measured for the strip
   names; assumed for the others): strip, DCA and LR names 16, console name (`/-prefs/name`) 24, snapshot names 31 (`/-snap/name`,
   `/-snap/NN/name`), snapshot scope 59, access point key 13 (a WEP40 key has 5), infrastructure key 64, SSIDs 32,
@@ -205,8 +206,9 @@ While linked, an edit of one strip is mirrored on the partner and pushed. Switch
 `/config/linkcfg/*` switches turn the groups preamp, eq, dyn and fader/mute off. Buses have no preamp, gate, sends or insert.
 Mirroring of leaves not listed here, and of the bus GEQ, is **assumed**.
 
-**Solo switches** `/-stat/solosw/NN`: 01-16 channels, 17 aux, 18-21 FX returns 1-4, 22-39 USB 1-18 (no function on the XR18: switching
-them does nothing), 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR, 51-54 DCA 1-4. Changing one also pushes `/-stat/solo` (global flag). Mute-group and DCA
+**Solo switches** `/-stat/solosw/NN`: 01-16 channels, 17 aux, 18-21 FX returns 1-4, 22-39 USB returns 1-18, 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR, 51-54 DCA 1-4. Changing one also pushes `/-stat/solo` (global flag; **assumed**
+for the USB ones). The USB solos (22-39) work when set over OSC: they solo the USB return before it is routed to any strip.
+X-Air Edit has no control for them. Mute-group and DCA
 levels are computed by the client.
 
 ## 7. Factory state and FX engine

@@ -92,7 +92,7 @@ params:
 - {p: /-stat/rta/source, t: i, e: rtasrc, d: "RTA source", src: hw, n: "33 sources; the public document lists only 31 (it has Bus1-4, the XR18 has 6 buses)."}
 - {p: /-stat/solo, t: i, e: offon, d: Solo global status}
 - {p: "/-stat/solosw/{01..21}", t: i, e: offon, d: "Solo switch: 01-16 channels, 17 aux, 18-21 FX returns 1-4", src: hw}
-- {p: "/-stat/solosw/{22..39}", t: i, e: offon, d: "Solo switch: 22-39 USB 1-18 (no function on the XR18)", st: unused, src: hw, n: "The addresses exist (node /-stat/solosw has 54 integers) but switching them does nothing."}
+- {p: "/-stat/solosw/{22..39}", t: i, e: offon, d: "Solo switch: 22-39 USB returns 1-18, before their routing to any strip", src: hw, n: "Work when set over OSC; X-Air Edit has no control for them."}
 - {p: "/-stat/solosw/{40..50}", t: i, e: offon, d: "Solo switch: 40-45 buses 1-6, 46-49 FX sends 1-4, 50 main LR", src: hw}
 - {p: "/-stat/solosw/{51..54}", t: i, e: offon, d: "Solo switch: 51-54 DCA 1-4", src: hw}
 - {p: /-stat/tape/etime, t: i, a: ro, r: "0 35999", u: s, d: Recorder elapsed time, st: unused}
