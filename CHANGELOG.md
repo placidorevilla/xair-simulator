@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- FX parameters are kept on the grid of the effect type that is selected: a float written to `/fx/N/par/NN` is rounded to the nearest of `steps` points (`k / (steps - 1)`), and the rounded value is answered, echoed and stored. The grid of every float parameter of the 61 effect types is in the catalog as `fx_types[].params[].steps`.
+- Strings are cut to the console's maximum length: console name 24, snapshot names 31, snapshot scope 59, access point key 13, infrastructure key 64, SSIDs 32, `/-action/setclock` 14, recorder file name and USB path 256, USB entry name 128 (strip names were already limited to 16). New catalog field `maxlen`. Only the 16 of the strip names was measured; the others come from a third-party parameter list.
+- `/-stat/keysolo` has an enumeration (`OFF G01..G16 D01..D16 DB1..DB6 DLR`).
+
+### Fixed
+- Gated reverb (`GATE`) decay is a linear scale (140..1000 ms, factory 312 ms), not logarithmic.
+- Combinator (`CMB`, `CMB2`) "sbc speed" ranges from 1 to 10 (factory 5), not 0 to 10.
+- `/-stat/netmode` is labelled `LAN IS AP` (the network in use); `/-prefs/lan/mode` keeps `STATIC DHCP DHCPS`.
+- Documentation: `/-stat/solosw/18..21` are the FX returns and `46..49` the FX sends; `22..39` are USB 1-18 (no function on the XR18).
+
 ## [0.1.4]
 
 ### Changed

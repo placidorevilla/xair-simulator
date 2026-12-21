@@ -15,7 +15,7 @@ How trustworthy each entry is: [CATALOG-VERIFICATION.md](CATALOG-VERIFICATION.md
 | `meta` | `model` XR18, `firmware_target` 1.26, `osc_port` 10024, `param_count`; in a derived catalog (`Catalog.export()`) also `reference_model` XR18 and `derived: true` |
 | `enums` | name -> list of labels; the OSC int is the index in the list (`offon: [OFF, ON]`). An int outside the list is clamped to the nearest label. The labels are the text that X-Air Edit writes in scene files, except `color`, which scene files carry as the integer 0..15 (its labels are only names). `fxtype` holds the 61 effect codes (`fx_types[].code`) and `p16src` the 56 sources of the P16 outputs |
 | `scales` | definition of the `fader` law (piecewise linear segments) |
-| `fx_types` | the 61 effect types: `id`, `code`, `title` (X-Air Edit name), `tags` (OSC type of each *used* parameter `/fx/N/par/01..`, one character each; its length is the number of used parameters, 5..64; the remaining slots are unused), `defaults` (one value per used parameter), `params` (one entry per used slot, in order, with `name`, `scale` or `enum`, `units`, `notes`, `status: unused` for a slot without function, `verify: true` where the scale or enum is still unknown) |
+| `fx_types` | the 61 effect types: `id`, `code`, `title` (X-Air Edit name), `tags` (OSC type of each *used* parameter `/fx/N/par/01..`, one character each; its length is the number of used parameters, 5..64; the remaining slots are unused), `defaults` (one value per used parameter), `params` (one entry per used slot, in order, with `name`, `scale` or `enum`, `steps` (floats: the grid of the parameter, as in a `params` entry), `units`, `notes`, `status: unused` for a slot without function, `verify: true` where the scale or enum is still unknown) |
 | `commands` | protocol messages that are not parameters (`/xinfo`, `/xremotenfb`, `/batchsubscribe` ...) |
 | `candidates` | addresses the console does not have (probed, or ruled out on a real console); never part of `params` |
 | `params` | one entry per OSC address (3620 expanded paths, sorted) |
@@ -29,6 +29,7 @@ How trustworthy each entry is: [CATALOG-VERIFICATION.md](CATALOG-VERIFICATION.md
 | `access` | `rw` read/write, `ro` read-only (console-owned), `wo` write-only (actions; a query is never answered) |
 | `scale` | floats only: `{kind, min, max}`; the wire value is always 0..1. `lin`: `v = min + f*(max-min)`; `log`: `v = min * (max/min)^f`; `fader`: piecewise dB law of `scales.fader`; f=0 is -inf, f=0.75 is 0 dB, f=1 is +10 dB |
 | `steps` | floats only, when known: the console keeps the value on a grid of this many steps, `k / (steps - 1)`, and rounds what it is given to the nearest one (fader 1024, send level 161, EQ frequency 201 ...). Absent = not measured; the value is kept as sent |
+| `maxlen` | strings only, when known: the longest value the console keeps; a longer string is truncated to it (strip names 16, console name 24, snapshot name 31 ...) |
 | `enum` | ints: name of the label list in `enums` |
 | `range` | ints without enum: inclusive `[lo, hi]` |
 | `bitmask` | ints that are bitmasks: width in bits |
@@ -70,7 +71,7 @@ endpoints: floats travel normalized, so only the X-Air Edit display (dB, Hz) rev
 ## Editing the sources
 
 Shorthand keys are documented at the top of `catalog/src/common.yaml`: `p` path, `t` type, `s` scale, `e` enum, `r` range,
-`b` bitmask, `q` steps, `u` units, `d` description, `a` access, `v` verify, `n` notes, `src`, `st` status. Repeated areas (dyn, eq, sends ...) are
+`b` bitmask, `q` steps, `l` maximum string length, `u` units, `d` description, `a` access, `v` verify, `n` notes, `src`, `st` status. Repeated areas (dyn, eq, sends ...) are
 `blocks` applied with `uses` (`at` + `noun` + optional `skip`); one-off parameters go in `params`; `candidates` are
 existence probes; `commands` are protocol messages. Anything unconfirmed carries `v: true` and/or `src: inferred`.
 

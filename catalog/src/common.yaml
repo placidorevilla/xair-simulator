@@ -1,7 +1,7 @@
 # Shared definitions. Enum labels are whitespace separated (avoids YAML OFF/ON -> bool).
 # Entry shorthand used in all source files:
 #   p path (templated)  t type i|f|s|x(unknown)  s scale  e enum name  r range "lo hi"  b bitmask width
-#   q steps of the float grid  u units  d description  a access rw|ro|wo  v verify(true)  n notes  src doc|inferred|hw
+#   q steps of the float grid  l maximum string length  u units  d description  a access rw|ro|wo  v verify(true)  n notes  src doc|inferred|hw
 #   st status (unused = the address answers but the XR18 has no function behind it)
 # Scale strings: "fader" | "lin MIN MAX" | "log MIN MAX"  (MIN = value at 0.0, MAX = value at 1.0)
 # Templates: {01..16} zero-padded range, {a,b} list, {$var} block variable. <noun> in desc.
@@ -47,7 +47,7 @@ scales:
 
 blocks:
   name_color:
-    - {p: config/name, t: s, d: "<noun> name"}
+    - {p: config/name, t: s, l: 16, d: "<noun> name"}
     - {p: config/color, t: i, e: color, d: "<noun> color"}
   mix:
     - {p: mix/fader, t: f, s: fader, u: dB, q: 1024, d: "<noun> fader level"}

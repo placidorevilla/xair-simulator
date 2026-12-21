@@ -9,6 +9,12 @@ FADER_SEGMENTS = ((0.0, 0.0625, 480, -90), (0.0625, 0.25, 160, -70),
                   (0.25, 0.5, 80, -50), (0.5, 1.0, 40, -30))
 
 
+def snap_to_grid(v: float, steps: int) -> float:
+    """Clamp `v` to 0..1 and round it to the nearest of the `steps` grid points k / (steps - 1)."""
+    v = min(1.0, max(0.0, float(v)))
+    return math.floor(v * (steps - 1) + 0.5) / (steps - 1)
+
+
 @dataclass(frozen=True)
 class Codec:
     kind: str                 # lin | log | fader

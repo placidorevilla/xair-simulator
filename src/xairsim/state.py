@@ -6,12 +6,12 @@ import struct
 
 from . import factory, snapscope
 from .catalog import Catalog, Param
+from .codec import snap_to_grid
 from .fx import PAR, TYPE, FxTypes, fill_fx
 
 # Believable defaults where the generic rule (lowest value / 0.5 / unity fader) is wrong. Only used for parameters the
 # catalog has no factory default for; the factory rules (data/factory.yaml) take care of the rest.
 DEFAULT_BY_SUFFIX = {"/mix/on": 1, "/mix/lr": 1}
-NAME_MAX = 16                                  # strip names (.../config/name): the console truncates to 16 characters
 SCOPE_ALL = snapscope.SCOPE_ALL                # per-item flags of a snapshot (59 items on fw 1.26, see snapscope.py)
 
 
@@ -77,8 +77,6 @@ class State:
             return None
         if isinstance(value, float):
             value = f32(value)
-        elif path.endswith("/config/name"):
-            value = value[:NAME_MAX]
         self.values[path] = value
         if path == "/-prefs/name":
             self.name = value
@@ -86,10 +84,14 @@ class State:
 
     def _coerce_fx_par(self, m, raw):
         """FX parameter: its OSC type and whether it exists depend on the slot's current effect type."""
-        tag = self.fx_tags(int(m.group(1)))[int(m.group(2)) - 1]
+        slot, i = int(m.group(1)), int(m.group(2)) - 1
+        tag = self.fx_tags(slot)[i]
         if tag == "-" or isinstance(raw, (str, bytes)) or raw is None:
             return None
-        return min(1.0, max(0.0, float(raw))) if tag == "f" else max(0, int(round(raw)))
+        if tag != "f":
+            return max(0, int(round(raw)))
+        steps = self.fx.steps(self.values[f"/fx/{slot}/type"], i)      # grid of the selected effect type
+        return snap_to_grid(raw, steps) if steps else min(1.0, max(0.0, float(raw)))
 
     def after_set(self, path: str) -> list[str]:
         """Changes the console makes to its own state after `path` was written; returns the changed paths.

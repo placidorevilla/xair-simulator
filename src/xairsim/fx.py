@@ -7,6 +7,8 @@ from __future__ import annotations
 import math
 import re
 
+from .codec import snap_to_grid
+
 SLOTS = 64
 PAR = re.compile(r"/fx/([1-4])/par/(\d\d)")
 TYPE = re.compile(r"/fx/([1-4])/type")
@@ -21,6 +23,11 @@ class FxTypes:
         """64 characters: 'f' / 'i' for a used slot, '-' for an unused one."""
         e = self.by_id.get(type_id)
         return (e["tags"] if e else "").ljust(SLOTS, "-")
+
+    def steps(self, type_id: int, index: int) -> int | None:
+        """Grid size of float parameter `index` (0-based, /fx/N/par/<index+1>) of the type, None if unknown or not a float."""
+        params = self.by_id.get(type_id, {}).get("params") or []
+        return params[index].get("steps") if index < len(params) else None
 
     def defaults(self, type_id: int) -> list:
         """Value of every slot right after selecting the type (NaN where unused)."""
