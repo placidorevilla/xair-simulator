@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.5]
+
 ### Added
 - FX parameters are kept on the grid of the effect type that is selected: a float written to `/fx/N/par/NN` is rounded to the nearest of `steps` points (`k / (steps - 1)`), and the rounded value is answered, echoed and stored. The grid of every float parameter of the 61 effect types is in the catalog as `fx_types[].params[].steps`.
 - Strings are cut to the console's maximum length: console name 24, snapshot names 31, snapshot scope 59, access point key 13, infrastructure key 64, SSIDs 32, `/-action/setclock` 14, recorder file name and USB path 256, USB entry name 128 (strip names were already limited to 16). New catalog field `maxlen`. Only the 16 of the strip names was measured; the others come from a third-party parameter list.
