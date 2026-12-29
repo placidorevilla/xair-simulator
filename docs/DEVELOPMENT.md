@@ -3,7 +3,7 @@
 ## Layout
 
 ```
-src/xairsim/            the package: OSC codec, catalog, state, server, links, nodes, FX, meters, persistence
+src/xairsim/            the package: OSC codec, catalog, state, server, links, nodes, FX, meters, USB stick recorder, persistence
 src/xairsim/data/       shipped data: xr18-catalog.yaml (generated, the measured XR18), models.yaml (the console family), nodes.yaml,
                         meters.yaml, factory.yaml
 catalog/src/*.yaml      hand-written sources of the catalog (incl. fx_params.yaml, the FX parameter list)

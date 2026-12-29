@@ -180,7 +180,7 @@ Example: `python xair/tools/xair_cmd.py --host 127.0.0.1 --type f set /-sim/mete
   `/-prefs/rta/peakhold` is an enumeration OFF, 1S .. 8S.
 * Returns have a USB source of their own, `/rtn/aux/config/rtnsrc` and `/rtn/N/config/rtnsrc` (stereo pairs U0102 .. U1718, 9 values).
 * Addresses of other consoles that answer but do nothing on an XR18 (catalog `status: unused`): the USB recorder/player
-  (`/-stat/tape/*`, `/-stat/usb*`, `/-prefs/playnext`; the XR12, XR16 and MR12 have a USB host port and use them, see MODELS.md), headamp 18-24. There is no EQ on the FX
+  (`/-stat/tape/*`, `/-stat/usb*`, `/-prefs/playnext`; the XR12, XR16 and MR12 have a USB host port and use them, see MODELS.md), headamp 18-24 (real line input gains on the XR12, XR16 and MR12, see MODELS.md). There is no EQ on the FX
   sends and no GEQ or TEQ on channels; there are 4 DCA groups and 4 mute groups. `/-action/wlanscan` is accepted but
   `/-stat/networks/*/ssid` is never filled in.
 * `/fx/N/par/01..64`: how many exist and their OSC types depend on the effect type (61 types); unused slots read as NaN. A float
@@ -221,3 +221,41 @@ levels are computed by the client.
   a type loads that type's defaults and (**assumed**) pushes the changed leaves. Parameter *names* are not available over
   OSC; they are labels of the client.
 * Fader law: the X32 law (checked against X-Air Edit's dB display).
+
+## 8. USB stick recorder/player (XR12, XR16, MR12)
+
+Only the consoles with a USB host port have it. **Nothing in this section was measured on a console**: it is what X-Air Edit
+expects, and what the simulator does.
+
+| Address | Meaning |
+| --- | --- |
+| `/-stat/tape/state` | `STOP PPAUSE PLAY RPAUSE REC FF REW` (0..6); written by the client |
+| `/-stat/tape/file` | current file; written by the client to choose one |
+| `/-stat/tape/etime`, `rtime` | elapsed and remaining seconds; `rtime` is -(dropouts + 1) while recording |
+| `/-stat/usb/path` | folder on screen; written by the client to change it |
+| `/-stat/usb/count`, `/-stat/usb/NNN/name`, `type` | its entries, `001`..`200`; type 0 file, 1 folder |
+| `/-stat/usbmounted` | 1 with a stick in |
+| `/-prefs/playnext` | play folder: continue with the next file |
+
+* **Paths.** The top folder is the empty string, a folder is `/Name`, a file at the top is bare (`x.wav`), below it
+  `/Name/x.wav`. Entries are listed folders first, then files, each by name.
+* **Node queries.** `/-stat/tape` (state, file, etime, rtime), `/-stat/usb` (path, count) and `/-stat/usb/NNN` (type, name: X-Air Edit
+  decodes the arguments by position, and shows nameless files if the name comes first).
+* **Folder change.** After a write of `/-stat/usb/path` the console pushes `name` and `type` of every entry, then `count`.
+  X-Air Edit does not read them again, so it relies on these pushes. Slots above `count` keep old contents.
+* **Choosing a file** rewinds: elapsed 0, remaining = its length. **STOP** rewinds too.
+* **Record** from stop starts `Take NN.wav` in the folder on screen, with `rtime` -1. After a record pause it continues the
+  same take. The take is added to its folder, and the folder listed again, when the recorder goes back to stop.
+* Play, pause or wind without an existing file falls back to STOP.
+* **Time** runs at 1x in play and record, 10x in FF and -10x in REW (not below 0); stop and pause hold it.
+* **End of a file:** with play folder on, the next file of the folder follows in the same state; otherwise, or after the last
+  one, stop.
+* **Pushes.** What the console changes by itself (`state`, `file`, `etime`, `rtime`, the entries) is pushed to the registered
+  clients, the one that caused it included. A client's own write follows the echo rule of section 3.
+
+**The simulator's stick** is a demo held in memory: `Recordings/` (empty), `Walk-in music/` with `Bossa.wav` (214 s),
+`Lounge.wav` (187 s) and `Soul.wav` (242 s), and `Click 120 BPM.wav` (90 s), `Intro.wav` (35 s), `Outro.wav` (48 s).
+It is put in at start and again by `/-action/initall` (top folder, stopped, no file). Recorded takes are lost when the
+simulator ends, and the state file does not restore the recorder. Writing the name of the take being recorded to `file` has
+no effect; choosing another file, playing or winding ends the take and stops. Meter stream 9 stays idle like the other
+meters.

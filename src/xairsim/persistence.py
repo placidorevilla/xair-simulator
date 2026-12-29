@@ -70,6 +70,8 @@ def load(state: State, data: dict) -> int:
         raise ValueError(f"unsupported state file version {data.get('version')!r}")
     n = 0
     for path, v in data["values"].items():
+        if state.catalog.model.usb_host and path.startswith(("/-stat/tape/", "/-stat/usb")):
+            continue                          # the simulated stick is not state: it is put in afresh at every start
         if path in state.values and _compatible(state.values[path], v):
             state.values[path] = float(v) if isinstance(state.values[path], float) else v
             n += 1

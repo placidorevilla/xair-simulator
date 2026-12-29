@@ -24,6 +24,8 @@ from . import _data
 REFERENCE = "XR18"
 _USB_RETURN = re.compile(r"^/(ch/\d+|rtn/(\d|aux))/(preamp/(rtnsw|rtntrim)|config/rtnsrc)$")
 _USB_SOLO = re.compile(r"/-stat/solosw/(2[2-9]|3[0-9])")          # USB returns 1-18
+_RECORDER_ROUTE = re.compile(r"/routing/usb/0[12]/(src|pos)")    # what a stick records, left and right
+_LINE_GAIN = re.compile(r"/headamp/(1[7-9]|2[0-4])/gain")
 _USB_STICK = re.compile(r"^(/-stat/(tape|usb)(/|$)|/-stat/usbmounted$|/-prefs/playnext$)")
 
 
@@ -44,6 +46,11 @@ class Model:
         return not self.usb_audio
 
     @property
+    def line_gain(self) -> bool:
+        """Line inputs with a remote controlled gain (/headamp/17..24): every input that is not a preamp."""
+        return self.preamps < self.inputs
+
+    @property
     def name(self) -> str:
         """The model string answered to /xinfo and /info."""
         return self.id
@@ -52,6 +59,8 @@ class Model:
         """Why the leaf has no function on this console ('' = it has one)."""
         if not self.ultranet and path.startswith("/routing/p16/"):
             return f"the {self.id} has no Ultranet (P16) output"
+        if self.usb_host and _RECORDER_ROUTE.fullmatch(path):
+            return ""
         if not self.usb_audio and (path.startswith("/routing/usb/") or path == "/-prefs/usbifcmode" or _USB_RETURN.match(path)):
             return f"the {self.id} has no USB audio interface (stereo USB-stick recorder only)"
         if not self.usb_audio and _USB_SOLO.fullmatch(path):
@@ -80,6 +89,15 @@ def derive(data: dict, model: Model) -> dict:
         if model.usb_host and p.get("status") == "unused" and _USB_STICK.match(p["path"]):
             p = {k: v for k, v in p.items() if k != "status"}                   # a real function on this console
             p["notes"] = (p["notes"] + " " if p.get("notes") else "") + f"Assumed present: the {model.id} has a USB host port (stick recorder/player)."
+        if model.usb_host and _RECORDER_ROUTE.fullmatch(p["path"]):
+            side, what = ("left" if "/01/" in p["path"] else "right"), ("source" if p["path"].endswith("src") else "tap")
+            p = dict(p, desc=f"USB stick recorder {side} {what}")
+            p.pop("notes", None)
+        if model.line_gain and (hit := _LINE_GAIN.fullmatch(p["path"])):
+            line = model.preamps + int(hit.group(1)) - 16
+            p = {k: v for k, v in p.items() if k not in ("status", "notes")}
+            p.update(desc=f"Line input {line} gain", steps=65,
+                     notes=f"Assumed from what X-Air Edit does with an {model.id}; not measured on a console.")
         why = model.unused_reason(p["path"])
         if why and p.get("status") != "unused":
             p = dict(p, status="unused", notes=(p["notes"] + " " if p.get("notes") else "") + f"Assumed unused: {why}.")

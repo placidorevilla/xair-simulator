@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- XR12, XR16, MR12: the USB stick recorder/player works, with a demo stick: browsing folders, play, pause, wind, record, play folder, running times. What the console changes by itself is now pushed to the clients. See docs/PROTOCOL.md section 8.
+- XR12, XR16, MR12: the entry nodes `/-stat/usb/001..200` (type, name) are answered.
+
+### Fixed
+- XR12, XR16, MR12: `/headamp/17..24` are the gains of the line inputs and `/routing/usb/01..02` the sources of the recorder; they are no longer marked unused.
+- FX enumeration labels as X-Air Edit writes them in its files (indexes unchanged): `ULC`/`ULC2` ratio `ALL` (was `LIMIT`), `CMB`/`CMB2` band solo `OFF Bd1..Bd5` (was `OFF LOW LO-MID MID HI-MID HIGH`), `DES` mode `ST MS` (new enum `des_mode`; was `ST M/S`), `DIMC` mode `M ST` (was `MONO ST`).
+
 ## [0.1.5]
 
 ### Added

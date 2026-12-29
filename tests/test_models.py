@@ -54,7 +54,7 @@ def test_every_model_has_the_full_address_tree(model):
 
 def test_missing_hardware_is_marked_unused():
     xr12, xr18 = cat("XR12").params, cat("XR18").params
-    assert xr12["/routing/usb/01/src"].status == "unused" and xr12["/-prefs/usbifcmode"].status == "unused"
+    assert xr12["/routing/usb/03/src"].status == "unused" and xr12["/-prefs/usbifcmode"].status == "unused"
     assert xr12["/ch/01/config/rtnsrc"].status == "unused" and xr12["/routing/p16/01/src"].status == "unused"
     assert xr12["/-stat/solosw/22"].status == "unused" and xr12["/-stat/solosw/39"].status == "unused"
     assert xr12["/-stat/solosw/21"].status == "" and xr12["/-stat/solosw/40"].status == "" and xr18["/-stat/solosw/22"].status == ""
@@ -173,6 +173,7 @@ def test_stat_nodes_are_answered_by_the_server(model):
     for path in ("/-stat", "/-stat/usb", "/-stat/tape"):
         srv.datagram_received(osc.encode(path), ("127.0.0.1", 40000))
     stat, usb, tape = srv.transport.sent
-    assert (stat.address, stat.args) == ("/-stat", [0, 0, 1, 1, 0])          # as the real XR18 answers
-    assert (usb.address, usb.args) == ("/-stat/usb", ["", 0])
-    assert (tape.address, tape.args) == ("/-stat/tape", [0, "", 0, -1000])
+    stick = models.get(model).usb_host                                        # a demo stick is in
+    assert (stat.address, stat.args) == ("/-stat", [0, 0, 1, 1, int(stick)])  # without one: as the real XR18 answers
+    assert (usb.address, usb.args) == ("/-stat/usb", ["", 5 if stick else 0])
+    assert (tape.address, tape.args) == ("/-stat/tape", [0, "", 0, 0 if stick else -1000])

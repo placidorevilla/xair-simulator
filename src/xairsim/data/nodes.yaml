@@ -76,6 +76,10 @@
   args: [path, count]
   tags: si
   conf: verified
+- node: /-stat/usb/{001..200}           # answered only by the models with a USB host port
+  args: [type, name]
+  tags: is
+  conf: prior
 - node: /-stat/solosw
   array: {count: 54, start: 1, width: 2}
   tags: i*

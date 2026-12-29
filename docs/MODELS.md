@@ -48,6 +48,10 @@ The counts in the table above (input channels, preamps, aux outputs) describe th
 * **A2. Input channels.** The XR12 has 12 input channels (4 mic/line combo inputs, 8 line inputs), the others 16 (the XR16:
   8 mic/line plus 8 line). The aux input (`/rtn/aux`, 17/18 on the XR18) and the four FX returns exist on every model.
 * **A3. Preamps.** Only the mic/line inputs have a remote controlled preamp, but `/headamp/01`..`/headamp/24` exist on every model.
+  On the XR12, XR16 and MR12 the line inputs have a remote controlled gain (no phantom power) at `/headamp/17`..`/headamp/24`,
+  -12..+20 dB: inputs 9-16 of the XR16, inputs 5-12 of the XR12 and MR12. Which headamp a strip uses follows its input source.
+  Assumed from what X-Air Edit does; their 0.5 dB grid is that of the XR18's `/headamp/17`. Stereo links and snapshot scope
+  still treat these addresses as on the XR18, which may differ on a console.
 * **A4. Buses.** All models have the six aux buses of the XR18 (`/bus/1` .. `/bus/6`, bus links 1-2, 3-4, 5-6), although the
   XR12 and XR16 only have 2 and 4 physical aux outputs.
 * **A5. Aux outputs.** `/routing/aux/01`..`06` exist on every model.
@@ -63,7 +67,7 @@ catalog, the same marker the XR18 catalog uses for leftovers of the X32.
 | Feature | Marked unused on | Leaves |
 | --- | --- | --- |
 | Ultranet (P16) | `XR12`, `XR16`, `MR12` | `/routing/p16/**` |
-| USB audio interface (no host port) | `XR12`, `XR16`, `MR12` | `/routing/usb/**`, `/-prefs/usbifcmode`, `rtnsw`, `rtntrim` and `config/rtnsrc` of the channels and the returns, `/-stat/solosw/22..39` (USB return solos) |
+| USB audio interface (no host port) | `XR12`, `XR16`, `MR12` | `/routing/usb/**` (except `01` and `02`: the sources of the stick recorder), `/-prefs/usbifcmode`, `rtnsw`, `rtntrim` and `config/rtnsrc` of the channels and the returns, `/-stat/solosw/22..39` (USB return solos) |
 | USB stick recorder/player (USB host port) | `XR18`, `X18`, `MR18` | `/-stat/tape/**`, `/-stat/usb/**`, `/-stat/usbmounted`, `/-prefs/playnext` (on the XR12, XR16 and MR12 they are real, see A13) |
 
 Assumptions behind it:
@@ -76,9 +80,10 @@ Assumptions behind it:
   `/-prefs/playnext`) are leftovers on the models without a host port and stay marked unused there, but they are real on the
   three models with one (not marked). The node queries `/-stat`, `/-stat/tape` and `/-stat/usb` are answered on every model, since a
   real XR18 (no stick) answers them: `/-stat` is `solo, keysolo, autosave, netmode, usbmounted`, `/-stat/tape` is `state, file,
-  etime, rtime` and `/-stat/usb` is `path, count`. Only the XR18 answered them; the others are assumed to answer alike. The simulator has no
-  stick: it reports STOP, no file, no time and `/-stat/usbmounted` 0, and nothing in it plays or records. Which other addresses
-  X-Air Edit polls on these consoles is not known; any it asks for and the simulator does not answer is logged as unknown with `-v`.
+  etime, rtime` and `/-stat/usb` is `path, count`. On the three models with a host port the simulator plays a recorder with a
+  demo stick in ([PROTOCOL.md](PROTOCOL.md) section 8) and answers the entry nodes `/-stat/usb/NNN`; `/routing/usb/01` and
+  `02` choose what the recorder records. The XR18, X18 and MR18 report STOP, no file and `/-stat/usbmounted` 0, and nothing
+  plays or records.
 * **A9. Wi-Fi.** Every model has Wi-Fi (the Midas ones included), so the access point and infrastructure leaves are real everywhere.
 * **A10. Writes** to an unused leaf are accepted and stored like any other leaf: nothing in the simulator, or on the console as
   far as is known, depends on them.

@@ -6,7 +6,7 @@ enums:
   vrev_front_rear: FRONT REAR
   dly_mode: ST X M
   dly_factor: 1/4 3/8 1/2 2/3 1 4/3 3/2 2 3
-  dimc_mode: MONO ST
+  dimc_mode: M ST
   filt_mode: LP HP BP NO
   filt_wave: TRI SIN SAW SAW- RMP SQU RND
   filt_poles: 2POL 4POL
@@ -19,18 +19,19 @@ enums:
   sub_range: LO MID HI
   voice: FEM MALE
   st_ms: ST M/S
+  des_mode: ST MS
   xtec1_lofreq: 20 30 60 100
   xtec1_hifreq: 3k 4k 5k 8k 10k 12k 16k
   xtec1_attenfreq: 5k 10k 20k
   xtec5_lofreq: 200 300 500 700 1000
   xtec5_midfreq: 200 300 500 700 1k 1k5 2k 3k 4k 5k 7k
   xtec5_hifreq: 1k5 2k 3k 4k 5k
-  cmb_solo: OFF LOW LO-MID MID HI-MID HIGH
+  cmb_solo: OFF Bd1 Bd2 Bd3 Bd4 Bd5
   cmb_slope: 12 48
   cmb_ratio: 1.1 1.2 1.3 1.5 1.7 2 2.5 3 3.5 4 5 7 10 LIM
   cmb_meter: GR PEAK SBC
   lec_mode: COMP LIM
-  ulc_ratio: 4 8 12 20 LIMIT
+  ulc_ratio: 4 8 12 20 ALL
 fx_params:
   0:
   - {n: pre delay, s: lin 0 200, q: 101, u: ms}
@@ -590,7 +591,7 @@ fx_params:
   - {n: lo band r, s: lin 0 50, q: 51}
   - {n: hi band r, s: lin 0 50, q: 51}
   - {n: voice, e: voice}
-  - {n: mode, e: st_ms}
+  - {n: mode, e: des_mode}
   33:
   - {n: active, e: offon}
   - {n: gain, s: lin -12 12, q: 49, u: dB}

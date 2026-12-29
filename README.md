@@ -171,6 +171,8 @@ The file format and the reliability of each entry are described in
 * `/xremote` and `/xremotenfb` clients, updates pushed to the other clients, stereo links of channels and buses with their
   side effects, 61 effect types with their parameter tables, snapshot save/load/delete (the whole state is copied; the 59 scope flags
   are stored, pushed in the console's encoding and applied on recall, with an assumed mapping of items to parameters).
+* On the XR12, XR16 and MR12: the USB stick recorder/player with a demo stick (browse, play, record; no audio), and the
+  gain of the line inputs.
 * Meter subscriptions (`/batchsubscribe`, `/renew`, `/unsubscribe`): the stream is real, the levels are idle. For debugging meter displays
   `xairsim --meter-random` gives every slot its own random idle level (printed at start) and `--meter-jitter DB` adds noise to every
   frame; both can be changed while running with `/-sim/meter/...` messages (`docs/PROTOCOL.md`, section 4).

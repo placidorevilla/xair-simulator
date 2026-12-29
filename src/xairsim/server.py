@@ -27,6 +27,7 @@ import time
 from . import links, osc, persistence, snapscope
 from .meters import DEFAULT_RANGE, Meters
 from .nodes import Nodes
+from .stick import Stick
 from .state import State, same
 
 log = logging.getLogger("xairsim")
@@ -37,6 +38,7 @@ AUTOSAVE_DEFAULT = 5.0    # seconds: --save-after and --save-every default (0 or
 AUTOSAVE_POLL = 0.25       # how often --save-after / --save-every are checked
 CLIENT_LOCAL = "/-localprefs/"   # GUI-only settings X-Air Edit "sets" on the mixer address; never answered
 METER_CMD = re.compile(r"/meters/(\d+)")
+USB_ENTRY = "/-stat/usb/"    # entry nodes (/-stat/usb/NNN): only answered where there is a stick
 SIM_METER = "/-sim/meter"        # simulator-only control of the meter debugging aids (never exists on a console)
 SIM_IDLE = re.compile(r"/-sim/meter/idle(?:/(\d+)(?:/(\d+))?)?")
 
@@ -68,6 +70,9 @@ class XairServer(asyncio.DatagramProtocol):
         self.ro_written: dict[str, tuple] = {}             # read-only leaf -> (value a client wrote, value it replaced)
         self.transport: asyncio.DatagramTransport | None = None
         self.params = state.catalog.params
+        self.stick = Stick(state, clock) if state.catalog.model.usb_host else None
+        if self.stick:
+            self.stick.mount()                             # over whatever the state file said
         self.commands = {
             "/xinfo": self._xinfo, "/status": self._status, "/info": self._info,
             "/xremote": self._xremote, "/xremotenfb": self._xremote,
@@ -131,11 +136,12 @@ class XairServer(asyncio.DatagramProtocol):
     # ---- dispatch
     def handle(self, m: osc.Message, addr) -> None:
         self.log_message(m, addr)
+        self.tick_stick()                                 # the tape is where it should be before anything is answered
         if m.address in self.commands:
             self.commands[m.address](m, addr)
         elif m.address in self.params:
             self._param(self.params[m.address], m, addr)
-        elif m.address in self.nodes.by_path:
+        elif m.address in self.nodes.by_path and (self.stick or not m.address.startswith(USB_ENTRY)):
             self._node(self.nodes.by_path[m.address], m, addr)
         elif m.address.startswith(CLIENT_LOCAL):
             pass                                         # X-Air Edit UI settings; the mixer ignores them
@@ -174,6 +180,17 @@ class XairServer(asyncio.DatagramProtocol):
         self._changed()
         self.publish(p.path, stored, sender=addr)
         self._side_effects(p.path, addr)
+        if self.stick:
+            self._push_stick(self.stick.wrote(p.path))
+
+    def tick_stick(self):
+        if self.stick:
+            self._push_stick(self.stick.tick())
+
+    def _push_stick(self, paths):
+        for path in paths:
+            self.ro_written.pop(path, None)
+            self.broadcast(path, self.state.get(path))
 
     def _shown(self, path):
         """The value a query returns: what a client wrote to a read-only leaf, until the mixer changes the leaf."""
@@ -357,6 +374,8 @@ class XairServer(asyncio.DatagramProtocol):
         actually changes are pushed, followed by two `/-action/initall 0` (the second is the end of the sequence)."""
         before = dict(self.state.values)
         self.state.reset()
+        if self.stick:
+            self.stick.mount()
         self.ro_written.clear()
         targets = set(self.active_clients()) | {addr}
         for path, p in self.params.items():
@@ -430,6 +449,7 @@ class XairServer(asyncio.DatagramProtocol):
 async def _meter_loop(proto: XairServer):
     while True:
         await asyncio.sleep(METER_PERIOD)
+        proto.tick_stick()
         proto.push_meters()
 
 
