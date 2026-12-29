@@ -99,6 +99,8 @@ class XairServer(asyncio.DatagramProtocol):
             self.handle(m, addr)
 
     def send(self, addr, path, *args):
+        if not (path.startswith('meters')):
+          log.debug("-> %s %s %s", addr, path, str(args))
         self.transport.sendto(osc.encode(path, *args), addr)
 
     def active_clients(self):
