@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.6]
+
 ### Added
 - XR12, XR16, MR12: the USB stick recorder/player works, with a demo stick: browsing folders, play, pause, wind, record, play folder, running times. What the console changes by itself is now pushed to the clients. See docs/PROTOCOL.md section 8.
 - XR12, XR16, MR12: the entry nodes `/-stat/usb/001..200` (type, name) are answered.
